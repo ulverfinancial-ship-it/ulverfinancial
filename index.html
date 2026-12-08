@@ -45,12 +45,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .site-header{background:#fff;border-bottom:1px solid var(--stone);position:sticky;top:0;z-index:200}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;position:relative}
 .lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--midnight)}
-.lockup img{height:52px;width:auto}
-.lockup-rule{width:1px;height:48px;background:var(--stone)}
-.lockup-text{display:flex;flex-direction:column;gap:4px}
-.lockup-name{font-family:var(--display);font-weight:300;font-size:30px;line-height:1;white-space:nowrap}
-.lockup-name b{font-weight:700} .lockup-name span{font-weight:300}
-.lockup-tag{font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:var(--teal-deep);font-weight:600;white-space:nowrap}
+.lockup .logo{height:64px;width:auto;margin:-6px 0 -6px -8px}
 .nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
 .nav-links a{color:var(--midnight);text-decoration:none} .nav-links a:hover{color:var(--teal-deep)}
 .nav-links a.btn{color:var(--midnight);padding:12px 20px}
@@ -168,11 +163,8 @@ footer{background:var(--midnight);color:var(--stone);font-size:14px}
 footer::before{content:"";display:block;height:4px;width:120px;background:var(--teal)}
 .footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-top:64px;padding-bottom:32px}
 .footer-brand .lockup{color:#fff}
-.footer-brand .lockup img{height:44px}
-.footer-brand .lockup-rule{background:#3F444E;height:40px}
-.footer-brand .lockup-name{font-size:28px;color:#fff}
-.footer-brand .lockup-tag{display:none}
-.footer-brand p{margin:16px 0 0;line-height:22px}
+.footer-brand .lockup .logo{height:60px;margin:-6px 0 -6px -8px}
+.footer-brand .footer-brand .footer-brand .footer-brand p{margin:16px 0 0;line-height:22px}
 .footer-col h3{margin:0 0 14px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--teal);font-weight:700}
 .footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .footer-col a{color:var(--stone);text-decoration:none} .footer-col a:hover{color:#fff}
@@ -193,7 +185,7 @@ footer::before{content:"";display:block;height:4px;width:120px;background:var(--
 @media (max-width:640px){
   .wrap{padding-left:20px;padding-right:20px}
   .topbar{display:none}
-  .lockup img{height:40px} .lockup-name{font-size:24px} .lockup-tag{font-size:8.5px;letter-spacing:.1em}
+  .site-header .lockup .logo{height:50px;margin:-4px 0 -4px -6px}
   .nav-links li a{padding-left:20px;padding-right:20px} .nav-links li a.btn{margin-left:20px;margin-right:20px}
   .hero .wrap{padding-top:64px;padding-bottom:64px}
   .hero h1{font-size:44px}
@@ -214,12 +206,8 @@ footer::before{content:"";display:block;height:4px;width:120px;background:var(--
 
 <header class="site-header">
   <div class="wrap">
-    <a href="#home" class="lockup" aria-label="Ulver Financial, home">
-      <img src="/images/ulver-logo-primary.png" alt="" width="56" height="48" style="height:48px">
-      <span class="lockup-text">
-        <span class="lockup-name">Ulver Financial</span>
-        <span class="lockup-tag">CERTIFIED PUBLIC ACCOUNTANTS</span>
-      </span>
+    <a href="#home" class="lockup">
+      <img class="logo" src="/images/ulver-logo-horizontal-primary.svg" alt="Ulver Financial, Accountants &amp; Advisors" width="278" height="64">
     </a>
     <nav aria-label="Main">
       <ul class="nav-links" id="navLinks">
@@ -377,11 +365,8 @@ footer::before{content:"";display:block;height:4px;width:120px;background:var(--
 <footer>
   <div class="wrap footer-top">
     <div class="footer-brand">
-      <a href="#home" class="lockup" aria-label="Ulver Financial, home">
-        <img src="/images/ulver-logo-reverse.png" alt="" width="52" height="44">
-        <span class="lockup-text">
-          <span class="lockup-name">Ulver Financial</span>
-        </span>
+      <a href="#home" class="lockup">
+        <img class="logo" src="/images/ulver-logo-horizontal-reverse.svg" alt="Ulver Financial, Accountants &amp; Advisors" width="260" height="60">
       </a>
       <p>Tax, accounting and advisory services for small businesses nationwide.</p>
     </div>
