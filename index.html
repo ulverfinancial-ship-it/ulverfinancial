@@ -1,507 +1,420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ulver Financial | Certified Public Accountants &amp; Advisors</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<meta name="description" content="Ulver Financial is a full-service CPA firm in Boca Raton, FL, serving small businesses nationwide with bookkeeping, tax, advisory and consulting services.">
+<meta property="og:title" content="Ulver Financial | Tax, Accounting and Advisory Services">
+<meta property="og:description" content="A full-service CPA firm for small businesses nationwide, from monthly bookkeeping to strategic planning.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ulverfinancial.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+/* Ulver Financial brand v2: midnight + teal, Cormorant Garamond headings, Nunito Sans body */
+:root{
+  --midnight:#1C2633; --charcoal:#2B303A; --teal:#00CCC2; --teal-mid:#00B7B3; --teal-deep:#056D78;
+  --teal-soft:#80E6E1; --teal-wash:#E6F9F8; --mist:#F5F5F5; --stone:#D9D9D6; --ink:#1C2633; --ink-muted:#3F444E;
+  --display:'Cormorant Garamond',Garamond,Georgia,serif; --sans:'Nunito Sans',Calibri,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Nunito Sans',sans-serif,sans-serif;color:#1e2d3d;background:#fff;overflow-x:hidden}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--teal-deep)} a:hover{color:var(--midnight)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--teal-deep);margin:0 0 12px}
+.h2{font-family:var(--display);font-weight:300;font-size:44px;line-height:1.1;margin:0}
+.btn{display:inline-block;text-decoration:none;padding:16px 28px;border-radius:4px;font-weight:700;font-size:16px;font-family:var(--sans);border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn-teal{background:var(--teal);color:var(--midnight)} .btn-teal:hover{background:var(--teal-mid);color:var(--midnight)}
+.btn-ghost{color:#fff;border:1px solid #fff;padding:15px 27px} .btn-ghost:hover{background:#fff;color:var(--midnight)}
+.btn-dark{background:var(--midnight);color:#fff} .btn-dark:hover{background:var(--charcoal);color:#fff}
 
-/* ── TOPBAR ── */
-.topbar{background:#122540;padding:8px 60px;display:flex;align-items:center;justify-content:space-between}
-.topbar a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.78rem;letter-spacing:0.06em}
-.topbar a:hover{color:#4A9DC8}
-.topbar-right{display:flex;gap:28px}
+/* top bar */
+.topbar{background:var(--charcoal);color:var(--stone);font-size:13px}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:8px;padding-bottom:8px}
+.topbar a{color:var(--teal);text-decoration:none} .topbar a:hover{color:#fff}
+.topbar-right{display:flex;gap:24px;flex-wrap:wrap}
 
-/* ── NAV ── */
-nav{background:#1A3557;padding:0 60px;display:flex;align-items:center;justify-content:space-between;height:76px;border-bottom:3px solid #4A9DC8;position:sticky;top:0;z-index:200}
-.nav-logo{display:flex;flex-direction:column;text-decoration:none}
-.nav-logo-top{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:0.04em;line-height:1}
-.nav-logo-sub{font-size:0.65rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#4A9DC8;margin-top:3px}
-.nav-links{display:flex;align-items:center;gap:0;list-style:none;height:76px}
-.nav-links>li{height:100%;display:flex;align-items:center;position:relative}
-.nav-links>li>a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.78rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;padding:0 18px;height:100%;display:flex;align-items:center;transition:color .2s,background .2s;white-space:nowrap}
-.nav-links>li>a:hover,.nav-links>li>a.active{color:#fff;background:rgba(200,151,42,0.15)}
-.nav-links>li>a.nav-cta{background:#4A9DC8;color:#122540;padding:0 24px;font-weight:700;gap:8px}
-.nav-links>li>a.nav-cta svg{width:15px;height:15px;fill:none;stroke:#122540;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.nav-links>li>a.nav-cta:hover{background:#7BBFDC}
-.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0;background:none;border:none;cursor:pointer}
-.nav-toggle span{display:block;width:24px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+/* header */
+.site-header{background:#fff;border-bottom:1px solid var(--stone);position:sticky;top:0;z-index:200}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;position:relative}
+.lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--midnight)}
+.lockup img{height:52px;width:auto}
+.lockup-rule{width:1px;height:48px;background:var(--stone)}
+.lockup-text{display:flex;flex-direction:column;gap:4px}
+.lockup-name{font-family:var(--display);font-weight:300;font-size:30px;line-height:1;white-space:nowrap}
+.lockup-name b{font-weight:700} .lockup-name span{font-weight:300}
+.lockup-tag{font-family:var(--sans);font-size:10px;letter-spacing:.12em;color:var(--teal-deep);font-weight:600;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
+.nav-links a{color:var(--midnight);text-decoration:none} .nav-links a:hover{color:var(--teal-deep)}
+.nav-links a.btn{color:var(--midnight);padding:12px 20px}
+.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:none;border:0;cursor:pointer}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--midnight);transition:transform .25s,opacity .25s}
 .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .nav-toggle.open span:nth-child(2){opacity:0}
 .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-/* ── HERO ── */
-.hero{background:#122540;padding:90px 60px 80px;position:relative;overflow:hidden;min-height:520px;display:flex;align-items:center}
-.hero-bg-lines{position:absolute;inset:0;pointer-events:none;opacity:0.06}
-.hero-bg-lines svg{width:100%;height:100%}
-.hero-gold-bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:#4A9DC8}
-.hero-content{position:relative;z-index:2;max-width:720px}
-.hero-label{font-size:0.72rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#4A9DC8;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-.hero-label::after{content:'';flex:1;max-width:40px;height:1px;background:#4A9DC8}
-.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.6rem,5vw,4rem);font-weight:700;color:#fff;line-height:1.12;margin-bottom:20px}
-.hero h1 span{color:#4A9DC8;font-style:italic}
-.hero-rule{width:60px;height:3px;background:#4A9DC8;margin-bottom:24px}
-.hero-body{font-size:1.08rem;line-height:1.8;color:rgba(255,255,255,0.65);font-weight:300;max-width:600px;margin-bottom:40px}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
-.btn-gold{display:inline-block;background:#4A9DC8;color:#122540;text-decoration:none;padding:14px 34px;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;transition:background .2s,transform .15s}
-.btn-gold:hover{background:#7BBFDC;transform:translateY(-1px)}
-.btn-outline-white{display:inline-block;border:2px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);text-decoration:none;padding:12px 32px;font-size:0.82rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;transition:border-color .2s,color .2s}
-.btn-outline-white:hover{border-color:#4A9DC8;color:#4A9DC8}
-.hero-right{position:absolute;right:0;top:0;bottom:0;width:38%;background:linear-gradient(135deg,#1e3d63 0%,#0e1e30 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 40px;gap:0}
-.hero-stat{text-align:center;padding:28px 0;width:100%;border-bottom:1px solid rgba(200,151,42,0.2)}
-.hero-stat:last-child{border-bottom:none}
-.hero-stat-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:3rem;font-weight:700;color:#4A9DC8;line-height:1;display:block}
-.hero-stat-lbl{font-size:0.7rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-top:6px;display:block}
+/* hero */
+.hero{background:var(--midnight);color:#fff;position:relative;overflow:hidden}
+.wings{position:absolute;right:0;top:64px;width:38%;display:flex;flex-direction:column;gap:32px}
+.wing{height:88px;background:var(--teal);border-radius:0 0 0 88px}
+.wing:nth-child(1){width:100%} .wing:nth-child(2){width:78%;align-self:flex-end} .wing:nth-child(3){width:46%;align-self:flex-end;background:var(--teal-deep)}
+.hero .wrap{padding-top:96px;padding-bottom:96px;position:relative}
+.hero-content{max-width:640px}
+.hero .eyebrow{color:var(--teal);font-weight:700}
+.hero h1{margin:0;font-family:var(--display);font-weight:300;font-size:64px;line-height:1.05;letter-spacing:-.01em}
+.hero h1 span{color:var(--teal)}
+.hero p.lead{margin:24px 0 0;font-size:18px;line-height:30px;color:var(--stone);max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
 
-/* ── SERVICES BAR ── */
-.services-bar{background:#fff;border-bottom:1px solid #e5e9f0}
-.services-bar-inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:1200px;margin:0 auto}
-.service-tab{padding:36px 32px;border-right:1px solid #e5e9f0;text-decoration:none;display:block;transition:background .2s;position:relative}
-.service-tab:last-child{border-right:none}
-.service-tab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#4A9DC8;transform:scaleX(0);transition:transform .25s}
-.service-tab:hover{background:#EBF0F7}
-.service-tab:hover::after{transform:scaleX(1)}
-.service-tab-icon{width:40px;height:40px;background:#EBF0F7;display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:background .2s}
-.service-tab:hover .service-tab-icon{background:#4A9DC8}
-.service-tab:hover .service-tab-icon svg{stroke:#fff}
-.service-tab-icon svg{width:20px;height:20px;stroke:#1A3557;fill:none;stroke-width:1.8;transition:stroke .2s}
-.service-tab h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:600;color:#1A3557;margin-bottom:8px}
-.service-tab p{font-size:0.84rem;line-height:1.65;color:#6B7280;font-weight:300}
+/* services */
+.services{background:var(--mist)}
+.services .wrap{padding-top:96px;padding-bottom:96px}
+.services .h2{max-width:640px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:48px}
+.card{background:#fff;padding:32px 28px;border-top:4px solid var(--teal)}
+.card svg{width:32px;height:32px;fill:none;stroke:var(--teal-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{margin:20px 0 8px;font-family:var(--display);font-weight:500;font-size:26px}
+.card p{margin:0;font-size:15px;line-height:24px;color:var(--ink-muted)}
+.also{margin:32px 0 0;font-size:15px;color:var(--ink-muted)}
 
-/* ── ABOUT STRIP ── */
-.about-strip{background:#EBF0F7;padding:64px 60px;display:flex;align-items:center;gap:64px;max-width:none}
-.about-strip-text{flex:1}
-.section-kicker{font-size:0.7rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#4A9DC8;margin-bottom:12px}
-.section-h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:#1A3557;line-height:1.2;margin-bottom:16px}
-.section-h2 em{font-style:italic;color:#4A9DC8}
-.section-body{font-size:0.97rem;line-height:1.8;color:#6B7280;font-weight:300;max-width:560px}
-.about-strip-divider{width:2px;height:100px;background:#4A9DC8;opacity:0.3;flex-shrink:0}
-.about-strip-points{display:flex;flex-direction:column;gap:20px;flex:1}
-.about-point{display:flex;gap:14px;align-items:flex-start}
-.about-point-dot{width:8px;height:8px;background:#4A9DC8;flex-shrink:0;margin-top:7px}
-.about-point p{font-size:0.93rem;line-height:1.7;color:#374151;font-weight:400}
-.about-point p strong{color:#1A3557;font-weight:600}
+/* about */
+.about .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:64px}
+.about-text{flex:1 1 360px;min-width:0}
+.about-text .h2{font-size:52px;line-height:1.05}
+.about-text .h2 span{color:var(--teal-deep);font-style:italic}
+.about-text p{margin:24px 0 0;font-size:17px;line-height:28px;color:var(--ink-muted);max-width:440px}
+.bar{margin-top:32px;height:4px;width:96px;background:var(--teal)}
+.points{flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 48px;align-content:start}
+.point::before{content:"";display:block;width:40px;height:4px;background:var(--teal);margin-bottom:16px}
+.point h3{margin:0 0 8px;font-size:18px;font-weight:700}
+.point p{margin:0;font-size:15px;line-height:24px;color:var(--ink-muted)}
 
-/* ── TESTIMONIALS ── */
-.testimonials{background:#1A3557;padding:90px 60px;position:relative;overflow:hidden}
-.testimonials::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(200,151,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(200,151,42,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
-.testimonials-header{text-align:center;margin-bottom:56px;position:relative;z-index:1}
-.testimonials-header .section-kicker{color:#4A9DC8}
-.testimonials-header .section-h2{color:#fff;max-width:500px;margin:0 auto 0}
-.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;position:relative;z-index:1}
-.testimonial-card{background:rgba(255,255,255,0.04);border:1px solid rgba(200,151,42,0.15);padding:40px 36px;position:relative;transition:background .25s}
-.testimonial-card:hover{background:rgba(255,255,255,0.07)}
-.testimonial-quote-mark{font-family:'Cormorant Garamond',Georgia,serif;font-size:5rem;color:#4A9DC8;opacity:0.25;line-height:0.7;margin-bottom:20px;display:block}
-.testimonial-card blockquote{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.02rem;font-style:italic;font-weight:400;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:28px}
-.testimonial-sig{border-top:1px solid rgba(200,151,42,0.2);padding-top:20px}
-.testimonial-name{font-size:0.82rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#4A9DC8;display:block}
-.testimonial-title{font-size:0.8rem;color:rgba(255,255,255,0.4);font-weight:300;margin-top:4px;display:block}
-.testimonial-name a{color:inherit;text-decoration:none}
-.testimonial-name a:hover{text-decoration:underline}
-.gr-summary{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;color:rgba(255,255,255,0.6);font-size:0.9rem;position:relative;z-index:1;flex-wrap:wrap}
-.gr-summary .gr-score{font-family:'Cormorant Garamond',Georgia,serif;font-size:2.1rem;font-weight:700;color:#fff;line-height:1}
-.gr-stars{color:#4A9DC8;letter-spacing:2px;line-height:1}
-.gr-stars .off{color:rgba(255,255,255,0.22)}
-.testimonial-card .gr-stars{display:block;margin-bottom:18px;font-size:1rem}
-.testimonials-grid blockquote{display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
-.gr-attrib{text-align:center;margin-top:44px;position:relative;z-index:1}
-.gr-attrib a{color:#4A9DC8;text-decoration:none;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:1px solid rgba(74,157,200,0.45);padding:14px 30px;display:inline-block;transition:background .2s}
-.gr-attrib a:hover{background:rgba(74,157,200,0.12)}
-.gr-loading{grid-column:1/-1;text-align:center;padding:40px;color:rgba(255,255,255,0.45);font-family:'Cormorant Garamond',Georgia,serif;font-size:1.2rem}
+/* reviews (filled by the live Google reviews script) */
+.testimonials{background:var(--mist)}
+.testimonials .wrap{padding-top:96px;padding-bottom:96px}
+.gr-summary{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--ink-muted);font-size:15px;flex-wrap:wrap}
+.gr-summary:empty{display:none}
+.gr-score{font-family:var(--display);font-size:40px;font-weight:500;color:var(--midnight);line-height:1}
+.gr-stars{color:var(--teal-deep);letter-spacing:2px;line-height:1}
+.gr-stars .off{color:var(--stone)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
+.testimonials-grid:empty{display:none}
+.testimonial-card{background:#fff;padding:32px;border:1px solid var(--stone);display:flex;flex-direction:column}
+.testimonial-quote-mark{font-family:var(--display);font-size:64px;line-height:.6;color:var(--teal);height:32px}
+.testimonial-card .gr-stars{display:block;margin:12px 0 14px;font-size:16px}
+.testimonial-card blockquote{margin:0;font-size:16px;line-height:26px;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.testimonial-sig{margin-top:auto;padding-top:20px}
+.testimonial-name{display:block;font-weight:700;color:var(--midnight);font-size:15px}
+.testimonial-name a{color:inherit;text-decoration:none} .testimonial-name a:hover{text-decoration:underline}
+.testimonial-title{display:block;margin-top:4px;font-size:14px;color:var(--ink-muted)}
+.gr-loading{grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-muted);font-size:17px}
+.gr-attrib{margin-top:40px}
+.gr-attrib:empty{display:none}
+.gr-attrib a{display:inline-block;text-decoration:none;color:var(--midnight);border:1px solid var(--midnight);padding:15px 27px;border-radius:4px;font-weight:700;font-size:16px}
+.gr-attrib a:hover{background:var(--midnight);color:#fff}
 
-/* ── NEWSLETTER ── */
-.newsletter{background:#0e1e30;padding:64px 60px;display:flex;align-items:center;gap:60px}
-.newsletter-text{flex:1}
-.newsletter-text h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px}
-.newsletter-text p{font-size:0.93rem;color:rgba(255,255,255,0.6);font-weight:300}
-.newsletter-form{flex:1.2;display:flex;gap:0}
-.newsletter-form input{flex:1;padding:14px 20px;border:none;font-family:'Nunito Sans',sans-serif;font-size:0.9rem;color:#122540;outline:none}
-.newsletter-form input::placeholder{color:#8a9ab0}
-.newsletter-form button{background:#122540;color:#fff;border:none;padding:14px 28px;font-family:'Nunito Sans',sans-serif,sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .2s}
-.newsletter-form button:hover{background:#1e3d63}
+/* upload band */
+.upload{background:var(--teal);color:var(--midnight)}
+.upload .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.upload-text{flex:1 1 480px;min-width:0}
+.upload .eyebrow{color:var(--midnight);font-weight:700;margin-bottom:8px}
+.upload h2{margin:0;font-family:var(--display);font-weight:500;font-size:38px;line-height:1.1}
+.upload p{margin:12px 0 0;font-size:16px;line-height:26px;max-width:560px}
+.upload .btn-dark{display:inline-flex;align-items:center;gap:10px}
+.upload .btn-dark svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-/* ── FOOTER ── */
-footer{background:#122540;padding:64px 60px 32px;border-top:3px solid #4A9DC8}
-.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.08)}
-.footer-brand .nav-logo{margin-bottom:16px}
-.footer-brand .nav-logo-top{font-size:1.3rem}
-.footer-desc{font-size:0.85rem;line-height:1.75;color:rgba(255,255,255,0.4);font-weight:300;max-width:270px}
-.footer-col-title{font-size:0.68rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#4A9DC8;margin-bottom:18px;padding-bottom:8px;border-bottom:1px solid rgba(200,151,42,0.2)}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.footer-col ul li a{text-decoration:none;font-size:0.85rem;color:rgba(255,255,255,0.45);font-weight:300;transition:color .2s;letter-spacing:0.02em}
-.footer-col ul li a:hover{color:#7BBFDC}
-.footer-contact-item{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
-.footer-contact-item .label{font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#4A9DC8}
-.footer-contact-item a,.footer-contact-item span{font-size:0.84rem;color:rgba(255,255,255,0.5);font-weight:300;text-decoration:none;transition:color .2s}
-.footer-contact-item a:hover{color:#4A9DC8}
-.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.footer-bottom p{font-size:0.76rem;color:rgba(255,255,255,0.25);font-weight:300}
-.footer-bottom a{color:rgba(255,255,255,0.25);text-decoration:none}
-.footer-bottom a:hover{color:#7BBFDC}
-.footer-tagline{font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:rgba(200,151,42,0.4)}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  .topbar,.hero-right{display:none}
-  nav{padding:0 24px}
-  .nav-toggle{display:flex}
-  .nav-links{position:absolute;top:100%;left:0;right:0;height:auto;flex-direction:column;align-items:stretch;gap:0;background:#1A3557;border-bottom:3px solid #4A9DC8;box-shadow:0 22px 44px rgba(0,0,0,0.32);padding:6px 0 10px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s}
-  .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
-  .nav-links>li{height:auto;width:100%}
-  .nav-links>li>a{height:auto;width:100%;padding:15px 24px;font-size:0.82rem}
-  .nav-links>li>a.nav-cta{justify-content:center;margin:8px 24px 2px;padding:15px 24px}
-  .hero{padding:60px 24px 60px}
-  .services-bar-inner{grid-template-columns:1fr 1fr}
-  .service-tab{border-bottom:1px solid #e5e9f0}
-  .about-strip{flex-direction:column;gap:32px;padding:48px 24px}
-  .about-strip-divider{display:none}
-  .testimonials{padding:60px 24px}
-  .testimonials-grid{grid-template-columns:1fr}
-  .newsletter{flex-direction:column;gap:28px;padding:48px 24px}
-  .newsletter-form{flex-direction:column}
-  footer{padding:48px 24px 24px}
-  .footer-top{grid-template-columns:1fr 1fr}
-}
-
-/* ── CONSULTATION MODAL ── */
-.consult-overlay{position:fixed;inset:0;background:rgba(10,20,34,0.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:24px;z-index:1000;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.consult-overlay.open{opacity:1;visibility:visible}
-.consult-modal{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;position:relative;border-top:4px solid #4A9DC8;box-shadow:0 30px 80px rgba(0,0,0,0.4);transform:translateY(16px);transition:transform .25s}
-.consult-overlay.open .consult-modal{transform:translateY(0)}
-.consult-head{background:#122540;padding:32px 40px 28px}
-.consult-head .section-kicker{color:#4A9DC8;margin-bottom:10px}
-.consult-head h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1.15}
-.consult-head p{font-size:0.9rem;color:rgba(255,255,255,0.6);font-weight:300;margin-top:8px;line-height:1.6}
-.consult-close{position:absolute;top:18px;right:20px;width:34px;height:34px;background:rgba(255,255,255,0.1);border:none;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
-.consult-close:hover{background:#4A9DC8;color:#122540}
-.consult-body{padding:32px 40px 40px}
-.consult-field{margin-bottom:18px}
-.consult-row{display:flex;gap:16px}
-.consult-row .consult-field{flex:1}
-.consult-field label{display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1A3557;margin-bottom:7px}
-.consult-field label .req{color:#4A9DC8}
-.consult-field input,.consult-field select,.consult-field textarea{width:100%;padding:12px 14px;border:1px solid #cdd6e3;font-family:'Nunito Sans',sans-serif;font-size:0.92rem;color:#1e2d3d;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s}
-.consult-field input:focus,.consult-field select:focus,.consult-field textarea:focus{border-color:#4A9DC8;box-shadow:0 0 0 3px rgba(74,157,200,0.15)}
-.consult-field textarea{resize:vertical;min-height:90px}
-.consult-submit{width:100%;background:#4A9DC8;color:#122540;border:none;padding:15px;font-family:'Nunito Sans',sans-serif;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:6px}
-.consult-submit:hover{background:#7BBFDC}
-.consult-note{font-size:0.76rem;color:#8a95a5;text-align:center;margin-top:14px;line-height:1.5}
-.consult-success{display:none;padding:56px 40px;text-align:center}
+/* contact */
+.contact .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:64px}
+.contact-text{flex:1 1 420px;min-width:0}
+.contact-text .h2{font-size:44px}
+.contact-text p{margin:16px 0 0;font-size:16px;line-height:26px;color:var(--ink-muted)}
+.contact-text p.direct{margin-top:32px;line-height:28px;color:var(--ink)}
+.consult{flex:1 1 480px;min-width:0;background:var(--mist);padding:32px}
+#consultForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--ink-muted);text-transform:uppercase}
+.field input,.field select,.field textarea{height:44px;border:0;border-bottom:1px solid var(--stone);background:var(--teal-wash);padding:0 12px;font:16px var(--sans);color:var(--ink);border-radius:0}
+.field textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--teal-deep)}
+.consult-actions{grid-column:1/-1}
+.consult-note{margin:12px 0 0;font-size:13px;color:var(--ink-muted)}
+.consult-success{display:none;text-align:center;padding:40px 16px}
 .consult-success.show{display:block}
-.consult-success svg{width:56px;height:56px;stroke:#4A9DC8;fill:none;stroke-width:2;margin-bottom:20px}
-.consult-success h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;color:#1A3557;margin-bottom:10px}
-.consult-success p{font-size:0.95rem;color:#6B7280;line-height:1.7;font-weight:300;max-width:360px;margin:0 auto}
-body.modal-open{overflow:hidden}
-@media(max-width:600px){
-  .consult-head{padding:26px 24px 22px}
-  .consult-body{padding:26px 24px 32px}
-  .consult-row{flex-direction:column;gap:0}
+.consult-success svg{width:56px;height:56px;stroke:var(--teal-deep);fill:none;stroke-width:2;margin:0 auto 20px}
+.consult-success h3{font-family:var(--display);font-weight:500;font-size:32px;margin:0 0 10px}
+.consult-success p{margin:0 auto;max-width:360px;font-size:16px;line-height:26px;color:var(--ink-muted)}
+
+/* newsletter */
+.newsletter{background:var(--mist);border-top:1px solid var(--stone)}
+.newsletter .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.newsletter-text{flex:1 1 400px;min-width:0}
+.newsletter h2{margin:0;font-family:var(--display);font-weight:500;font-size:30px}
+.newsletter p{margin:6px 0 0;font-size:15px;color:var(--ink-muted)}
+.newsletter-form{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 480px;min-width:0}
+.newsletter-form input{flex:1 1 180px;height:48px;border:1px solid var(--stone);background:#fff;padding:0 14px;font:16px var(--sans);color:var(--ink);border-radius:4px}
+.newsletter-form button{height:48px;padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* footer */
+footer{background:var(--midnight);color:var(--stone);font-size:14px}
+footer::before{content:"";display:block;height:4px;width:120px;background:var(--teal)}
+.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-top:64px;padding-bottom:32px}
+.footer-brand .lockup{color:#fff}
+.footer-brand .lockup img{height:44px}
+.footer-brand .lockup-rule{background:#3F444E;height:40px}
+.footer-brand .lockup-name{font-size:28px;color:#fff}
+.footer-brand .lockup-tag{display:none}
+.footer-brand p{margin:16px 0 0;line-height:22px}
+.footer-col h3{margin:0 0 14px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--teal);font-weight:700}
+.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer-col a{color:var(--stone);text-decoration:none} .footer-col a:hover{color:#fff}
+.footer-col p{margin:0 0 12px;line-height:24px}
+.footer-col p a{color:var(--teal)}
+.footer-bottom{border-top:1px solid #3F444E;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:20px;padding-bottom:32px;font-size:13px}
+.footer-bottom a{color:var(--teal);text-decoration:none} .footer-bottom a:hover{color:#fff}
+
+/* responsive */
+@media (max-width:960px){
+  .wings{display:none}
+  .nav-toggle{display:flex}
+  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:3px solid var(--teal);box-shadow:0 22px 44px rgba(28,38,51,.18);padding:6px 0 14px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s}
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-links li a{display:block;padding:14px 32px}
+  .nav-links li a.btn{margin:8px 32px 0;text-align:center;padding:14px 20px}
 }
-/* ── CLIENT DOCUMENT UPLOAD CTA ── */
-.doc-cta{background:#4A9DC8;padding:60px}
-.doc-cta-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:44px;flex-wrap:wrap}
-.doc-cta-text{flex:1;min-width:280px}
-.doc-cta-kicker{font-size:0.7rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#122540;opacity:0.65;margin-bottom:12px}
-.doc-cta-h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:#122540;line-height:1.15;margin-bottom:14px}
-.doc-cta-h2 em{font-style:italic;color:#fff}
-.doc-cta-body{font-size:0.98rem;line-height:1.7;color:#122540;opacity:0.82;font-weight:400;max-width:520px}
-.doc-cta-btn{display:inline-flex;align-items:center;gap:11px;background:#122540;color:#fff;text-decoration:none;padding:16px 34px;font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;transition:background .2s,transform .15s;white-space:nowrap;flex-shrink:0}
-.doc-cta-btn:hover{background:#1A3557;transform:translateY(-1px)}
-.doc-cta-btn svg{width:18px;height:18px;fill:none;stroke:#4A9DC8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:768px){.doc-cta{padding:44px 24px}.doc-cta-inner{flex-direction:column;align-items:flex-start;gap:26px}}
+@media (max-width:640px){
+  .wrap{padding-left:20px;padding-right:20px}
+  .topbar{display:none}
+  .lockup img{height:40px} .lockup-name{font-size:24px} .lockup-tag{font-size:8.5px;letter-spacing:.1em}
+  .nav-links li a{padding-left:20px;padding-right:20px} .nav-links li a.btn{margin-left:20px;margin-right:20px}
+  .hero .wrap{padding-top:64px;padding-bottom:64px}
+  .hero h1{font-size:44px}
+  .services .wrap,.about .wrap,.testimonials .wrap,.contact .wrap{padding-top:64px;padding-bottom:64px}
+  .h2,.contact-text .h2{font-size:34px} .about-text .h2{font-size:40px}
+  .consult{padding:24px 20px}
+  #consultForm{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
 <div class="topbar">
-  <a href="tel:5613180880">Call Us &nbsp;(561) 318-0880</a>
-  <div class="topbar-right">
-    <a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a>
+  <div class="wrap">
+    <span class="topbar-right"><a href="tel:5613180880">(561) 318-0880</a><a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></span>
   </div>
 </div>
 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">
-    <span class="nav-logo-top">Ulver Financial</span>
-    <span class="nav-logo-sub">Accountants &amp; Advisors</span>
-  </a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About Us</a></li>
-    <li><a href="#testimonials">Our Clients</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="/upload.html" class="nav-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Upload a Document</a></li>
-  </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="site-header">
+  <div class="wrap">
+    <a href="#home" class="lockup" aria-label="Ulver Financial, home">
+      <img src="/images/ulver-logo-primary.png" alt="" width="56" height="48" style="height:48px">
+      <span class="lockup-text">
+        <span class="lockup-name">Ulver Financial</span>
+        <span class="lockup-tag">CERTIFIED PUBLIC ACCOUNTANTS</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Our Clients</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="/upload.html">Upload a Document</a></li>
+        <li><a href="#contact" class="btn btn-teal js-consult">Schedule a Consultation</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
 
-<!-- HERO -->
+<main>
 <section class="hero" id="home">
-  <div class="hero-bg-lines">
-    <svg viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#4A9DC8" stroke-width="0.5"/></pattern></defs>
-      <rect width="1400" height="520" fill="url(#grid)"/>
-    </svg>
-  </div>
-  <div class="hero-gold-bar"></div>
-  <div class="hero-content">
-    <div class="hero-label">Certified Public Accountants</div>
-    <h1>Tax, Accounting<br>and <span>Advisory Services</span></h1>
-    <div class="hero-rule"></div>
-    <p class="hero-body">We are a full-service CPA firm serving small businesses nationwide. From monthly bookkeeping to strategic financial planning, we are with you every step of the way.</p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-gold js-consult">Schedule a Consultation</a>
-      <a href="#services" class="btn-outline-white">Our Services</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="hero-stat">
-      <span class="hero-stat-num">15+</span>
-      <span class="hero-stat-lbl">Years of Experience</span>
-    </div>
-    <div class="hero-stat">
-      <span class="hero-stat-num">200+</span>
-      <span class="hero-stat-lbl">Clients Served</span>
-    </div>
-    <div class="hero-stat">
-      <span class="hero-stat-num">100%</span>
-      <span class="hero-stat-lbl">Client Focused</span>
+  <div class="wings" aria-hidden="true"><div class="wing"></div><div class="wing"></div><div class="wing"></div></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <p class="eyebrow">Certified Public Accountants</p>
+      <h1>Tax, Accounting and <span>Advisory</span> Services.</h1>
+      <p class="lead">A full-service CPA firm for small businesses nationwide, from monthly bookkeeping to strategic planning.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-teal js-consult">Schedule a Consultation</a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES BAR -->
-<div class="services-bar" id="services">
-  <div class="services-bar-inner">
-    <a href="#" class="service-tab">
-      <div class="service-tab-icon">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="eyebrow">Our Services</p>
+    <h2 class="h2">Everything your business needs, under one roof.</h2>
+    <div class="cards">
+      <div class="card">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>
+        <h3>Bookkeeping</h3>
+        <p>Monthly records, reconciliations and financial statements.</p>
       </div>
-      <h3>Bookkeeping</h3>
-      <p>Accurate monthly records, reconciliations, and financial statements you can count on.</p>
-    </a>
-    <a href="#" class="service-tab">
-      <div class="service-tab-icon">
-        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <div class="card">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/></svg>
+        <h3>Taxation</h3>
+        <p>Tax planning and preparation that reduces your liability and keeps you compliant.</p>
       </div>
-      <h3>Taxation</h3>
-      <p>Strategic tax planning and preparation to minimize liability and keep you compliant.</p>
-    </a>
-    <a href="#" class="service-tab">
-      <div class="service-tab-icon">
-        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <div class="card">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg>
+        <h3>Advisory</h3>
+        <p>Financial reporting, forecasting and guidance for growth.</p>
       </div>
-      <h3>Advisory</h3>
-      <p>Financial reporting, forecasting, and guidance for businesses ready to grow with confidence.</p>
-    </a>
-    <a href="#" class="service-tab">
-      <div class="service-tab-icon">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <div class="card">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 15.5c.6-.3 1.3-.5 2-.5 2.5 0 4 1.8 4 4.5"/></svg>
+        <h3>Consulting</h3>
+        <p>Business planning, cash flow management and financial strategy.</p>
       </div>
-      <h3>Consulting</h3>
-      <p>Business planning, cash flow management, and financial strategy built around your goals.</p>
-    </a>
+    </div>
+    <p class="also">Also available: Payroll Services · Controller Services</p>
   </div>
-</div>
+</section>
 
-<!-- ABOUT STRIP -->
-<section class="about-strip" id="about">
-  <div class="about-strip-text">
-    <div class="section-kicker">About Ulver Financial</div>
-    <h2 class="section-h2">Your numbers.<br><em>Our expertise.</em></h2>
-    <p class="section-body">Ulver Financial is a boutique CPA firm serving small businesses nationwide. We work closely with small business owners and entrepreneurs to keep their finances organized, their taxes optimized, and their business moving forward.</p>
-  </div>
-  <div class="about-strip-divider"></div>
-  <div class="about-strip-points">
-    <div class="about-point">
-      <div class="about-point-dot"></div>
-      <p><strong>Responsive and personal</strong> — you'll always speak with someone who knows your account, not a call center.</p>
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-text">
+      <p class="eyebrow">About Us</p>
+      <h2 class="h2">Your numbers.<br><span>Our expertise.</span></h2>
+      <p>Ulver Financial is a boutique CPA practice built for small business owners. You get the depth of a full-service firm with the attention of a partner who knows your business.</p>
+      <div class="bar"></div>
     </div>
-    <div class="about-point">
-      <div class="about-point-dot"></div>
-      <p><strong>Transparent flat-rate pricing</strong> — no surprise bills. You know exactly what you're paying every month.</p>
-    </div>
-    <div class="about-point">
-      <div class="about-point-dot"></div>
-      <p><strong>Nationwide reach</strong> — we work with small businesses across the country and understand the industries we serve.</p>
-    </div>
-    <div class="about-point">
-      <div class="about-point-dot"></div>
-      <p><strong>QuickBooks certified</strong> — we work in the tools you already use and make them work harder for you.</p>
+    <div class="points">
+      <div class="point"><h3>Responsive and personal</h3><p>You work with someone who knows your account, not a call center.</p></div>
+      <div class="point"><h3>Flat-rate pricing</h3><p>Known monthly costs. No surprise bills.</p></div>
+      <div class="point"><h3>Nationwide reach</h3><p>Based in Boca Raton, serving businesses across the country.</p></div>
+      <div class="point"><h3>QuickBooks certified</h3><p>We work inside the tools you already use.</p></div>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS (live Google reviews) -->
 <section class="testimonials" id="testimonials">
-  <div class="testimonials-header">
-    <div class="section-kicker">Client Reviews</div>
-    <h2 class="section-h2" style="color:#fff">What our clients say.</h2>
+  <div class="wrap">
+    <p class="eyebrow">Our Clients</p>
+    <h2 class="h2">What our clients say</h2>
     <div class="gr-summary" id="gr-summary"></div>
-  </div>
-  <div class="testimonials-grid" id="gr-grid">
-    <div class="gr-loading">Loading reviews…</div>
-  </div>
-  <div class="gr-attrib" id="gr-attrib"></div>
-</section>
-
-<!-- NEWSLETTER -->
-<div class="newsletter" id="contact">
-  <div class="newsletter-text">
-    <h3>Sign Up for Our Newsletter</h3>
-    <p>Tax tips, financial planning insights, and business updates delivered to your inbox.</p>
-  </div>
-  <form class="newsletter-form" onsubmit="return false">
-    <input type="text" placeholder="Your Name"/>
-    <input type="email" placeholder="Your Email Address" style="border-left:1px solid #7BBFDC"/>
-    <button type="submit">Subscribe</button>
-  </form>
-</div>
-
-<!-- FOOTER -->
-<!-- ── CLIENT DOCUMENT UPLOAD CTA ── -->
-<section class="doc-cta" id="upload">
-  <div class="doc-cta-inner">
-    <div class="doc-cta-text">
-      <div class="doc-cta-kicker">Existing Clients</div>
-      <h2 class="doc-cta-h2">Send us your documents, <em>securely</em></h2>
-      <p class="doc-cta-body">Upload tax forms, statements, and paperwork over an encrypted connection — straight to our team, with no account to create.</p>
-    </div>
-    <a href="/upload.html" class="doc-cta-btn" aria-label="Upload a document">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
-      Upload a Document
-    </a>
+    <div class="testimonials-grid" id="gr-grid"><div class="gr-loading">Loading reviews…</div></div>
+    <div class="gr-attrib" id="gr-attrib"></div>
   </div>
 </section>
 
-<footer>
-  <div class="footer-top">
-    <div class="footer-brand">
-      <a href="#" class="nav-logo" style="margin-bottom:14px;display:inline-flex;flex-direction:column">
-        <span class="nav-logo-top">Ulver Financial</span>
-        <span class="nav-logo-sub">Accountants &amp; Advisors</span>
-      </a>
+<section class="upload" id="upload">
+  <div class="wrap">
+    <div class="upload-text">
+      <p class="eyebrow">Existing Clients</p>
+      <h2>Send us your documents, securely.</h2>
+      <p>Upload tax forms and statements over an encrypted connection, straight to our team. No account needed.</p>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Services</div>
-      <ul>
-        <li><a href="#">Monthly Bookkeeping</a></li>
-        <li><a href="#">Tax Planning</a></li>
-        <li><a href="#">Financial Advisory</a></li>
-        <li><a href="#">Payroll Services</a></li>
-        <li><a href="#">Controller Services</a></li>
-        <li><a href="#">Business Consulting</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Information</div>
-      <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Our Process</a></li>
-        <li><a href="/upload.html">Upload Documents</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Our Location</div>
-      <div class="footer-contact-item">
-        <span class="label">Address</span>
-        <span>1489 W Palmetto Park Rd Ste 500</span>
-        <span>Boca Raton, FL 33486</span>
-      </div>
-      <div class="footer-contact-item">
-        <span class="label">Phone</span>
-        <a href="tel:5613180880">(561) 318-0880</a>
-      </div>
-      <div class="footer-contact-item">
-        <span class="label">Email</span>
-        <a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a>
-      </div>
-    </div>
+    <a href="/upload.html" class="btn btn-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Upload a Document</a>
   </div>
-  <div class="footer-bottom">
-    <p>© 2026 Ulver Financial. All rights reserved. | <a href="#">Privacy Policy</a></p>
-    <span class="footer-tagline">Certified Public Accountants &amp; Advisors</span>
-  </div>
-</footer>
+</section>
 
-
-<!-- CONSULTATION MODAL -->
-<div class="consult-overlay" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="consultTitle" aria-hidden="true">
-  <div class="consult-modal">
-    <button class="consult-close" type="button" aria-label="Close" data-consult-close>&times;</button>
-    <div class="consult-head">
-      <div class="section-kicker">Book a Meeting</div>
-      <h3 id="consultTitle">Schedule a Consultation</h3>
-      <p>Tell us a little about your needs and we'll reach out within one business day to set up your free consultation.</p>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-text">
+      <p class="eyebrow">Get Started</p>
+      <h2 class="h2">Schedule a free consultation.</h2>
+      <p>Tell us a little about your business. We reply within one business day.</p>
+      <p class="direct">Call <a href="tel:5613180880">(561) 318-0880</a><br>Email <a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></p>
     </div>
-    <div class="consult-body" id="consultFormWrap">
-      <form id="consultForm" novalidate>
-        <div class="consult-row">
-          <div class="consult-field">
-            <label for="cf-name">Full Name <span class="req">*</span></label>
-            <input type="text" id="cf-name" name="name" required autocomplete="name"/>
-          </div>
-          <div class="consult-field">
-            <label for="cf-business">Business Name</label>
-            <input type="text" id="cf-business" name="business" autocomplete="organization"/>
-          </div>
-        </div>
-        <div class="consult-row">
-          <div class="consult-field">
-            <label for="cf-email">Email <span class="req">*</span></label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email"/>
-          </div>
-          <div class="consult-field">
-            <label for="cf-phone">Phone <span class="req">*</span></label>
-            <input type="tel" id="cf-phone" name="phone" required autocomplete="tel"/>
-          </div>
-        </div>
-        <div class="consult-row">
-          <div class="consult-field">
-            <label for="cf-service">Service of Interest</label>
+    <div class="consult">
+      <div id="consultFormWrap">
+        <form id="consultForm" novalidate>
+          <div class="field"><label for="cf-name">Full name *</label><input type="text" id="cf-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="cf-business">Business name</label><input type="text" id="cf-business" name="business" autocomplete="organization"></div>
+          <div class="field"><label for="cf-email">Email *</label><input type="email" id="cf-email" name="email" required autocomplete="email"></div>
+          <div class="field"><label for="cf-phone">Phone *</label><input type="tel" id="cf-phone" name="phone" required autocomplete="tel"></div>
+          <div class="field"><label for="cf-service">Service of interest</label>
             <select id="cf-service" name="service">
               <option value="">Select a service…</option>
-              <option>Bookkeeping</option>
-              <option>Taxation</option>
-              <option>Advisory</option>
-              <option>Consulting</option>
-              <option>Not sure yet</option>
-            </select>
+              <option>Bookkeeping</option><option>Taxation</option><option>Advisory</option><option>Consulting</option><option>Not sure yet</option>
+            </select></div>
+          <div class="field"><label for="cf-time">Preferred time</label>
+            <select id="cf-time" name="preferred_time"><option>Morning</option><option>Afternoon</option><option>Either</option></select></div>
+          <div class="field full"><label for="cf-message">How can we help?</label><textarea id="cf-message" name="message" placeholder="A sentence or two about what you're looking for…"></textarea></div>
+          <div class="consult-actions">
+            <button type="submit" class="btn btn-teal consult-submit">Request My Consultation</button>
+            <p class="consult-note">We'll never share your information. Expect a reply within one business day.</p>
           </div>
-          <div class="consult-field">
-            <label for="cf-time">Preferred Time</label>
-            <select id="cf-time" name="preferred_time">
-              <option>Morning</option>
-              <option>Afternoon</option>
-              <option>Either</option>
-            </select>
-          </div>
-        </div>
-        <div class="consult-field">
-          <label for="cf-message">How can we help?</label>
-          <textarea id="cf-message" name="message" placeholder="A sentence or two about what you're looking for…"></textarea>
-        </div>
-        <button type="submit" class="consult-submit">Request My Consultation</button>
-        <p class="consult-note">We'll never share your information. Expect a reply within one business day.</p>
-      </form>
-    </div>
-    <div class="consult-success" id="consultSuccess">
-      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      <h3>Thank you!</h3>
-      <p>Your consultation request has been received. Someone from Ulver Financial will be in touch within one business day.</p>
+        </form>
+      </div>
+      <div class="consult-success" id="consultSuccess" role="status">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h3>Thank you!</h3>
+        <p>Your consultation request has been received. Someone from Ulver Financial will be in touch within one business day.</p>
+      </div>
     </div>
   </div>
-</div>
+</section>
+
+<section class="newsletter">
+  <div class="wrap">
+    <div class="newsletter-text">
+      <h2>Sign up for our newsletter</h2>
+      <p>Tax tips, planning insights and business updates.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="return false">
+      <label for="nl-name" class="sr-only">Your name</label>
+      <input id="nl-name" type="text" placeholder="Your name" autocomplete="name">
+      <label for="nl-email" class="sr-only">Email address</label>
+      <input id="nl-email" type="email" placeholder="Your email address" autocomplete="email">
+      <button type="submit" class="btn btn-dark">Subscribe</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a href="#home" class="lockup" aria-label="Ulver Financial, home">
+        <img src="/images/ulver-logo-reverse.png" alt="" width="52" height="44">
+        <span class="lockup-text">
+          <span class="lockup-name">Ulver Financial</span>
+        </span>
+      </a>
+      <p>Tax, accounting and advisory services for small businesses nationwide.</p>
+    </div>
+    <div class="footer-col">
+      <h3>SERVICES</h3>
+      <ul>
+        <li><a href="#services">Monthly Bookkeeping</a></li>
+        <li><a href="#services">Tax Planning</a></li>
+        <li><a href="#services">Financial Advisory</a></li>
+        <li><a href="#services">Payroll Services</a></li>
+        <li><a href="#services">Controller Services</a></li>
+        <li><a href="#services">Business Consulting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>INFORMATION</h3>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#about">Our Process</a></li>
+        <li><a href="/upload.html">Upload Documents</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>LOCATION</h3>
+      <p>1489 W Palmetto Park Rd, Ste 500<br>Boca Raton, FL 33486</p>
+      <p><a href="tel:5613180880">(561) 318-0880</a><br><a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Ulver Financial. All rights reserved.</span>
+  </div>
+</footer>
 
 <script>
 (function(){
@@ -531,38 +444,20 @@ body.modal-open{overflow:hidden}
     });
   }
 
-  var modal = document.getElementById('consultModal');
+  /* ── "Schedule a Consultation" buttons: scroll to the form and focus it ── */
+  document.querySelectorAll('.js-consult').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setTimeout(function(){
+        var first = document.getElementById('cf-name');
+        if(first){ first.focus({preventScroll:true}); }
+      }, 450);
+    });
+  });
+
+  /* ── CONSULTATION FORM ── */
   var form = document.getElementById('consultForm');
   var wrap = document.getElementById('consultFormWrap');
   var success = document.getElementById('consultSuccess');
-  var lastFocused = null;
-
-  function openModal(e){
-    if(e) e.preventDefault();
-    lastFocused = document.activeElement;
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden','false');
-    document.body.classList.add('modal-open');
-    var first = document.getElementById('cf-name');
-    if(first){ setTimeout(function(){ first.focus(); }, 60); }
-  }
-  function closeModal(){
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden','true');
-    document.body.classList.remove('modal-open');
-    if(lastFocused){ lastFocused.focus(); }
-  }
-
-  document.querySelectorAll('.js-consult').forEach(function(btn){
-    btn.addEventListener('click', openModal);
-  });
-  document.querySelectorAll('[data-consult-close]').forEach(function(btn){
-    btn.addEventListener('click', closeModal);
-  });
-  modal.addEventListener('click', function(e){ if(e.target === modal){ closeModal(); } });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && modal.classList.contains('open')){ closeModal(); }
-  });
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -591,7 +486,7 @@ body.modal-open{overflow:hidden}
 </script>
 
 <script>
-/* Live Google reviews — replaces the old hardcoded testimonials.
+/* Live Google reviews (unchanged from the previous site).
    Never renders fabricated quotes: with no backend yet it shows only the
    "Read our reviews on Google" button (fill GOOGLE_REVIEWS_URL), and the
    real quotes appear once SCRIPT_URL points at your deployed Apps Script. */
@@ -600,19 +495,12 @@ body.modal-open{overflow:hidden}
   var SCRIPT_URL = 'YOUR_APPS_SCRIPT_EXEC_URL';        // deployed Apps Script /exec URL (quotes + rating)
   var GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/RUTuWgGbzHxGRrbX9';  // direct link to your Google reviews page (powers the button alone)
   var MAX_CARDS = 3;                                    // quotes shown in the grid
-  var PREVIEW = false;                                  // true = preview styling with sample data; never ship as true
   // ==================
 
   var grid = document.getElementById('gr-grid');
   var sumEl = document.getElementById('gr-summary');
   var attrEl = document.getElementById('gr-attrib');
   if (!grid) return;
-
-  var SAMPLE = { ok:true, overallRating:5, totalRatings:27, googleMapsUri:'#', reviews:[
-    {author:'Marcus Reyes',authorUrl:'#',rating:5,time:'2 weeks ago',text:'Ulver handled a messy multi-year filing without a single misstep. Clear, calm, and genuinely on our side.'},
-    {author:'Priya Nair',authorUrl:'#',rating:5,time:'a month ago',text:'They found deductions our last accountant missed for years. Worth every dollar.'},
-    {author:'Dana Whitfield',authorUrl:'#',rating:5,time:'3 months ago',text:'Responsive, precise, and easy to talk to. I finally understand my own books.'}
-  ]};
 
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function stars(n){var f=Math.round(n),o='';for(var i=1;i<=5;i++){o+='<span class="'+(i<=f?'':'off')+'">★</span>';}return o;}
@@ -628,14 +516,14 @@ body.modal-open{overflow:hidden}
     if (!data || !data.ok || !data.reviews || !data.reviews.length) return renderFallback();
     if (data.overallRating){
       sumEl.innerHTML = '<span class="gr-score">'+Number(data.overallRating).toFixed(1)+'</span>'+
-        '<span class="gr-stars">'+stars(data.overallRating)+'</span>'+
+        '<span class="gr-stars" aria-hidden="true">'+stars(data.overallRating)+'</span>'+
         '<span>'+(data.totalRatings||0)+' Google reviews</span>';
     }
     grid.innerHTML = data.reviews.slice(0, MAX_CARDS).map(function(r){
       var name = r.authorUrl ? '<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener">'+esc(r.author)+'</a>' : esc(r.author);
       return '<div class="testimonial-card">'+
-        '<span class="testimonial-quote-mark">“</span>'+
-        '<span class="gr-stars">'+stars(r.rating)+'</span>'+
+        '<span class="testimonial-quote-mark" aria-hidden="true">“</span>'+
+        '<span class="gr-stars" role="img" aria-label="'+esc(r.rating)+' out of 5 stars">'+stars(r.rating)+'</span>'+
         '<blockquote>'+esc(r.text)+'</blockquote>'+
         '<div class="testimonial-sig"><span class="testimonial-name">'+name+'</span>'+
         '<span class="testimonial-title">via Google'+(r.time?' · '+esc(r.time):'')+'</span></div>'+
@@ -650,7 +538,6 @@ body.modal-open{overflow:hidden}
     attrEl.innerHTML = button(url);
   }
 
-  if (PREVIEW){ renderFeed(SAMPLE); return; }
   if (SCRIPT_URL && SCRIPT_URL !== 'YOUR_APPS_SCRIPT_EXEC_URL'){
     fetch(SCRIPT_URL).then(function(r){return r.json();}).then(renderFeed).catch(renderFallback);
   } else { renderFallback(); }
