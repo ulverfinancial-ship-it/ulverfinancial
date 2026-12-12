@@ -1,0 +1,22 @@
+# Ulver Financial — Cat60 Hosting cPanel / Apache Configuration
+DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 301 Redirects for retired standalone category URLs
+  RewriteRule ^services/bookkeeping-service/?$ /services/certified-public-accountant/ [R=301,L]
+  RewriteRule ^services/tax-preparation-service/?$ /services/tax-consultant/ [R=301,L]
+  RewriteRule ^services/financial-consultant/?$ /services/certified-public-accountant/ [R=301,L]
+
+  # Enforce trailing slash on directories
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

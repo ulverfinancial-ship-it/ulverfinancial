@@ -1,538 +1,453 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3MFR5F4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-  <!-- End Google Tag Manager -->
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ulver Financial | Certified Public Accountants &amp; Advisors</title>
-<meta name="description" content="Ulver Financial is a full-service CPA firm in Boca Raton, FL, serving small businesses nationwide with bookkeeping, tax, advisory and consulting services.">
-<meta property="og:title" content="Ulver Financial | Tax, Accounting and Advisory Services">
-<meta property="og:description" content="A full-service CPA firm for small businesses nationwide, from monthly bookkeeping to strategic planning.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ulverfinancial.com/">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* Ulver Financial brand v2: midnight + teal, Cormorant Garamond headings, Nunito Sans body */
-:root{
-  --midnight:#1C2633; --charcoal:#2B303A; --teal:#00CCC2; --teal-mid:#00B7B3; --teal-deep:#056D78;
-  --teal-soft:#80E6E1; --teal-wash:#E6F9F8; --mist:#F5F5F5; --stone:#D9D9D6; --ink:#1C2633; --ink-muted:#3F444E;
-  --display:'Cormorant Garamond',Garamond,Georgia,serif; --sans:'Nunito Sans',Calibri,Arial,sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;overflow-x:hidden}
-img{max-width:100%;display:block}
-a{color:var(--teal-deep)} a:hover{color:var(--midnight)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.wrap{max-width:1200px;margin:0 auto;padding-left:32px;padding-right:32px}
-.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--teal-deep);margin:0 0 12px}
-.h2{font-family:var(--display);font-weight:300;font-size:44px;line-height:1.1;margin:0}
-.btn{display:inline-block;text-decoration:none;padding:16px 28px;border-radius:4px;font-weight:700;font-size:16px;font-family:var(--sans);border:0;cursor:pointer;transition:background .2s,color .2s}
-.btn-teal{background:var(--teal);color:var(--midnight)} .btn-teal:hover{background:var(--teal-mid);color:var(--midnight)}
-.btn-ghost{color:#fff;border:1px solid #fff;padding:15px 27px} .btn-ghost:hover{background:#fff;color:var(--midnight)}
-.btn-dark{background:var(--midnight);color:#fff} .btn-dark:hover{background:var(--charcoal);color:#fff}
-
-/* top bar */
-.topbar{background:var(--charcoal);color:var(--stone);font-size:13px}
-.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding-top:8px;padding-bottom:8px}
-.topbar a{color:var(--teal);text-decoration:none} .topbar a:hover{color:#fff}
-.topbar-right{display:flex;gap:24px;flex-wrap:wrap}
-
-/* header */
-.site-header{background:#fff;border-bottom:1px solid var(--stone);position:sticky;top:0;z-index:200}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;position:relative}
-.lockup{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--midnight)}
-.lockup .logo{height:64px;width:auto;margin:-6px 0 -6px -8px}
-.nav-links{display:flex;align-items:center;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
-.nav-links a{color:var(--midnight);text-decoration:none} .nav-links a:hover{color:var(--teal-deep)}
-.nav-links a.btn{color:var(--midnight);padding:12px 20px}
-.nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 10px;background:none;border:0;cursor:pointer}
-.nav-toggle span{display:block;width:24px;height:2px;background:var(--midnight);transition:transform .25s,opacity .25s}
-.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.nav-toggle.open span:nth-child(2){opacity:0}
-.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-/* hero */
-.hero{background:var(--midnight);color:#fff;position:relative;overflow:hidden}
-.wings{position:absolute;right:0;top:64px;width:38%;display:flex;flex-direction:column;gap:32px}
-.wing{height:88px;background:var(--teal);border-radius:0 0 0 88px}
-.wing:nth-child(1){width:100%} .wing:nth-child(2){width:78%;align-self:flex-end} .wing:nth-child(3){width:46%;align-self:flex-end;background:var(--teal-deep)}
-.hero .wrap{padding-top:96px;padding-bottom:96px;position:relative}
-.hero-content{max-width:640px}
-.hero .eyebrow{color:var(--teal);font-weight:700}
-.hero h1{margin:0;font-family:var(--display);font-weight:300;font-size:64px;line-height:1.05;letter-spacing:-.01em}
-.hero h1 span{color:var(--teal)}
-.hero p.lead{margin:24px 0 0;font-size:18px;line-height:30px;color:var(--stone);max-width:540px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
-
-/* services */
-.services{background:var(--mist)}
-.services .wrap{padding-top:96px;padding-bottom:96px}
-.services .h2{max-width:640px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:48px}
-.card{background:#fff;padding:32px 28px;border-top:4px solid var(--teal)}
-.card svg{width:32px;height:32px;fill:none;stroke:var(--teal-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.card h3{margin:20px 0 8px;font-family:var(--display);font-weight:500;font-size:26px}
-.card p{margin:0;font-size:15px;line-height:24px;color:var(--ink-muted)}
-
-/* about */
-.about .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:64px}
-.about-text{flex:1 1 360px;min-width:0}
-.about-text .h2{font-size:52px;line-height:1.05}
-.about-text .h2 span{color:var(--teal-deep);font-style:italic}
-.about-text p{margin:24px 0 0;font-size:17px;line-height:28px;color:var(--ink-muted);max-width:440px}
-.bar{margin-top:32px;height:4px;width:96px;background:var(--teal)}
-.points{flex:999 1 560px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 48px;align-content:start}
-.point::before{content:"";display:block;width:40px;height:4px;background:var(--teal);margin-bottom:16px}
-.point h3{margin:0 0 8px;font-size:18px;font-weight:700}
-.point p{margin:0;font-size:15px;line-height:24px;color:var(--ink-muted)}
-
-/* reviews (filled by the live Google reviews script) */
-.testimonials{background:var(--mist)}
-.testimonials .wrap{padding-top:96px;padding-bottom:96px}
-.gr-summary{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--ink-muted);font-size:15px;flex-wrap:wrap}
-.gr-summary:empty{display:none}
-.gr-score{font-family:var(--display);font-size:40px;font-weight:500;color:var(--midnight);line-height:1}
-.gr-stars{color:var(--teal-deep);letter-spacing:2px;line-height:1}
-.gr-stars .off{color:var(--stone)}
-.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:48px}
-.testimonials-grid:empty{display:none}
-.testimonial-card{background:#fff;padding:32px;border:1px solid var(--stone);display:flex;flex-direction:column}
-.testimonial-quote-mark{font-family:var(--display);font-size:64px;line-height:.6;color:var(--teal);height:32px}
-.testimonial-card .gr-stars{display:block;margin:12px 0 14px;font-size:16px}
-.testimonial-card blockquote{margin:0;font-size:16px;line-height:26px;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
-.testimonial-sig{margin-top:auto;padding-top:20px}
-.testimonial-name{display:block;font-weight:700;color:var(--midnight);font-size:15px}
-.testimonial-name a{color:inherit;text-decoration:none} .testimonial-name a:hover{text-decoration:underline}
-.testimonial-title{display:block;margin-top:4px;font-size:14px;color:var(--ink-muted)}
-.gr-loading{grid-column:1/-1;text-align:center;padding:40px;color:var(--ink-muted);font-size:17px}
-.gr-attrib{margin-top:40px}
-.gr-attrib:empty{display:none}
-.gr-attrib a{display:inline-block;text-decoration:none;color:var(--midnight);border:1px solid var(--midnight);padding:15px 27px;border-radius:4px;font-weight:700;font-size:16px}
-.gr-attrib a:hover{background:var(--midnight);color:#fff}
-
-/* upload band */
-.upload{background:var(--teal);color:var(--midnight)}
-.upload .wrap{padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
-.upload-text{flex:1 1 480px;min-width:0}
-.upload .eyebrow{color:var(--midnight);font-weight:700;margin-bottom:8px}
-.upload h2{margin:0;font-family:var(--display);font-weight:500;font-size:38px;line-height:1.1}
-.upload p{margin:12px 0 0;font-size:16px;line-height:26px;max-width:560px}
-.upload .btn-dark{display:inline-flex;align-items:center;gap:10px}
-.upload .btn-dark svg{width:18px;height:18px;fill:none;stroke:var(--teal);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-
-/* contact */
-.contact .wrap{padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:64px}
-.contact-text{flex:1 1 420px;min-width:0}
-.contact-text .h2{font-size:44px}
-.contact-text p{margin:16px 0 0;font-size:16px;line-height:26px;color:var(--ink-muted)}
-.contact-text p.direct{margin-top:32px;line-height:28px;color:var(--ink)}
-.consult{flex:1 1 480px;min-width:0;background:var(--mist);padding:32px}
-#consultForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field.full{grid-column:1/-1}
-.field label{font-size:12px;letter-spacing:.08em;font-weight:600;color:var(--ink-muted);text-transform:uppercase}
-.field input,.field select,.field textarea{height:44px;border:0;border-bottom:1px solid var(--stone);background:var(--teal-wash);padding:0 12px;font:16px var(--sans);color:var(--ink);border-radius:0}
-.field textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--teal-deep)}
-.consult-actions{grid-column:1/-1}
-.consult-note{margin:12px 0 0;font-size:13px;color:var(--ink-muted)}
-.consult-success{display:none;text-align:center;padding:40px 16px}
-.consult-success.show{display:block}
-.consult-success svg{width:56px;height:56px;stroke:var(--teal-deep);fill:none;stroke-width:2;margin:0 auto 20px}
-.consult-success h3{font-family:var(--display);font-weight:500;font-size:32px;margin:0 0 10px}
-.consult-success p{margin:0 auto;max-width:360px;font-size:16px;line-height:26px;color:var(--ink-muted)}
-
-/* newsletter */
-.newsletter{background:var(--mist);border-top:1px solid var(--stone)}
-.newsletter .wrap{padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.newsletter-text{flex:1 1 400px;min-width:0}
-.newsletter h2{margin:0;font-family:var(--display);font-weight:500;font-size:30px}
-.newsletter p{margin:6px 0 0;font-size:15px;color:var(--ink-muted)}
-.newsletter-form{display:flex;flex-wrap:wrap;gap:12px;flex:1 1 480px;min-width:0}
-.newsletter-form input{flex:1 1 180px;height:48px;border:1px solid var(--stone);background:#fff;padding:0 14px;font:16px var(--sans);color:var(--ink);border-radius:4px}
-.newsletter-form button{height:48px;padding:0 28px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* footer */
-footer{background:var(--midnight);color:var(--stone);font-size:14px}
-footer::before{content:"";display:block;height:4px;width:120px;background:var(--teal)}
-.footer-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;padding-top:64px;padding-bottom:32px}
-.footer-brand .lockup{color:#fff}
-.footer-brand .lockup .logo{height:60px;margin:-6px 0 -6px -8px}
-.footer-brand p{margin:16px 0 0;line-height:22px}
-.footer-col h3{margin:0 0 14px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--teal);font-weight:700}
-.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.footer-col a{color:var(--stone);text-decoration:none} .footer-col a:hover{color:#fff}
-.footer-col p{margin:0 0 12px;line-height:24px}
-.footer-col p a{color:var(--teal)}
-.footer-bottom{border-top:1px solid #3F444E;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:20px;padding-bottom:32px;font-size:13px}
-.footer-bottom a{color:var(--teal);text-decoration:none} .footer-bottom a:hover{color:#fff}
-
-/* responsive */
-@media (max-width:960px){
-  .wings{display:none}
-  .nav-toggle{display:flex}
-  .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:3px solid var(--teal);box-shadow:0 22px 44px rgba(28,38,51,.18);padding:6px 0 14px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s,transform .22s,visibility .22s}
-  .nav-links.open{opacity:1;visibility:visible;transform:none}
-  .nav-links li a{display:block;padding:14px 32px}
-  .nav-links li a.btn{margin:8px 32px 0;text-align:center;padding:14px 20px}
-}
-@media (max-width:640px){
-  .wrap{padding-left:20px;padding-right:20px}
-  .topbar{display:none}
-  .site-header .lockup .logo{height:50px;margin:-4px 0 -4px -6px}
-  .nav-links li a{padding-left:20px;padding-right:20px} .nav-links li a.btn{margin-left:20px;margin-right:20px}
-  .hero .wrap{padding-top:64px;padding-bottom:64px}
-  .hero h1{font-size:44px}
-  .services .wrap,.about .wrap,.testimonials .wrap,.contact .wrap{padding-top:64px;padding-bottom:64px}
-  .h2,.contact-text .h2{font-size:34px} .about-text .h2{font-size:40px}
-  .consult{padding:24px 20px}
-  #consultForm{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-
-<div class="topbar">
-  <div class="wrap">
-    <span class="topbar-right"><a href="tel:5613180880">(561) 318-0880</a><a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></span>
-  </div>
-</div>
-
-<header class="site-header">
-  <div class="wrap">
-    <a href="#home" class="lockup">
-      <img class="logo" src="/images/ulver-logo-horizontal-primary.svg" alt="Ulver Financial, Accountants &amp; Advisors" width="278" height="64">
-    </a>
-    <nav aria-label="Main">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#testimonials">Our Clients</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/upload.html">Upload a Document</a></li>
-        <li><a href="#contact" class="btn btn-teal js-consult">Schedule a Consultation</a></li>
-      </ul>
-    </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<main>
-<section class="hero" id="home">
-  <div class="wings" aria-hidden="true"><div class="wing"></div><div class="wing"></div><div class="wing"></div></div>
-  <div class="wrap">
-    <div class="hero-content">
-      <p class="eyebrow">Certified Public Accountants</p>
-      <h1>Tax, Accounting and <span>Advisory</span> Services.</h1>
-      <p class="lead">A full-service CPA firm for small businesses nationwide, from monthly bookkeeping to strategic planning.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-teal js-consult">Schedule a Consultation</a>
-        <a href="#services" class="btn btn-ghost">Our Services</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="wrap">
-    <p class="eyebrow">Our Services</p>
-    <h2 class="h2">Everything your business needs, under one roof.</h2>
-    <div class="cards">
-      <div class="card">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h8M8 8h4"/></svg>
-        <h3>Bookkeeping</h3>
-        <p>Monthly records, reconciliations and financial statements.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/></svg>
-        <h3>Taxation</h3>
-        <p>Tax planning and preparation that reduces your liability and keeps you compliant.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg>
-        <h3>Advisory</h3>
-        <p>Financial reporting, forecasting and guidance for growth.</p>
-      </div>
-      <div class="card">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M15 15.5c.6-.3 1.3-.5 2-.5 2.5 0 4 1.8 4 4.5"/></svg>
-        <h3>Consulting</h3>
-        <p>Business planning, cash flow management and financial strategy.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <div class="about-text">
-      <p class="eyebrow">About Us</p>
-      <h2 class="h2">Your numbers.<br><span>Our expertise.</span></h2>
-      <p>Ulver Financial is a boutique CPA practice built for small business owners. You get the depth of a full-service firm with the attention of a partner who knows your business.</p>
-      <div class="bar"></div>
-    </div>
-    <div class="points">
-      <div class="point"><h3>Responsive and personal</h3><p>You work with someone who knows your account, not a call center.</p></div>
-      <div class="point"><h3>Flat-rate pricing</h3><p>Known monthly costs. No surprise bills.</p></div>
-      <div class="point"><h3>Nationwide reach</h3><p>Based in Boca Raton, serving businesses across the country.</p></div>
-      <div class="point"><h3>QuickBooks certified</h3><p>We work inside the tools you already use.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="testimonials" id="testimonials">
-  <div class="wrap">
-    <p class="eyebrow">Our Clients</p>
-    <h2 class="h2">What our clients say</h2>
-    <div class="gr-summary" id="gr-summary"></div>
-    <div class="testimonials-grid" id="gr-grid"><div class="gr-loading">Loading reviews…</div></div>
-    <div class="gr-attrib" id="gr-attrib"></div>
-  </div>
-</section>
-
-<section class="upload" id="upload">
-  <div class="wrap">
-    <div class="upload-text">
-      <p class="eyebrow">Existing Clients</p>
-      <h2>Send us your documents, securely.</h2>
-      <p>Upload tax forms and statements over an encrypted connection, straight to our team. No account needed.</p>
-    </div>
-    <a href="/upload.html" class="btn btn-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Upload a Document</a>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="contact-text">
-      <p class="eyebrow">Get Started</p>
-      <h2 class="h2">Schedule a free consultation.</h2>
-      <p>Tell us a little about your business. We reply within one business day.</p>
-      <p class="direct">Call <a href="tel:5613180880">(561) 318-0880</a><br>Email <a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></p>
-    </div>
-    <div class="consult">
-      <div id="consultFormWrap">
-        <form id="consultForm" novalidate>
-          <div class="field"><label for="cf-name">Full name *</label><input type="text" id="cf-name" name="name" required autocomplete="name"></div>
-          <div class="field"><label for="cf-business">Business name</label><input type="text" id="cf-business" name="business" autocomplete="organization"></div>
-          <div class="field"><label for="cf-email">Email *</label><input type="email" id="cf-email" name="email" required autocomplete="email"></div>
-          <div class="field"><label for="cf-phone">Phone *</label><input type="tel" id="cf-phone" name="phone" required autocomplete="tel"></div>
-          <div class="field"><label for="cf-service">Service of interest</label>
-            <select id="cf-service" name="service">
-              <option value="">Select a service…</option>
-              <option>Bookkeeping</option><option>Taxation</option><option>Advisory</option><option>Consulting</option><option>Not sure yet</option>
-            </select></div>
-          <div class="field"><label for="cf-time">Preferred time</label>
-            <select id="cf-time" name="preferred_time"><option>Morning</option><option>Afternoon</option><option>Either</option></select></div>
-          <div class="field full"><label for="cf-message">How can we help?</label><textarea id="cf-message" name="message" placeholder="A sentence or two about what you're looking for…"></textarea></div>
-          <div class="consult-actions">
-            <button type="submit" class="btn btn-teal consult-submit">Request My Consultation</button>
-            <p class="consult-note">We'll never share your information. Expect a reply within one business day.</p>
-          </div>
-        </form>
-      </div>
-      <div class="consult-success" id="consultSuccess" role="status">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <h3>Thank you!</h3>
-        <p>Your consultation request has been received. Someone from Ulver Financial will be in touch within one business day.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="newsletter">
-  <div class="wrap">
-    <div class="newsletter-text">
-      <h2>Sign up for our newsletter</h2>
-      <p>Tax tips, planning insights and business updates.</p>
-    </div>
-    <form class="newsletter-form" onsubmit="return false">
-      <label for="nl-name" class="sr-only">Your name</label>
-      <input id="nl-name" type="text" placeholder="Your name" autocomplete="name">
-      <label for="nl-email" class="sr-only">Email address</label>
-      <input id="nl-email" type="email" placeholder="Your email address" autocomplete="email">
-      <button type="submit" class="btn btn-dark">Subscribe</button>
-    </form>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap footer-top">
-    <div class="footer-brand">
-      <a href="#home" class="lockup">
-        <img class="logo" src="/images/ulver-logo-horizontal-reverse.svg" alt="Ulver Financial, Accountants &amp; Advisors" width="260" height="60">
-      </a>
-      <p>Tax, accounting and advisory services for small businesses nationwide.</p>
-    </div>
-    <div class="footer-col">
-      <h3>SERVICES</h3>
-      <ul>
-        <li><a href="#services">Monthly Bookkeeping</a></li>
-        <li><a href="#services">Tax Planning</a></li>
-        <li><a href="#services">Financial Advisory</a></li>
-        <li><a href="#services">Payroll Services</a></li>
-        <li><a href="#services">Controller Services</a></li>
-        <li><a href="#services">Business Consulting</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>INFORMATION</h3>
-      <ul>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#about">Our Process</a></li>
-        <li><a href="/upload.html">Upload Documents</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>LOCATION</h3>
-      <p>1489 W Palmetto Park Rd, Ste 500<br>Boca Raton, FL 33486</p>
-      <p><a href="tel:5613180880">(561) 318-0880</a><br><a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></p>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© 2026 Ulver Financial. All rights reserved.</span>
-  </div>
-</footer>
-
-<script>
-(function(){
-  /* ─────────────────────────────────────────────────────────────
-     TO RECEIVE SUBMISSIONS BY EMAIL: paste your form endpoint URL
-     between the quotes below (e.g. from Formspree or Web3Forms).
-     Leave it empty ("") to keep demo mode, where the form shows the
-     thank-you message but does not send anything.
-     ───────────────────────────────────────────────────────────── */
-  var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyu1aKyiQH-aMdIZA7BI5wxxRbI3N4WQoSntsc-j0-9yLHBjMFhusnBPYM6JvhVr2E/exec";
-
-  /* ── MOBILE NAV TOGGLE ── */
-  var navToggle = document.getElementById('navToggle');
-  var navLinks = document.getElementById('navLinks');
-  if(navToggle && navLinks){
-    navToggle.addEventListener('click', function(){
-      var open = navLinks.classList.toggle('open');
-      navToggle.classList.toggle('open', open);
-      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    navLinks.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){
-        navLinks.classList.remove('open');
-        navToggle.classList.remove('open');
-        navToggle.setAttribute('aria-expanded','false');
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Accountant, CPA &amp; Tax Consultant Located in Boca Raton, FL</title>
+    <meta name="description" content="Located in Boca Raton, FL — Certified Public Accountant, Accountant, Tax Consultant, and Accounting Firm services. Schedule a free consultation at (561) 318-0880." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ulverfinancial.com/" />
+    <meta name="theme-color" content="#1C2633" />
+    <meta property="og:site_name" content="Ulver Financial" />
+    <meta property="og:title" content="Accountant, CPA &amp; Tax Consultant Located in Boca Raton, FL" />
+    <meta property="og:description" content="Located in Boca Raton, FL — Certified Public Accountant, Accountant, Tax Consultant, and Accounting Firm services. Schedule a free consultation at (561) 318-0880." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ulverfinancial.com/" />
+    <meta property="og:image" content="https://ulverfinancial.com/images/hero-1.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Accountant, CPA &amp; Tax Consultant Located in Boca Raton, FL" />
+    <meta name="twitter:description" content="Located in Boca Raton, FL — Certified Public Accountant, Accountant, Tax Consultant, and Accounting Firm services. Schedule a free consultation at (561) 318-0880." />
+    <meta name="twitter:image" content="https://ulverfinancial.com/images/hero-1.jpg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <!-- Consent Mode v2 default (denied until user accepts) + GTM GTM-W3MFR5F4 -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
       });
-    });
-  }
-
-  /* ── "Schedule a Consultation" buttons: scroll to the form and focus it ── */
-  document.querySelectorAll('.js-consult').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      setTimeout(function(){
-        var first = document.getElementById('cf-name');
-        if(first){ first.focus({preventScroll:true}); }
-      }, 450);
-    });
-  });
-
-  /* ── CONSULTATION FORM ── */
-  var form = document.getElementById('consultForm');
-  var wrap = document.getElementById('consultFormWrap');
-  var success = document.getElementById('consultSuccess');
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!form.checkValidity()){ form.reportValidity(); return; }
-    if(FORM_ENDPOINT){
-      var btn = form.querySelector('.consult-submit');
-      btn.disabled = true; btn.textContent = 'Sending…';
-      var payload = {};
-      new FormData(form).forEach(function(value, key){ payload[key] = value; });
-      fetch(FORM_ENDPOINT, { method:'POST', body:JSON.stringify(payload) })
-        .then(function(){ showSuccess(); })
-        .catch(function(){
-          btn.disabled = false; btn.textContent = 'Request My Consultation';
-          alert('Sorry, something went wrong. Please call us at (561) 318-0880.');
-        });
-    } else {
-      showSuccess(); /* demo mode */
-    }
-  });
-
-  function showSuccess(){
-    wrap.style.display = 'none';
-    success.classList.add('show');
-  }
-})();
-</script>
-
-<script>
-/* Live Google reviews (unchanged from the previous site).
-   Never renders fabricated quotes: with no backend yet it shows only the
-   "Read our reviews on Google" button (fill GOOGLE_REVIEWS_URL), and the
-   real quotes appear once SCRIPT_URL points at your deployed Apps Script. */
-(function () {
-  // ===== CONFIG =====
-  var SCRIPT_URL = 'YOUR_APPS_SCRIPT_EXEC_URL';        // deployed Apps Script /exec URL (quotes + rating)
-  var GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/RUTuWgGbzHxGRrbX9';  // direct link to your Google reviews page (powers the button alone)
-  var MAX_CARDS = 3;                                    // quotes shown in the grid
-  // ==================
-
-  var grid = document.getElementById('gr-grid');
-  var sumEl = document.getElementById('gr-summary');
-  var attrEl = document.getElementById('gr-attrib');
-  if (!grid) return;
-
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function stars(n){var f=Math.round(n),o='';for(var i=1;i<=5;i++){o+='<span class="'+(i<=f?'':'off')+'">★</span>';}return o;}
-
-  function reviewsUrl(data){
-    if (data && data.googleMapsUri && data.googleMapsUri !== '#') return data.googleMapsUri;
-    if (GOOGLE_REVIEWS_URL && GOOGLE_REVIEWS_URL !== 'YOUR_GOOGLE_REVIEWS_URL') return GOOGLE_REVIEWS_URL;
-    return '';
-  }
-  function button(url){ return url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener">Read our reviews on Google</a>' : ''; }
-
-  function renderFeed(data){
-    if (!data || !data.ok || !data.reviews || !data.reviews.length) return renderFallback();
-    if (data.overallRating){
-      sumEl.innerHTML = '<span class="gr-score">'+Number(data.overallRating).toFixed(1)+'</span>'+
-        '<span class="gr-stars" aria-hidden="true">'+stars(data.overallRating)+'</span>'+
-        '<span>'+(data.totalRatings||0)+' Google reviews</span>';
-    }
-    grid.innerHTML = data.reviews.slice(0, MAX_CARDS).map(function(r){
-      var name = r.authorUrl ? '<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener">'+esc(r.author)+'</a>' : esc(r.author);
-      return '<div class="testimonial-card">'+
-        '<span class="testimonial-quote-mark" aria-hidden="true">“</span>'+
-        '<span class="gr-stars" role="img" aria-label="'+esc(r.rating)+' out of 5 stars">'+stars(r.rating)+'</span>'+
-        '<blockquote>'+esc(r.text)+'</blockquote>'+
-        '<div class="testimonial-sig"><span class="testimonial-name">'+name+'</span>'+
-        '<span class="testimonial-title">via Google'+(r.time?' · '+esc(r.time):'')+'</span></div>'+
-      '</div>';
-    }).join('');
-    attrEl.innerHTML = button(reviewsUrl(data));
-  }
-
-  function renderFallback(){
-    var url = reviewsUrl(null);
-    grid.innerHTML = url ? '' : '<div class="gr-loading">Our client reviews are on Google.</div>';
-    attrEl.innerHTML = button(url);
-  }
-
-  if (SCRIPT_URL && SCRIPT_URL !== 'YOUR_APPS_SCRIPT_EXEC_URL'){
-    fetch(SCRIPT_URL).then(function(r){return r.json();}).then(renderFeed).catch(renderFallback);
-  } else { renderFallback(); }
-})();
-</script>
-</body>
+    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3MFR5F4');</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AccountingService","@id":"https://ulverfinancial.com/#business","name":"Ulver Financial","url":"https://ulverfinancial.com/","logo":"https://ulverfinancial.com/logo.png","image":"https://ulverfinancial.com/images/hero-1.jpg","telephone":"+1-561-318-0880","email":"info@ulverfinancial.com","address":{"@type":"PostalAddress","streetAddress":"1489 W Palmetto Park Rd Ste 500","addressLocality":"Boca Raton","addressRegion":"FL","postalCode":"33427","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Palm Beach County, FL"},{"@type":"AdministrativeArea","name":"Broward County, FL"}]},{"@type":"WebSite","@id":"https://ulverfinancial.com/#website","url":"https://ulverfinancial.com/","name":"Ulver Financial","publisher":{"@id":"https://ulverfinancial.com/#business"}},{"@type":"WebPage","@id":"https://ulverfinancial.com/#webpage","url":"https://ulverfinancial.com/","name":"Accountant, CPA & Tax Consultant Located in Boca Raton, FL","description":"Located in Boca Raton, FL — Certified Public Accountant, Accountant, Tax Consultant, and Accounting Firm services. Schedule a free consultation at (561) 318-0880.","isPartOf":{"@id":"https://ulverfinancial.com/#website"},"about":{"@id":"https://ulverfinancial.com/#business"}},{"@type":"FAQPage","@id":"https://ulverfinancial.com/#faq","mainEntity":[{"@type":"Question","name":"How does a free consultation with Ulver Financial work?","acceptedAnswer":{"@type":"Answer","text":"Start by submitting the Schedule a free consultation form in the hero section of this page or calling (561) 318-0880. We review your note, follow up to learn about your business or household situation and existing records, and outline which of our four service categories fits best along with clear next steps."}},{"@type":"Question","name":"Which service categories does Ulver Financial offer?","acceptedAnswer":{"@type":"Answer","text":"Ulver Financial organizes its work into four dedicated categories: Certified Public Accountant (business consulting, startup services, business tax planning and returns, general bookkeeping, and payroll accounting), Accountant (accounting audits, accounting services, administration, business plan analysis, IRS forms, M&A, and budget creation), Tax Consultant (19 tax planning, preparation, IRS, crypto, sales, property, and ecommerce tax services), and Accounting Firm (audit and attest services)."}},{"@type":"Question","name":"Does Ulver Financial still provide bookkeeping and tax preparation?","acceptedAnswer":{"@type":"Answer","text":"Yes. General bookkeeping and business tax return preparation are provided under our Certified Public Accountant category, while individual income tax filing, income tax return preparation, tax preparation, and ecommerce accounting are provided under our Tax Consultant category."}},{"@type":"Question","name":"Where is Ulver Financial located, and which South Florida areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"Our sole public office is located at 1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427. From Boca Raton, we serve clients across all 39 municipalities in Palm Beach County and all 31 municipalities in Broward County within our 50-mile South Florida service radius, as well as remote clients nationwide."}},{"@type":"Question","name":"How do you confirm credentials and scope for audit, attest, or IRS representation work?","acceptedAnswer":{"@type":"Answer","text":"Before beginning any engagement involving accounting audits, audit and attest services, or IRS audit representation, Ulver Financial confirms the exact scope, independence requirements, and applicable credentials in writing during your consultation and engagement-letter review."}}]},{"@type":"OfferCatalog","name":"Ulver Financial Service Categories","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Certified Public Accountant","url":"https://ulverfinancial.com/services/certified-public-accountant/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Accountant","url":"https://ulverfinancial.com/services/accountant/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tax Consultant","url":"https://ulverfinancial.com/services/tax-consultant/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Accounting Firm","url":"https://ulverfinancial.com/services/accounting-firm/"}}]}]}</script>
+    <script src="https://aicontactflow.com/form-embed.v1.js?rev=110" defer></script>
+  </head>
+  <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3MFR5F4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-address">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00CCC2" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427
+        </span>
+        <div class="topbar-links">
+          <a href="tel:+15613180880" class="topbar-link" data-track-loc="topbar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (561) 318-0880
+          </a>
+          <a href="mailto:info@ulverfinancial.com" class="topbar-link" data-track-loc="topbar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            info@ulverfinancial.com
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="container nav-inner">
+        <a href="/" class="brand-link" aria-label="Ulver Financial home">
+          <img src="/logo.png" alt="Ulver Financial, Accountants and Advisors" width="1024" height="342" class="brand-logo" />
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="/" class="nav-link" aria-current="page">Home</a>
+          <a href="/about/" class="nav-link">About</a>
+          <a href="/services/" class="nav-link">Services</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="/upload.html" class="btn btn-primary btn-sm nav-cta" data-track-loc="header-upload">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            Upload Documents
+          </a>
+        </nav>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Mobile">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/about/" class="mobile-nav-link">About</a>
+        <a href="/services/" class="mobile-nav-link">Services</a>
+        <a href="/contact/" class="mobile-nav-link">Contact</a>
+        <a href="/service-areas/" class="mobile-nav-link">Service Areas</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="/upload.html" class="btn btn-primary" data-track-loc="mobile-drawer-upload">Upload Documents</a>
+        <a href="tel:+15613180880" class="btn btn-outline-dark" data-track-loc="mobile-drawer">Call (561) 318-0880</a>
+      </div>
+    </div>
+  </header>
+    <main id="main">
+      <section id="consultation" class="hero-home">
+        <div class="ribbon-backdrop" aria-hidden="true">
+          <div class="ribbon ribbon-1"></div>
+          <div class="ribbon ribbon-2"></div>
+          <div class="ribbon ribbon-3"></div>
+        </div>
+        <div class="container hero-grid">
+          <div class="hero-slider" data-hero-slider role="region" aria-roledescription="carousel" aria-label="Ulver Financial highlights" tabindex="0">
+            <div class="hero-slide is-active" data-slide role="group" aria-roledescription="slide" aria-label="1 of 3" aria-hidden="false">
+              <img src="/images/hero-1.jpg" alt="Advisors meeting with a client in a bright Boca Raton office" width="1600" height="900" loading="eager" class="hero-slide-img" />
+              <div class="hero-scrim-v"></div>
+              <div class="hero-scrim-h"></div>
+              <div class="hero-slide-content">
+                <p class="eyebrow eyebrow-light">Accountants &amp; Advisors Located in Boca Raton</p>
+                <h1 class="hero-heading">Tax, accounting and <span class="accent">advisory</span> services, located in Boca Raton.</h1>
+                <p class="hero-copy">Located in Boca Raton, Ulver Financial helps business owners, families, and individuals see their numbers clearly and plan the next move with confidence.</p>
+                <div class="hero-actions">
+                  <a href="/contact/" class="btn btn-primary">Contact Us</a>
+                  <a href="tel:+15613180880" class="btn btn-outline-light" data-track-loc="hero-slide-1">Call (561) 318-0880</a>
+                </div>
+              </div>
+            </div>
+            <div class="hero-slide" data-slide role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+              <img src="/images/hero-2.jpg" alt="Tax planning consultation with documents and a laptop" width="1600" height="900" loading="lazy" class="hero-slide-img" />
+              <div class="hero-scrim-v"></div>
+              <div class="hero-scrim-h"></div>
+              <div class="hero-slide-content">
+                <p class="eyebrow eyebrow-light">Tax Consulting &amp; Strategy</p>
+                <h2 class="hero-heading">Plan for <span class="accent">taxes</span> before the deadline does it for you.</h2>
+                <p class="hero-copy">Thoughtful, forward-looking tax consulting that puts the decisions in front of you while there is still time to make them well.</p>
+                <div class="hero-actions">
+                  <a href="/contact/" class="btn btn-primary">Contact Us</a>
+                  <a href="tel:+15613180880" class="btn btn-outline-light" data-track-loc="hero-slide-2">Call (561) 318-0880</a>
+                </div>
+              </div>
+            </div>
+            <div class="hero-slide" data-slide role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+              <img src="/images/hero-3.jpg" alt="Business owner reviewing financial reports with an advisor" width="1600" height="900" loading="lazy" class="hero-slide-img" />
+              <div class="hero-scrim-v"></div>
+              <div class="hero-scrim-h"></div>
+              <div class="hero-slide-content">
+                <p class="eyebrow eyebrow-light">For Growing Businesses</p>
+                <h2 class="hero-heading">Clear books. <span class="accent">Steady reporting.</span> Fewer surprises.</h2>
+                <p class="hero-copy">Coordinated accounting, bookkeeping, payroll, and business tax support that keeps records current so you can run your business from facts instead of guesses.</p>
+                <div class="hero-actions">
+                  <a href="/contact/" class="btn btn-primary">Contact Us</a>
+                  <a href="tel:+15613180880" class="btn btn-outline-light" data-track-loc="hero-slide-3">Call (561) 318-0880</a>
+                </div>
+              </div>
+            </div>
+            <div class="slider-controls">
+              <div class="slider-dots">
+                <button type="button" class="slider-dot-btn" data-slide-dot aria-label="Go to slide 1" aria-current="true"><span class="slider-dot"></span></button><button type="button" class="slider-dot-btn" data-slide-dot aria-label="Go to slide 2" aria-current="false"><span class="slider-dot"></span></button><button type="button" class="slider-dot-btn" data-slide-dot aria-label="Go to slide 3" aria-current="false"><span class="slider-dot"></span></button>
+                <span class="slider-counter" data-slide-counter>01 / 03</span>
+              </div>
+              <div class="slider-nav-btns">
+                <button type="button" class="slider-icon-btn" data-slider-pause aria-label="Pause slideshow"></button>
+                <button type="button" class="slider-icon-btn" data-slider-prev aria-label="Previous slide">&lsaquo;</button>
+                <button type="button" class="slider-icon-btn" data-slider-next aria-label="Next slide">&rsaquo;</button>
+              </div>
+            </div>
+            <p class="sr-only" aria-live="polite" data-slide-live>Slide 1 of 3</p>
+          </div>
+          <div class="hero-form-wrap">
+            <aside aria-labelledby="consult-heading" class="consult-card">
+          <div class="consult-card-header">
+            <p class="eyebrow">No cost, no obligation</p>
+            <h2 id="consult-heading" class="consult-card-title">Schedule a free consultation</h2>
+          </div>
+          <iframe src="https://aicontactflow.com/f/1cc48862-d86b-4ccd-9f52-b00666f167b4" title="Schedule a free consultation" width="100%" height="760" style="border:0;max-width:100%;display:block;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" data-aicf-auto-height="v1"></iframe>
+        </aside>
+          </div>
+        </div>
+      </section><section id="services" aria-labelledby="services-heading" class="section section-mist">
+        <div class="container">
+          <div class="section-header">
+            <p class="eyebrow">Our Services</p>
+            <h2 id="services-heading" class="section-title">Ulver Financial&rsquo;s Services.</h2>
+            <p class="section-subtitle">From year-round planning and monthly accounting to tax preparation and assurance readiness, explore our four dedicated practice areas.</p>
+          </div>
+          <div class="card-grid-4">
+            <article class="uf-card">
+              <a href="/services/certified-public-accountant/" class="uf-card-media">
+                <img src="/images/certified-public-accountant.jpg" alt="Certified public accountant advising a business owner across a conference table in Boca Raton" width="800" height="600" loading="lazy" />
+              </a>
+              <div class="uf-card-body">
+                <h3 class="uf-card-title"><a href="/services/certified-public-accountant/">Certified Public Accountant</a></h3>
+                <p class="uf-card-text">Business consulting, startup setup, business tax planning and return preparation, general bookkeeping, and payroll accounting built for growing companies.</p>
+                <a href="/services/certified-public-accountant/" class="uf-card-link">Explore Certified Public Accountant &rarr;</a>
+              </div>
+            </article>
+            <article class="uf-card">
+              <a href="/services/accountant/" class="uf-card-media">
+                <img src="/images/accountant.jpg" alt="Accountant analyzing financial statements, budgets, and audit schedules on dual monitors" width="800" height="600" loading="lazy" />
+              </a>
+              <div class="uf-card-body">
+                <h3 class="uf-card-title"><a href="/services/accountant/">Accountant</a></h3>
+                <p class="uf-card-text">Accounting audits, ongoing accounting services, administration services, business plan financial analysis, IRS forms, mergers and acquisitions, and budget creation.</p>
+                <a href="/services/accountant/" class="uf-card-link">Explore Accountant &rarr;</a>
+              </div>
+            </article>
+            <article class="uf-card">
+              <a href="/services/tax-consultant/" class="uf-card-media">
+                <img src="/images/tax-consultant.jpg" alt="Tax consultant reviewing federal, state, ecommerce, and investment tax strategy with a client" width="800" height="600" loading="lazy" />
+              </a>
+              <div class="uf-card-body">
+                <h3 class="uf-card-title"><a href="/services/tax-consultant/">Tax Consultant</a></h3>
+                <p class="uf-card-text">Comprehensive tax planning, tax preparation, IRS representation and problem resolution, ecommerce and crypto tax, sales and property tax, and entity restructuring.</p>
+                <a href="/services/tax-consultant/" class="uf-card-link">Explore Tax Consultant &rarr;</a>
+              </div>
+            </article>
+            <article class="uf-card">
+              <a href="/services/accounting-firm/" class="uf-card-media">
+                <img src="/images/accounting-firm.jpg" alt="Accounting firm leadership reviewing audit and attest documentation in a glass conference room" width="800" height="600" loading="lazy" />
+              </a>
+              <div class="uf-card-body">
+                <h3 class="uf-card-title"><a href="/services/accounting-firm/">Accounting Firm</a></h3>
+                <p class="uf-card-text">Audit and attest services delivered with disciplined documentation, clear communication, and transparent scope confirmation from our Boca Raton accounting firm.</p>
+                <a href="/services/accounting-firm/" class="uf-card-link">Explore Accounting Firm &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section><section aria-labelledby="approach-heading" class="section section-ink">
+        <div class="container approach-grid">
+          <div>
+            <p class="eyebrow eyebrow-light">Getting Started</p>
+            <h2 id="approach-heading" class="section-title">Straightforward from the <span class="accent">first conversation.</span></h2>
+            <p class="section-subtitle">No jargon, no pressure. Just a steady, practical path from questions to clarity.</p>
+            <a href="#consultation" class="btn btn-primary" style="margin-top:1.75rem;">Schedule a free consultation</a>
+          </div>
+          <ol class="step-list">
+            <li class="step-item">
+              <span class="step-num">01</span>
+              <div><h3>Reach out</h3><p>Use the consultation form, call, or email with a short note about what you need.</p></div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">02</span>
+              <div><h3>Talk it through</h3><p>We learn your situation, your records, and the questions keeping you up at night.</p></div>
+            </li>
+            <li class="step-item">
+              <span class="step-num">03</span>
+              <div><h3>Get a clear plan</h3><p>You leave knowing the recommended service category, the documents involved, and the next step.</p></div>
+            </li>
+          </ol>
+        </div>
+      </section><section id="client-reviews" aria-labelledby="reviews-heading" class="section section-mist">
+        <div class="container">
+          <div class="reviews-header">
+            <div>
+              <p class="eyebrow">Our Clients</p>
+              <h2 id="reviews-heading" class="section-title">What clients say.</h2>
+            </div>
+          </div>
+          <div class="review-widget-wrap">
+            <script src="https://aicontactflow.com/api/public/review-widgets/embed.js" data-widget="fee0fed8f17db4b25913e41fee430f92099f41842f18f2bda4187b72ce23537a" async></script>
+          </div>
+        </div>
+      </section><section aria-labelledby="home-overview-heading" class="section section-white section-border-top">
+        <div class="container editorial-layout">
+          <article class="prose-article">
+            <h2>Financial Clarity Built Around Your Real Decisions</h2>
+        <p>Businesses and households rarely need accounting jargon—they need dependable numbers, clear tax projections, and an advisor who returns calls before a decision is locked in. Located at 1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427, Ulver Financial brings together four coordinated practice areas—Certified Public Accountant services, Accountant services, Tax Consultant services, and Accounting Firm audit and attest services—so clients can manage daily compliance and long-term planning under one roof.</p>
+        <p>Many owners first reach out when their financial records have outgrown ad-hoc spreadsheets or a seasonal tax preparer. Revenue has climbed, payroll has expanded across Florida or remote states, ecommerce sales have triggered multi-state sales tax questions, or a lender has requested cleaner financial statements. Rather than patching one filing at a time, we organize your accounting foundation first: reconciling bank and credit-card activity, structuring general bookkeeping and payroll accounting cleanly, and connecting monthly financial statements directly to proactive tax planning.</p>
+        <p>Our Boca Raton office sits minutes from I-95 and the Palmetto Park Road commercial corridor, serving clients in person across Palm Beach County and Broward County as well as remotely across the United States. Within a 50-mile radius centered on Boca Raton, we work with business owners, executives, medical and professional practices, real estate investors, ecommerce sellers, and families across all 39 Palm Beach County municipalities and all 31 Broward County municipalities featured in our <a href="/service-areas/">Service Areas directory</a>.</p>
+        
+        <h2>How Our Four Core Practice Areas Work Together</h2>
+        <p>Every client arrives with a different priority, so our practice is organized into four clear categories that can be engaged individually or combined as your needs grow. Under <a href="/services/certified-public-accountant/">Certified Public Accountant</a>, we support business consulting, business startup services, business tax planning, business tax return preparation, general bookkeeping, and payroll accounting. Under <a href="/services/accountant/">Accountant</a>, we deliver accounting audits, ongoing accounting services, administration services, financial analysis of business plans, IRS forms, mergers and acquisitions support, and budget creation.</p>
+        <p>When federal, state, or specialized tax questions take center stage, our <a href="/services/tax-consultant/">Tax Consultant</a> practice covers 19 focused areas—including tax planning, tax strategy, tax preparation, income tax filing, incorporation and restructuring consulting, IRS audit representation, IRS problems consulting, cryptocurrency tax planning, sales tax consulting, property tax services, and dedicated ecommerce accountant, ecommerce accounting, and ecommerce tax workflows. And for organizations facing lender, board, bonding, or regulatory assurance needs, our <a href="/services/accounting-firm/">Accounting Firm</a> practice addresses audit and attest services with clear written scoping and credential confirmation.</p>
+        <p>Keeping these disciplines connected eliminates the friction that happens when a bookkeeper, a tax preparer, and a business consultant never speak to each other. Year-end tax returns tie directly back to reconciled monthly ledgers, quarterly estimated taxes reflect real current-year profit trends instead of stale prior-year guesses, and major choices like entity restructuring, hiring, or equipment financing are modeled before contracts are signed.</p>
+        
+        <h2>Florida and Federal Compliance Context for Boca Raton &amp; South Florida</h2>
+        <p>Operating or residing in Florida brings distinctive advantages alongside specific compliance rules that deserve careful attention. While Florida levies no personal state income tax, Florida businesses still navigate federal income and payroll tax obligations (IRS Publications 15, 334, and 583), Florida Corporate Income Tax for C-corporations (Florida Department of Revenue Form F-1120), Florida Reemployment Tax (Form RT-6), Florida Sales and Use Tax plus Palm Beach or Broward County discretionary surtaxes (Form DR-15), and annual county Tangible Personal Property (TPP) tax returns (Form DR-405, generally due April 1 each year).</p>
+        <p>For residents relocating to Boca Raton, Delray Beach, Palm Beach, Fort Lauderdale, or Weston from higher-tax states, establishing clear Florida domicile documentation and filing accurate part-year resident returns in the prior state are critical steps in avoiding double-taxation disputes. For South Florida ecommerce brands and multi-state service companies, evaluating economic nexus rules following the U.S. Supreme Court’s South Dakota v. Wayfair decision prevents unexpected back-tax exposure as online volume scales. By grounding every recommendation in official IRS and Florida Department of Revenue guidance, Ulver Financial helps clients stay compliant without unnecessary stress.</p>
+        
+        <h2>What to Expect During Your First Ninety Days with Ulver Financial</h2>
+        <p>Transitioning to a new accounting and tax advisory partner should feel structured rather than disruptive. During the first thirty days after your free consultation and written engagement agreement, we complete a clean onboarding inventory: reviewing prior federal and state returns, examining your current chart of accounts, confirming payroll and sales tax registrations, and flagging any immediate upcoming IRS or Florida Department of Revenue deadlines. If prior-year books contain unreconciled accounts, duplicate deposits, or miscategorized owner draws, we outline a clear cleanup sequence before moving into steady monthly reporting.</p>
+        <p>Between days thirty and ninety, your recurring accounting cadence takes shape. Bank and credit-card reconciliations run on a predictable monthly schedule, payroll accounting entries tie cleanly into departmental wage and tax accounts, and management receives readable profit-and-loss, balance-sheet, and cash-flow reports. From that reliable baseline, we schedule your forward-looking tax planning review so estimated tax payments, retirement plan contributions, entity elections, and major capital expenditures are evaluated months before year-end rather than rushed after December 31.</p>
+        <p>Whether you visit us in person at 1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427 or collaborate remotely from anywhere in Palm Beach County, Broward County, or nationwide, our priority remains consistent: accurate records, plain-English explanations, and proactive communication that respects your time.</p>
+        
+          </article>
+          <aside class="sidebar-stack">
+          <div class="sidebar-card sidebar-card-dark">
+            <p class="eyebrow eyebrow-light">Free Consultation</p>
+            <h3>Speak with our Boca Raton team</h3>
+            <p>Sole public office: 1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427. In-person appointments and virtual consultations available.</p>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+              <a href="/contact/" class="btn btn-primary btn-sm">Schedule a Free Consultation</a>
+              <a href="tel:+15613180880" class="btn btn-outline-light btn-sm" data-track-loc="sidebar">Call (561) 318-0880</a>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <p class="eyebrow">Service Categories</p>
+            <h3>Four Practice Areas</h3>
+            <ul class="sidebar-list">
+              <li><a href="/services/certified-public-accountant/">Certified Public Accountant &rarr;</a></li>
+              <li><a href="/services/accountant/">Accountant &rarr;</a></li>
+              <li><a href="/services/tax-consultant/">Tax Consultant &rarr;</a></li>
+              <li><a href="/services/accounting-firm/">Accounting Firm &rarr;</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <p class="eyebrow">50-Mile Radius</p>
+            <h3>South Florida Service Areas</h3>
+            <p>Serving all 39 Palm Beach County and 31 Broward County municipalities from our Boca Raton office.</p>
+            <ul class="sidebar-list">
+              <li><a href="/service-areas/palm-beach-county/boca-raton/">Boca Raton &rarr;</a></li>
+              <li><a href="/service-areas/palm-beach-county/delray-beach/">Delray Beach &rarr;</a></li>
+              <li><a href="/service-areas/palm-beach-county/west-palm-beach/">West Palm Beach &rarr;</a></li>
+              <li><a href="/service-areas/broward-county/deerfield-beach/">Deerfield Beach &rarr;</a></li>
+              <li><a href="/service-areas/broward-county/fort-lauderdale/">Fort Lauderdale &rarr;</a></li>
+              <li><a href="/service-areas/">View All 70 Municipalities &rarr;</a></li>
+            </ul>
+          </div>
+        </aside>
+        </div>
+      </section><section id="faq" aria-labelledby="faq-heading" class="section section-white section-border-top">
+      <div class="container faq-grid">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-heading" class="section-title">Questions clients ask first.</h2>
+          <p class="section-subtitle">Still have questions? Call <a href="tel:+15613180880" data-track-loc="faq" style="color:var(--uf-deep);font-weight:700;text-decoration:underline;text-underline-offset:4px;">(561) 318-0880</a> or <a href="/contact/" style="color:var(--uf-deep);font-weight:700;text-decoration:underline;text-underline-offset:4px;">request a free consultation</a>.</p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-btn" id="faq-q-0" data-faq-btn aria-expanded="true" aria-controls="faq-a-0">
+                <span>How does a free consultation with Ulver Financial work?</span>
+                <span class="faq-icon" aria-hidden="true">−</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a-0" role="region" aria-labelledby="faq-q-0">
+              <p>Start by submitting the Schedule a free consultation form in the hero section of this page or calling (561) 318-0880. We review your note, follow up to learn about your business or household situation and existing records, and outline which of our four service categories fits best along with clear next steps.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-btn" id="faq-q-1" data-faq-btn aria-expanded="false" aria-controls="faq-a-1">
+                <span>Which service categories does Ulver Financial offer?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a-1" role="region" aria-labelledby="faq-q-1" hidden>
+              <p>Ulver Financial organizes its work into four dedicated categories: Certified Public Accountant (business consulting, startup services, business tax planning and returns, general bookkeeping, and payroll accounting), Accountant (accounting audits, accounting services, administration, business plan analysis, IRS forms, M&amp;A, and budget creation), Tax Consultant (19 tax planning, preparation, IRS, crypto, sales, property, and ecommerce tax services), and Accounting Firm (audit and attest services).</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-btn" id="faq-q-2" data-faq-btn aria-expanded="false" aria-controls="faq-a-2">
+                <span>Does Ulver Financial still provide bookkeeping and tax preparation?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a-2" role="region" aria-labelledby="faq-q-2" hidden>
+              <p>Yes. General bookkeeping and business tax return preparation are provided under our Certified Public Accountant category, while individual income tax filing, income tax return preparation, tax preparation, and ecommerce accounting are provided under our Tax Consultant category.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-btn" id="faq-q-3" data-faq-btn aria-expanded="false" aria-controls="faq-a-3">
+                <span>Where is Ulver Financial located, and which South Florida areas do you serve?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a-3" role="region" aria-labelledby="faq-q-3" hidden>
+              <p>Our sole public office is located at 1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427. From Boca Raton, we serve clients across all 39 municipalities in Palm Beach County and all 31 municipalities in Broward County within our 50-mile South Florida service radius, as well as remote clients nationwide.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-btn" id="faq-q-4" data-faq-btn aria-expanded="false" aria-controls="faq-a-4">
+                <span>How do you confirm credentials and scope for audit, attest, or IRS representation work?</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-a-4" role="region" aria-labelledby="faq-q-4" hidden>
+              <p>Before beginning any engagement involving accounting audits, audit and attest services, or IRS audit representation, Ulver Financial confirms the exact scope, independence requirements, and applicable credentials in writing during your consultation and engagement-letter review.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><section aria-labelledby="visit-heading" class="section section-mist section-border-top">
+        <div class="container map-grid">
+          <div>
+            <p class="eyebrow">Boca Raton Office</p>
+            <h2 id="visit-heading" class="section-title">Ulver Financial, located in Boca Raton.</h2>
+            <ul class="contact-list">
+              <li>1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33427</li>
+              <li><a href="tel:+15613180880" data-track-loc="map-section">(561) 318-0880</a></li>
+              <li><a href="mailto:info@ulverfinancial.com" data-track-loc="map-section">info@ulverfinancial.com</a></li>
+            </ul>
+          </div>
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4240.881132434907!2d-80.11768742457969!3d26.3527615769851!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d1fab0eee9fb6e1%3A0xcf456f1a2e765dab!2sUlver%20Financial!5e1!3m2!1sen!2sus!4v1797044436441!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Ulver Financial Boca Raton Office Map"></iframe>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="/" aria-label="Ulver Financial home" class="footer-logo-badge">
+          <img src="/logo.png" alt="Ulver Financial, Accountants and Advisors" width="1024" height="342" loading="lazy" />
+        </a>
+        <address class="footer-address">
+          <p>1489 W Palmetto Park Rd Ste 500<br />Boca Raton, FL 33427</p>
+          <p><a href="tel:+15613180880" data-track-loc="footer">(561) 318-0880</a></p>
+          <p><a href="mailto:info@ulverfinancial.com" data-track-loc="footer">info@ulverfinancial.com</a></p>
+        </address>
+      </div>
+      <nav aria-label="Firm links">
+        <h2 class="footer-heading">Firm</h2>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/service-areas/">Service Areas</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Service categories">
+        <h2 class="footer-heading">Services</h2>
+        <ul class="footer-links">
+          <li><a href="/services/certified-public-accountant/">Certified Public Accountant</a></li>
+          <li><a href="/services/accountant/">Accountant</a></li>
+          <li><a href="/services/tax-consultant/">Tax Consultant</a></li>
+          <li><a href="/services/accounting-firm/">Accounting Firm</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span data-current-year>2026</span> Ulver Financial. All rights reserved. <a href="/privacy/">Privacy</a></p>
+        <p>Powered by <a href="https://cat60.com" target="_blank" rel="noopener noreferrer">Cat60 Designs</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-bar" data-mobile-bar aria-hidden="true">
+    <div class="mobile-bar-grid">
+      <a href="/contact/" class="mobile-bar-btn mobile-bar-contact" tabindex="-1">Contact Us</a>
+      <a href="tel:+15613180880" class="mobile-bar-btn mobile-bar-call" tabindex="-1" data-track-loc="mobile-bar">Call</a>
+    </div>
+  </div>
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences" hidden>
+    <p>We use cookies for consent-based website analytics (no personal form data or scroll tracking). Read our <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-cookie-accept>Accept Cookies</button>
+      <button type="button" class="btn btn-outline-light btn-sm" data-cookie-decline>Decline</button>
+    </div>
+  </aside>
+    <script src="/assets/site.js" defer></script>
+  </body>
 </html>
