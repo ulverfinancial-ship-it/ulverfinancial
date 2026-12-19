@@ -146,7 +146,6 @@
     </section>
     <section class="section section-mist">
       <div class="container intake-wrap">
-        <div class="callout-box intake-note"><p><strong>Please don't enter full Social Security numbers, bank account numbers or tax documents here.</strong> We only ask for the last four digits. Once we're working together, we'll share a secure link for documents.</p></div>
 
         <form id="intakeForm" class="intake-form" novalidate>
           <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
@@ -172,12 +171,6 @@
               <label>City<input name="city" autocomplete="address-level2" /></label>
               <label class="sm">State<input name="state" maxlength="2" autocomplete="address-level1" /></label>
               <label class="sm">ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" /></label>
-            </div>
-            <p class="q">Preferred contact method</p>
-            <div class="checks">
-              <label class="chk"><input type="radio" name="contact_method" value="Email" /> Email</label>
-              <label class="chk"><input type="radio" name="contact_method" value="Phone" /> Phone</label>
-              <label class="chk"><input type="radio" name="contact_method" value="Text" /> Text</label>
             </div>
           </fieldset>
 
@@ -229,29 +222,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>4. Services requested</legend>
-            <div class="checks">
-              <label class="chk"><input type="checkbox" name="services" value="Individual tax return" /> Individual tax return</label>
-              <label class="chk"><input type="checkbox" name="services" value="Business tax return" /> Business tax return</label>
-              <label class="chk"><input type="checkbox" name="services" value="Monthly bookkeeping" /> Monthly bookkeeping</label>
-              <label class="chk"><input type="checkbox" name="services" value="Payroll" /> Payroll</label>
-              <label class="chk"><input type="checkbox" name="services" value="Sales tax" /> Sales tax</label>
-              <label class="chk"><input type="checkbox" name="services" value="IRS notice / resolution" /> IRS notice / resolution</label>
-              <label class="chk"><input type="checkbox" name="services" value="Offer in Compromise" /> Offer in Compromise</label>
-              <label class="chk"><input type="checkbox" name="services" value="Tax planning" /> Tax planning</label>
-              <label class="chk"><input type="checkbox" name="services" value="Entity setup / S-corp election" /> Entity setup / S-corp election</label>
-              <label class="chk"><input type="checkbox" name="services" value="Catch-up / back filings" /> Catch-up / back filings</label>
-              <label class="chk"><input type="checkbox" name="services" value="CFO / advisory" /> CFO / advisory</label>
-              <label class="chk"><input type="checkbox" name="services" value="Other" /> Other</label>
-            </div>
-            <div class="g g-2">
-              <label>Tax year(s) involved<input name="tax_years" /></label>
-              <label>If other, describe<input name="services_other" /></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>5. Tax history</legend>
+            <legend>4. Tax history</legend>
             <p class="q">Do any of these apply?</p>
             <div class="checks">
               <label class="chk"><input type="checkbox" name="history" value="Unfiled returns" /> Unfiled returns</label>
@@ -269,7 +240,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>6. How did you hear about us?</legend>
+            <legend>5. How did you hear about us?</legend>
             <div class="checks">
               <label class="chk"><input type="radio" name="heard" value="Referral" /> Referral</label>
               <label class="chk"><input type="radio" name="heard" value="Google" /> Google</label>
@@ -281,7 +252,7 @@
           </fieldset>
 
           <fieldset>
-            <legend>7. Acknowledgment</legend>
+            <legend>6. Acknowledgment</legend>
             <p class="ack">I confirm the information above is accurate and complete to the best of my knowledge. I understand this form does not create an engagement; services begin only after a signed engagement letter.</p>
             <label class="chk"><input type="checkbox" id="ack" name="ack" value="yes" /> I agree *</label>
             <div class="g g-2">
@@ -370,14 +341,12 @@
         "Date of birth": v("dob"), "SSN (last 4)": v("ssn_last4"), "Occupation": v("occupation"),
         "Mobile phone": v("phone"), "Email": v("email"),
         "Street address": v("street"), "City": v("city"), "State": v("state"), "ZIP": v("zip"),
-        "Preferred contact": one("contact_method"),
         "Filing status": one("filing_status"), "Spouse name": v("spouse_name"),
         "Spouse DOB": v("spouse_dob"), "Spouse SSN (last 4)": v("spouse_ssn_last4"),
         "Dependent 1": dep(1), "Dependent 2": dep(2), "Dependent 3": dep(3),
         "Business name": v("biz_name"), "DBA": v("biz_dba"), "Entity type": one("entity_type"),
         "EIN": v("ein"), "Industry": v("industry"), "Year started": v("year_started"),
         "Annual revenue": v("revenue"), "Employees": v("employees"), "Accounting software": v("software"),
-        "Services requested": all("services"), "Tax year(s)": v("tax_years"), "Other services": v("services_other"),
         "Tax history": all("history"), "Prior preparer": v("prior_preparer"), "Last year filed": v("last_year_filed"),
         "Notes": v("notes"), "Heard about us": one("heard"), "Referred by": v("referred_by"),
         "Agreed to acknowledgment": form.elements.ack.checked ? "Yes" : "No",
