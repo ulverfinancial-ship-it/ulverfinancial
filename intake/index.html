@@ -54,6 +54,8 @@
     .intake-form .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem 1rem;margin-bottom:1rem}
     .intake-form label.chk{display:flex;align-items:center;gap:.5rem;font-weight:400;font-size:.95rem;margin:0;padding:.3rem 0;cursor:pointer}
     .intake-form label.chk input{width:1.05rem;height:1.05rem;accent-color:var(--uf-deep);margin:0}
+    .intake-form .hint{display:block;font-weight:400;font-size:.8rem;color:var(--uf-mute);margin-top:.3rem}
+    .intake-form input[type=file]{padding:.5rem;background:var(--uf-white)}
     .intake-form .ack{font-size:.95rem;margin:0 0 .75rem}
     .intake-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
     .intake-form .banner{display:none;padding:.85rem 1rem;border-radius:var(--radius);margin-bottom:1rem;font-size:.95rem}
@@ -172,6 +174,8 @@
               <label class="sm">State<input name="state" maxlength="2" autocomplete="address-level1" /></label>
               <label class="sm">ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" /></label>
             </div>
+            <label>Photo or scan of your driver&#39;s license *<input type="file" id="license" name="license" accept="image/*,.heic,.heif,application/pdf" required />
+              <span class="hint">A clear photo of the front of your license. JPG, PNG, HEIC or PDF, up to 10 MB.</span></label>
           </fieldset>
 
           <fieldset>
@@ -362,11 +366,17 @@
       for (const n of ["ssn_last4","spouse_ssn_last4"]){
         if (v(n) && !/^\d{4}$/.test(v(n))){ show("err","Please enter only the last 4 digits of the Social Security number."); form.elements[n].focus(); return; }
       }
+      const licFile = document.getElementById("license").files[0];
+      if (!licFile){ show("err","Please upload a photo of your driver\u2019s license."); document.getElementById("license").focus(); return; }
+      if (licFile.size > 10 * 1024 * 1024){ show("err","That license file is larger than 10 MB. Please choose a smaller photo."); return; }
       if (!form.elements.ack.checked){ show("err","Please check \u201cI agree\u201d in the acknowledgment."); form.elements.ack.focus(); return; }
 
       btn.disabled = true; btn.textContent = "Sending\u2026";
       try {
-        const resp = await fetch(ENDPOINT, { method:"POST", body: JSON.stringify({ website: form.elements.website.value, record: record() }) });
+        const data = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(licFile); });
+        const lower = licFile.name.toLowerCase();
+        const mime = licFile.type || (lower.endsWith(".heic") ? "image/heic" : lower.endsWith(".heif") ? "image/heif" : lower.endsWith(".pdf") ? "application/pdf" : "image/jpeg");
+        const resp = await fetch(ENDPOINT, { method:"POST", body: JSON.stringify({ website: form.elements.website.value, record: record(), license: { name: licFile.name, mimeType: mime, data } }) });
         let ok = resp.ok;
         try { const j = await resp.json(); ok = !!j.ok; } catch(_){}
         if (!ok) throw new Error("not ok");
