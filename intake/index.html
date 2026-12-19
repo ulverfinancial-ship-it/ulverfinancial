@@ -350,10 +350,9 @@
     </div>
   </aside>
     <script src="/assets/site.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script>
+    <script>
   (function(){
-    /* "Ulver Financial Client Intake" Apps Script web app: saves the PDF to Drive, logs it and emails the office. */
+    /* "Ulver Financial Client Intake" Apps Script web app: adds each submission as a row in the intake database sheet. */
     const ENDPOINT = "https://script.google.com/macros/s/AKfycbwrD4t4fJPZv5taK8lYDxuHGdCiFqHwCV852gH3YFcbwK4xYUVHnm1vVxgDnMg3o4E/exec";
     const form = document.getElementById("intakeForm");
     const banner = document.getElementById("banner");
@@ -363,91 +362,48 @@
     const one = n => { const i = form.querySelector('input[name="'+n+'"]:checked'); return i ? i.value : ""; };
     const show = (k, m) => { banner.className = "banner banner--" + k; banner.textContent = m; banner.scrollIntoView({block:"nearest"}); };
 
-    function sections(){
-      const deps = [1,2,3].map(i => [v("dep"+i+"_name"), v("dep"+i+"_rel"), v("dep"+i+"_dob")].filter(Boolean).join(", ")).filter(Boolean);
-      return [
-        ["1. Primary contact", [
-          ["Name", [v("first_name"), v("middle_initial"), v("last_name")].filter(Boolean).join(" ")],
-          ["Date of birth", v("dob")], ["SSN (last 4)", v("ssn_last4")], ["Occupation", v("occupation")],
-          ["Mobile phone", v("phone")], ["Email", v("email")],
-          ["Address", [v("street"), [v("city"), v("state")].filter(Boolean).join(", ") + (v("zip") ? " " + v("zip") : "")].filter(s => s.trim()).join(", ")],
-          ["Preferred contact", one("contact_method")]]],
-        ["2. Filing status & household", [
-          ["Filing status", one("filing_status")], ["Spouse", v("spouse_name")],
-          ["Spouse DOB", v("spouse_dob")], ["Spouse SSN (last 4)", v("spouse_ssn_last4")],
-          ["Dependents", deps.join("\n")]]],
-        ["3. Business information", [
-          ["Legal business name", v("biz_name")], ["DBA", v("biz_dba")], ["Entity type", one("entity_type")],
-          ["EIN", v("ein")], ["Industry", v("industry")], ["Year started", v("year_started")],
-          ["Annual revenue", v("revenue")], ["Employees", v("employees")], ["Accounting software", v("software")]]],
-        ["4. Services requested", [
-          ["Services", all("services")], ["Tax year(s)", v("tax_years")], ["Other", v("services_other")]]],
-        ["5. Tax history", [
-          ["Applies", all("history")], ["Prior preparer / firm", v("prior_preparer")],
-          ["Last year filed", v("last_year_filed")], ["Notes", v("notes")]]],
-        ["6. How they heard about us", [["Source", one("heard")], ["Referred by", v("referred_by")]]],
-        ["7. Acknowledgment", [
-          ["Agreed", form.elements.ack.checked ? "Yes" : "No"], ["Signature", v("signature")],
-          ["Spouse signature", v("spouse_signature")], ["Submitted", new Date().toLocaleString("en-US")]]]
-      ];
-    }
-
-    function buildPdf(){
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({unit:"pt", format:"letter"});
-      const W = 612, M = 54; let y = 0;
-      doc.setFillColor(28,38,51); doc.rect(0,0,W,70,"F");
-      doc.setTextColor(255); doc.setFont("times","bold"); doc.setFontSize(22); doc.text("ULVER FINANCIAL", M, 42);
-      doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text("Client Intake Form", W-M, 36, {align:"right"});
-      doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text("Submitted online - Confidential", W-M, 52, {align:"right"});
-      y = 100;
-      const page = need => { if (y + need > 740){ doc.addPage(); y = 60; } };
-      for (const [title, rows] of sections()){
-        page(40);
-        doc.setTextColor(28,38,51); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.text(title, M, y);
-        doc.setDrawColor(0,204,194); doc.setLineWidth(1.2); doc.line(M, y+5, W-M, y+5); y += 22;
-        for (const [k, val] of rows){
-          const lines = doc.splitTextToSize(val || "—", W - M - 190);
-          page(lines.length * 13 + 4);
-          doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(108,117,125); doc.text(k, M, y);
-          doc.setTextColor(28,38,51); doc.setFontSize(10.5); doc.text(lines, M + 150, y);
-          y += lines.length * 13 + 4;
-        }
-        y += 12;
-      }
-      doc.setFontSize(8); doc.setTextColor(108,117,125);
-      doc.text("1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33486  |  (561) 318-0880  |  info@ulverfinancial.com", W/2, 770, {align:"center"});
-      return doc.output("datauristring").split(",")[1];
+    /* One entry per database column, in order. */
+    function record(){
+      const dep = i => [v("dep"+i+"_name"), v("dep"+i+"_rel"), v("dep"+i+"_dob")].filter(Boolean).join(", ");
+      return {
+        "First name": v("first_name"), "Middle initial": v("middle_initial"), "Last name": v("last_name"),
+        "Date of birth": v("dob"), "SSN (last 4)": v("ssn_last4"), "Occupation": v("occupation"),
+        "Mobile phone": v("phone"), "Email": v("email"),
+        "Street address": v("street"), "City": v("city"), "State": v("state"), "ZIP": v("zip"),
+        "Preferred contact": one("contact_method"),
+        "Filing status": one("filing_status"), "Spouse name": v("spouse_name"),
+        "Spouse DOB": v("spouse_dob"), "Spouse SSN (last 4)": v("spouse_ssn_last4"),
+        "Dependent 1": dep(1), "Dependent 2": dep(2), "Dependent 3": dep(3),
+        "Business name": v("biz_name"), "DBA": v("biz_dba"), "Entity type": one("entity_type"),
+        "EIN": v("ein"), "Industry": v("industry"), "Year started": v("year_started"),
+        "Annual revenue": v("revenue"), "Employees": v("employees"), "Accounting software": v("software"),
+        "Services requested": all("services"), "Tax year(s)": v("tax_years"), "Other services": v("services_other"),
+        "Tax history": all("history"), "Prior preparer": v("prior_preparer"), "Last year filed": v("last_year_filed"),
+        "Notes": v("notes"), "Heard about us": one("heard"), "Referred by": v("referred_by"),
+        "Agreed to acknowledgment": form.elements.ack.checked ? "Yes" : "No",
+        "Signature": v("signature"), "Spouse signature": v("spouse_signature")
+      };
     }
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const missing = ["first_name","last_name","phone","email","signature"].filter(n => !v(n));
       if (missing.length){ show("err","Please fill in your first and last name, phone, email and typed signature."); form.elements[missing[0]].focus(); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){ show("err","That email doesn’t look right."); form.elements.email.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){ show("err","That email doesn\u2019t look right."); form.elements.email.focus(); return; }
       for (const n of ["ssn_last4","spouse_ssn_last4"]){
         if (v(n) && !/^\d{4}$/.test(v(n))){ show("err","Please enter only the last 4 digits of the Social Security number."); form.elements[n].focus(); return; }
       }
-      if (!form.elements.ack.checked){ show("err","Please check “I agree” in the acknowledgment."); form.elements.ack.focus(); return; }
-      if (!window.jspdf){ show("err","The form couldn’t load completely. Please refresh the page and try again, or call (561) 318-0880."); return; }
+      if (!form.elements.ack.checked){ show("err","Please check \u201cI agree\u201d in the acknowledgment."); form.elements.ack.focus(); return; }
 
-      btn.disabled = true; btn.textContent = "Sending…";
+      btn.disabled = true; btn.textContent = "Sending\u2026";
       try {
-        const name = v("first_name") + " " + v("last_name");
-        const d = new Date(); const date = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-        const resp = await fetch(ENDPOINT, { method:"POST", body: JSON.stringify({
-          name, email: v("email"),
-          message: "New client intake form submitted on ulverfinancial.com/intake. Phone: " + v("phone"),
-          website: form.elements.website.value,
-          filename: "Client Intake - " + v("last_name") + ", " + v("first_name") + " - " + date + ".pdf",
-          mimeType: "application/pdf", data: buildPdf()
-        })});
+        const resp = await fetch(ENDPOINT, { method:"POST", body: JSON.stringify({ website: form.elements.website.value, record: record() }) });
         let ok = resp.ok;
         try { const j = await resp.json(); ok = !!j.ok; } catch(_){}
         if (!ok) throw new Error("not ok");
         form.querySelectorAll("fieldset").forEach(f => f.hidden = true);
         btn.hidden = true;
-        show("ok","Thank you, " + v("first_name") + ". We’ve received your intake form, and our team will be in touch soon.");
+        show("ok","Thank you, " + v("first_name") + ". We\u2019ve received your intake form, and our team will be in touch soon.");
       } catch(err){
         btn.disabled = false; btn.textContent = "Submit intake form";
         show("err","Something went wrong sending your form. Please try again, or call us at (561) 318-0880.");
