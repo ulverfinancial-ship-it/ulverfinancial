@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Client Intake Form | Ulver Financial, Boca Raton, FL</title>
+    <meta name="description" content="New client intake form for Ulver Financial in Boca Raton, FL. Share your contact, household, business and tax details so we can prepare for your first consultation." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ulverfinancial.com/intake/" />
+    <meta name="theme-color" content="#1C2633" />
+    <meta property="og:site_name" content="Ulver Financial" />
+    <meta property="og:title" content="Client Intake Form | Ulver Financial, Boca Raton, FL" />
+    <meta property="og:description" content="New client intake form for Ulver Financial in Boca Raton, FL. Share your contact, household, business and tax details so we can prepare for your first consultation." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ulverfinancial.com/intake/" />
+    <meta property="og:image" content="https://ulverfinancial.com/images/hero-1.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Client Intake Form | Ulver Financial, Boca Raton, FL" />
+    <meta name="twitter:description" content="New client intake form for Ulver Financial in Boca Raton, FL. Share your contact, household, business and tax details so we can prepare for your first consultation." />
+    <meta name="twitter:image" content="https://ulverfinancial.com/images/hero-1.jpg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <!-- Consent Mode v2 default (denied until user accepts) + GTM GTM-W3MFR5F4 -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    </script>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3MFR5F4');</script>
+    <style>
+    .intake-wrap{max-width:56rem}
+    .intake-note{margin-bottom:1.5rem}
+    .intake-form{background:var(--uf-white);border:1px solid var(--uf-line);border-radius:var(--radius);padding:1.5rem 2rem 2rem}
+    .intake-form fieldset{border:0;margin:0 0 1.75rem;padding:0}
+    .intake-form legend{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--uf-ink);padding:0 0 .35rem;border-bottom:2px solid var(--uf-aqua);width:100%;margin-bottom:1rem}
+    .intake-form legend .opt{font-family:var(--font-sans);font-size:.9rem;font-weight:400;color:var(--uf-mute)}
+    .intake-form label{display:block;font-size:.85rem;font-weight:600;color:var(--uf-body);margin-bottom:.9rem}
+    .intake-form input:not([type=radio]):not([type=checkbox]),.intake-form textarea{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;font:inherit;font-weight:400;font-size:1rem;color:var(--uf-ink);background:#fbfbfa;border:1px solid var(--uf-line);border-radius:var(--radius)}
+    .intake-form input:focus,.intake-form textarea:focus{outline:2px solid var(--uf-aqua);outline-offset:1px;border-color:var(--uf-aqua)}
+    .intake-form .g{display:grid;gap:0 1rem}
+    .intake-form .g-2{grid-template-columns:1fr 1fr}
+    .intake-form .g-3{grid-template-columns:2fr 1fr 2fr}
+    .intake-form .q{font-size:.85rem;font-weight:600;color:var(--uf-body);margin:.25rem 0 .5rem}
+    .intake-form .checks{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem 1rem;margin-bottom:1rem}
+    .intake-form label.chk{display:flex;align-items:center;gap:.5rem;font-weight:400;font-size:.95rem;margin:0;padding:.3rem 0;cursor:pointer}
+    .intake-form label.chk input{width:1.05rem;height:1.05rem;accent-color:var(--uf-deep);margin:0}
+    .intake-form .ack{font-size:.95rem;margin:0 0 .75rem}
+    .intake-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+    .intake-form .banner{display:none;padding:.85rem 1rem;border-radius:var(--radius);margin-bottom:1rem;font-size:.95rem}
+    .intake-form .banner--ok{display:block;background:var(--uf-tint);color:var(--uf-deep);border:1px solid var(--uf-aqua)}
+    .intake-form .banner--err{display:block;background:#fdecec;color:#8a1c1c;border:1px solid #e3a6a6}
+    .intake-submit{width:100%;justify-content:center}
+    @media (max-width:720px){
+      .intake-form{padding:1.25rem 1rem 1.5rem}
+      .intake-form .g-2,.intake-form .g-3{grid-template-columns:1fr}
+      .intake-form .checks{grid-template-columns:1fr 1fr}
+    }
+  </style>
+  </head>
+  <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3MFR5F4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-address">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00CCC2" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33486
+        </span>
+        <div class="topbar-links">
+          <a href="tel:+15613180880" class="topbar-link" data-track-loc="topbar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            (561) 318-0880
+          </a>
+          <a href="mailto:info@ulverfinancial.com" class="topbar-link" data-track-loc="topbar">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            info@ulverfinancial.com
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <div class="container nav-inner">
+        <a href="/" class="brand-link" aria-label="Ulver Financial home">
+          <img src="/images/ulver-logo-horizontal-primary.svg" alt="Ulver Financial, Accountants and Advisors" width="278" height="64" class="brand-logo" />
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/about/" class="nav-link">About</a>
+          <a href="/services/" class="nav-link">Services</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="/upload.html" class="btn btn-primary btn-sm nav-cta" data-track-loc="header-upload">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            Upload Documents
+          </a>
+        </nav>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="mobile-nav-list" aria-label="Mobile">
+        <a href="/" class="mobile-nav-link">Home</a>
+        <a href="/about/" class="mobile-nav-link">About</a>
+        <a href="/services/" class="mobile-nav-link">Services</a>
+        <a href="/contact/" class="mobile-nav-link">Contact</a>
+        <a href="/service-areas/" class="mobile-nav-link">Service Areas</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a href="/upload.html" class="btn btn-primary" data-track-loc="mobile-drawer-upload">Upload Documents</a>
+        <a href="tel:+15613180880" class="btn btn-outline-dark" data-track-loc="mobile-drawer">Call (561) 318-0880</a>
+      </div>
+    </div>
+  </header>
+    <main id="main">
+      <section class="page-hero">
+      <div class="ribbon-backdrop" aria-hidden="true"><div class="ribbon ribbon-1"></div><div class="ribbon ribbon-2"></div></div>
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="breadcrumb-bar">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumbs">
+            <li><a href="/">Home</a></li><li class="sep" aria-hidden="true">/</li>
+            <li aria-current="page">Client Intake</li>
+          </ol>
+        </nav>
+        <a href="/" class="back-link" data-back-link>
+          <span aria-hidden="true">&larr;</span>
+          <span data-back-label>Back to Home</span>
+        </a>
+      </div>
+        <p class="eyebrow eyebrow-light">New Clients</p>
+        <h1 class="page-hero-title">Client <span class="accent">Intake Form</span></h1>
+        <p class="page-hero-lead">Tell us about yourself, your household and your business so we can prepare for our first conversation. It takes about five minutes. Fields marked * are required.</p>
+      </div>
+    </section>
+    <section class="section section-mist">
+      <div class="container intake-wrap">
+        <div class="callout-box intake-note"><p><strong>Please don't enter full Social Security numbers, bank account numbers or tax documents here.</strong> We only ask for the last four digits. Once we're working together, we'll share a secure link for documents.</p></div>
+
+        <form id="intakeForm" class="intake-form" novalidate>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+
+          <fieldset>
+            <legend>1. Primary contact</legend>
+            <div class="g g-3">
+              <label>First name *<input name="first_name" required autocomplete="given-name" /></label>
+              <label class="sm">Middle initial<input name="middle_initial" maxlength="2" /></label>
+              <label>Last name *<input name="last_name" required autocomplete="family-name" /></label>
+            </div>
+            <div class="g g-3">
+              <label>Date of birth<input type="date" name="dob" autocomplete="bday" /></label>
+              <label>SSN (last 4 only)<input name="ssn_last4" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="1234" /></label>
+              <label>Occupation<input name="occupation" /></label>
+            </div>
+            <div class="g g-2">
+              <label>Mobile phone *<input type="tel" name="phone" required autocomplete="tel" /></label>
+              <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+            </div>
+            <label>Street address<input name="street" autocomplete="street-address" /></label>
+            <div class="g g-3">
+              <label>City<input name="city" autocomplete="address-level2" /></label>
+              <label class="sm">State<input name="state" maxlength="2" autocomplete="address-level1" /></label>
+              <label class="sm">ZIP<input name="zip" inputmode="numeric" autocomplete="postal-code" /></label>
+            </div>
+            <p class="q">Preferred contact method</p>
+            <div class="checks">
+              <label class="chk"><input type="radio" name="contact_method" value="Email" /> Email</label>
+              <label class="chk"><input type="radio" name="contact_method" value="Phone" /> Phone</label>
+              <label class="chk"><input type="radio" name="contact_method" value="Text" /> Text</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. Filing status &amp; household</legend>
+            <div class="checks">
+              <label class="chk"><input type="radio" name="filing_status" value="Single" /> Single</label>
+              <label class="chk"><input type="radio" name="filing_status" value="Married filing jointly" /> Married filing jointly</label>
+              <label class="chk"><input type="radio" name="filing_status" value="Married filing separately" /> Married filing separately</label>
+              <label class="chk"><input type="radio" name="filing_status" value="Head of household" /> Head of household</label>
+              <label class="chk"><input type="radio" name="filing_status" value="Qualifying surviving spouse" /> Qualifying surviving spouse</label>
+            </div>
+            <div class="g g-3">
+              <label>Spouse full name<input name="spouse_name" /></label>
+              <label>Spouse date of birth<input type="date" name="spouse_dob" /></label>
+              <label>Spouse SSN (last 4)<input name="spouse_ssn_last4" inputmode="numeric" maxlength="4" pattern="\d{4}" /></label>
+            </div>
+            <p class="q">Dependents</p>
+            <div class="g g-3 dep"><label>Name<input name="dep1_name" /></label><label>Relationship<input name="dep1_rel" /></label><label>Date of birth<input type="date" name="dep1_dob" /></label></div>
+            <div class="g g-3 dep"><label>Name<input name="dep2_name" /></label><label>Relationship<input name="dep2_rel" /></label><label>Date of birth<input type="date" name="dep2_dob" /></label></div>
+            <div class="g g-3 dep"><label>Name<input name="dep3_name" /></label><label>Relationship<input name="dep3_rel" /></label><label>Date of birth<input type="date" name="dep3_dob" /></label></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>3. Business information <span class="opt">(if applicable)</span></legend>
+            <div class="g g-2">
+              <label>Legal business name<input name="biz_name" /></label>
+              <label>DBA<input name="biz_dba" /></label>
+            </div>
+            <p class="q">Entity type</p>
+            <div class="checks">
+              <label class="chk"><input type="radio" name="entity_type" value="Sole proprietor / SMLLC" /> Sole proprietor / SMLLC</label>
+              <label class="chk"><input type="radio" name="entity_type" value="Partnership / MMLLC" /> Partnership / MMLLC</label>
+              <label class="chk"><input type="radio" name="entity_type" value="S corporation" /> S corporation</label>
+              <label class="chk"><input type="radio" name="entity_type" value="C corporation" /> C corporation</label>
+              <label class="chk"><input type="radio" name="entity_type" value="Nonprofit" /> Nonprofit</label>
+              <label class="chk"><input type="radio" name="entity_type" value="Not applicable" /> Not applicable</label>
+            </div>
+            <div class="g g-3">
+              <label>EIN<input name="ein" placeholder="12-3456789" /></label>
+              <label>Industry<input name="industry" /></label>
+              <label class="sm">Year started<input name="year_started" inputmode="numeric" maxlength="4" /></label>
+            </div>
+            <div class="g g-3">
+              <label>Approx. annual revenue<input name="revenue" /></label>
+              <label># of employees<input name="employees" inputmode="numeric" /></label>
+              <label>Accounting software<input name="software" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>4. Services requested</legend>
+            <div class="checks">
+              <label class="chk"><input type="checkbox" name="services" value="Individual tax return" /> Individual tax return</label>
+              <label class="chk"><input type="checkbox" name="services" value="Business tax return" /> Business tax return</label>
+              <label class="chk"><input type="checkbox" name="services" value="Monthly bookkeeping" /> Monthly bookkeeping</label>
+              <label class="chk"><input type="checkbox" name="services" value="Payroll" /> Payroll</label>
+              <label class="chk"><input type="checkbox" name="services" value="Sales tax" /> Sales tax</label>
+              <label class="chk"><input type="checkbox" name="services" value="IRS notice / resolution" /> IRS notice / resolution</label>
+              <label class="chk"><input type="checkbox" name="services" value="Offer in Compromise" /> Offer in Compromise</label>
+              <label class="chk"><input type="checkbox" name="services" value="Tax planning" /> Tax planning</label>
+              <label class="chk"><input type="checkbox" name="services" value="Entity setup / S-corp election" /> Entity setup / S-corp election</label>
+              <label class="chk"><input type="checkbox" name="services" value="Catch-up / back filings" /> Catch-up / back filings</label>
+              <label class="chk"><input type="checkbox" name="services" value="CFO / advisory" /> CFO / advisory</label>
+              <label class="chk"><input type="checkbox" name="services" value="Other" /> Other</label>
+            </div>
+            <div class="g g-2">
+              <label>Tax year(s) involved<input name="tax_years" /></label>
+              <label>If other, describe<input name="services_other" /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>5. Tax history</legend>
+            <p class="q">Do any of these apply?</p>
+            <div class="checks">
+              <label class="chk"><input type="checkbox" name="history" value="Unfiled returns" /> Unfiled returns</label>
+              <label class="chk"><input type="checkbox" name="history" value="Balance owed to IRS/state" /> Balance owed to IRS/state</label>
+              <label class="chk"><input type="checkbox" name="history" value="Received IRS/state notice" /> Received IRS/state notice</label>
+              <label class="chk"><input type="checkbox" name="history" value="Currently on payment plan" /> Currently on payment plan</label>
+              <label class="chk"><input type="checkbox" name="history" value="Under audit" /> Under audit</label>
+              <label class="chk"><input type="checkbox" name="history" value="Crypto / foreign accounts" /> Crypto / foreign accounts</label>
+            </div>
+            <div class="g g-2">
+              <label>Prior preparer / firm<input name="prior_preparer" /></label>
+              <label>Last year filed<input name="last_year_filed" inputmode="numeric" maxlength="4" /></label>
+            </div>
+            <label>Anything else we should know? (deadlines, life changes, notices received)<textarea name="notes" rows="4"></textarea></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>6. How did you hear about us?</legend>
+            <div class="checks">
+              <label class="chk"><input type="radio" name="heard" value="Referral" /> Referral</label>
+              <label class="chk"><input type="radio" name="heard" value="Google" /> Google</label>
+              <label class="chk"><input type="radio" name="heard" value="Social media" /> Social media</label>
+              <label class="chk"><input type="radio" name="heard" value="Existing client" /> Existing client</label>
+              <label class="chk"><input type="radio" name="heard" value="Other" /> Other</label>
+            </div>
+            <label>Referred by<input name="referred_by" /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>7. Acknowledgment</legend>
+            <p class="ack">I confirm the information above is accurate and complete to the best of my knowledge. I understand this form does not create an engagement; services begin only after a signed engagement letter.</p>
+            <label class="chk"><input type="checkbox" id="ack" name="ack" value="yes" /> I agree *</label>
+            <div class="g g-2">
+              <label>Signature (type full name) *<input name="signature" required /></label>
+              <label>Spouse signature (if joint)<input name="spouse_signature" /></label>
+            </div>
+          </fieldset>
+
+          <div id="banner" class="banner" role="status" aria-live="polite"></div>
+          <button type="submit" id="submitBtn" class="btn btn-primary intake-submit">Submit intake form</button>
+        </form>
+      </div>
+    </section>
+    </main>
+    <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="/" aria-label="Ulver Financial home" class="footer-logo-badge">
+          <img src="/logo.png" alt="Ulver Financial, Accountants and Advisors" width="1024" height="342" loading="lazy" />
+        </a>
+        <address class="footer-address">
+          <p>1489 W Palmetto Park Rd Ste 500<br />Boca Raton, FL 33486</p>
+          <p><a href="tel:+15613180880" data-track-loc="footer">(561) 318-0880</a></p>
+          <p><a href="mailto:info@ulverfinancial.com" data-track-loc="footer">info@ulverfinancial.com</a></p>
+        </address>
+      </div>
+      <nav aria-label="Firm links">
+        <h2 class="footer-heading">Firm</h2>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/service-areas/">Service Areas</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Service categories">
+        <h2 class="footer-heading">Services</h2>
+        <ul class="footer-links">
+          <li><a href="/services/certified-public-accountant/">Certified Public Accountant</a></li>
+          <li><a href="/services/accountant/">Accountant</a></li>
+          <li><a href="/services/tax-consultant/">Tax Consultant</a></li>
+          <li><a href="/services/accounting-firm/">Accounting Firm</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span data-current-year>2026</span> Ulver Financial. All rights reserved. <a href="/privacy/">Privacy</a></p>
+        <p>Powered by <a href="https://cat60.com" target="_blank" rel="noopener noreferrer">Cat60 Designs</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-bar" data-mobile-bar aria-hidden="true">
+    <div class="mobile-bar-grid">
+      <a href="/contact/" class="mobile-bar-btn mobile-bar-contact" tabindex="-1">Contact Us</a>
+      <a href="tel:+15613180880" class="mobile-bar-btn mobile-bar-call" tabindex="-1" data-track-loc="mobile-bar">Call</a>
+    </div>
+  </div>
+  <aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences" hidden>
+    <p>We use cookies for consent-based website analytics (no personal form data or scroll tracking). Read our <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-cookie-accept>Accept Cookies</button>
+      <button type="button" class="btn btn-outline-light btn-sm" data-cookie-decline>Decline</button>
+    </div>
+  </aside>
+    <script src="/assets/site.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+  (function(){
+    /* "Ulver Financial Client Intake" Apps Script web app: saves the PDF to Drive, logs it and emails the office. */
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbwrD4t4fJPZv5taK8lYDxuHGdCiFqHwCV852gH3YFcbwK4xYUVHnm1vVxgDnMg3o4E/exec";
+    const form = document.getElementById("intakeForm");
+    const banner = document.getElementById("banner");
+    const btn = document.getElementById("submitBtn");
+    const v = n => (form.elements[n] && form.elements[n].value || "").trim();
+    const all = n => Array.from(form.querySelectorAll('input[name="'+n+'"]:checked')).map(i => i.value).join(", ");
+    const one = n => { const i = form.querySelector('input[name="'+n+'"]:checked'); return i ? i.value : ""; };
+    const show = (k, m) => { banner.className = "banner banner--" + k; banner.textContent = m; banner.scrollIntoView({block:"nearest"}); };
+
+    function sections(){
+      const deps = [1,2,3].map(i => [v("dep"+i+"_name"), v("dep"+i+"_rel"), v("dep"+i+"_dob")].filter(Boolean).join(", ")).filter(Boolean);
+      return [
+        ["1. Primary contact", [
+          ["Name", [v("first_name"), v("middle_initial"), v("last_name")].filter(Boolean).join(" ")],
+          ["Date of birth", v("dob")], ["SSN (last 4)", v("ssn_last4")], ["Occupation", v("occupation")],
+          ["Mobile phone", v("phone")], ["Email", v("email")],
+          ["Address", [v("street"), [v("city"), v("state")].filter(Boolean).join(", ") + (v("zip") ? " " + v("zip") : "")].filter(s => s.trim()).join(", ")],
+          ["Preferred contact", one("contact_method")]]],
+        ["2. Filing status & household", [
+          ["Filing status", one("filing_status")], ["Spouse", v("spouse_name")],
+          ["Spouse DOB", v("spouse_dob")], ["Spouse SSN (last 4)", v("spouse_ssn_last4")],
+          ["Dependents", deps.join("\n")]]],
+        ["3. Business information", [
+          ["Legal business name", v("biz_name")], ["DBA", v("biz_dba")], ["Entity type", one("entity_type")],
+          ["EIN", v("ein")], ["Industry", v("industry")], ["Year started", v("year_started")],
+          ["Annual revenue", v("revenue")], ["Employees", v("employees")], ["Accounting software", v("software")]]],
+        ["4. Services requested", [
+          ["Services", all("services")], ["Tax year(s)", v("tax_years")], ["Other", v("services_other")]]],
+        ["5. Tax history", [
+          ["Applies", all("history")], ["Prior preparer / firm", v("prior_preparer")],
+          ["Last year filed", v("last_year_filed")], ["Notes", v("notes")]]],
+        ["6. How they heard about us", [["Source", one("heard")], ["Referred by", v("referred_by")]]],
+        ["7. Acknowledgment", [
+          ["Agreed", form.elements.ack.checked ? "Yes" : "No"], ["Signature", v("signature")],
+          ["Spouse signature", v("spouse_signature")], ["Submitted", new Date().toLocaleString("en-US")]]]
+      ];
+    }
+
+    function buildPdf(){
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({unit:"pt", format:"letter"});
+      const W = 612, M = 54; let y = 0;
+      doc.setFillColor(28,38,51); doc.rect(0,0,W,70,"F");
+      doc.setTextColor(255); doc.setFont("times","bold"); doc.setFontSize(22); doc.text("ULVER FINANCIAL", M, 42);
+      doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text("Client Intake Form", W-M, 36, {align:"right"});
+      doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text("Submitted online - Confidential", W-M, 52, {align:"right"});
+      y = 100;
+      const page = need => { if (y + need > 740){ doc.addPage(); y = 60; } };
+      for (const [title, rows] of sections()){
+        page(40);
+        doc.setTextColor(28,38,51); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.text(title, M, y);
+        doc.setDrawColor(0,204,194); doc.setLineWidth(1.2); doc.line(M, y+5, W-M, y+5); y += 22;
+        for (const [k, val] of rows){
+          const lines = doc.splitTextToSize(val || "—", W - M - 190);
+          page(lines.length * 13 + 4);
+          doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(108,117,125); doc.text(k, M, y);
+          doc.setTextColor(28,38,51); doc.setFontSize(10.5); doc.text(lines, M + 150, y);
+          y += lines.length * 13 + 4;
+        }
+        y += 12;
+      }
+      doc.setFontSize(8); doc.setTextColor(108,117,125);
+      doc.text("1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33486  |  (561) 318-0880  |  info@ulverfinancial.com", W/2, 770, {align:"center"});
+      return doc.output("datauristring").split(",")[1];
+    }
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const missing = ["first_name","last_name","phone","email","signature"].filter(n => !v(n));
+      if (missing.length){ show("err","Please fill in your first and last name, phone, email and typed signature."); form.elements[missing[0]].focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email"))){ show("err","That email doesn’t look right."); form.elements.email.focus(); return; }
+      for (const n of ["ssn_last4","spouse_ssn_last4"]){
+        if (v(n) && !/^\d{4}$/.test(v(n))){ show("err","Please enter only the last 4 digits of the Social Security number."); form.elements[n].focus(); return; }
+      }
+      if (!form.elements.ack.checked){ show("err","Please check “I agree” in the acknowledgment."); form.elements.ack.focus(); return; }
+      if (!window.jspdf){ show("err","The form couldn’t load completely. Please refresh the page and try again, or call (561) 318-0880."); return; }
+
+      btn.disabled = true; btn.textContent = "Sending…";
+      try {
+        const name = v("first_name") + " " + v("last_name");
+        const d = new Date(); const date = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+        const resp = await fetch(ENDPOINT, { method:"POST", body: JSON.stringify({
+          name, email: v("email"),
+          message: "New client intake form submitted on ulverfinancial.com/intake. Phone: " + v("phone"),
+          website: form.elements.website.value,
+          filename: "Client Intake - " + v("last_name") + ", " + v("first_name") + " - " + date + ".pdf",
+          mimeType: "application/pdf", data: buildPdf()
+        })});
+        let ok = resp.ok;
+        try { const j = await resp.json(); ok = !!j.ok; } catch(_){}
+        if (!ok) throw new Error("not ok");
+        form.querySelectorAll("fieldset").forEach(f => f.hidden = true);
+        btn.hidden = true;
+        show("ok","Thank you, " + v("first_name") + ". We’ve received your intake form, and our team will be in touch soon.");
+      } catch(err){
+        btn.disabled = false; btn.textContent = "Submit intake form";
+        show("err","Something went wrong sending your form. Please try again, or call us at (561) 318-0880.");
+      }
+    });
+  })();
+  </script>
+  </body>
+</html>
