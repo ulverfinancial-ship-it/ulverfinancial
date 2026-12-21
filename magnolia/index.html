@@ -299,11 +299,10 @@
         </svg>
         Magnolia
       </h1>
-      <span class="tag">reports for any beancount ledger</span>
     </div>
     <div class="file-controls">
       <span class="warn-badge" id="warnBadge" hidden role="button" tabindex="0">⚠ <span id="warnCount">0</span> warnings</span>
-      <span class="file-pill" id="filePill"><strong id="fileName">example.beancount</strong></span>
+      <span class="file-pill" id="filePill"><strong id="fileName">main.beancount</strong></span>
       <label class="btn btn-primary" for="fileInput">Open file…</label>
       <input type="file" id="fileInput" accept=".beancount,.bean,.txt">
     </div>
@@ -520,90 +519,29 @@
 (function () {
   const ROOT_ORDER = ['Assets', 'Liabilities', 'Equity', 'Income', 'Expenses'];
 
-  const DEMO_LEDGER = `option "title" "Example Household Ledger"
+  const DEMO_LEDGER = `option "title" "Personal Ledger"
+option "operating_currency" "USD"
 
-2023-01-01 open Assets:Checking:BankOfAmerica USD
-2023-01-01 open Assets:Checking:Wells USD
-2023-01-01 open Assets:Savings:HighYield USD
-2023-01-01 open Assets:Investments:Brokerage:HOOL HOOL
-2023-01-01 open Liabilities:CreditCard:Visa USD
-2023-01-01 open Liabilities:CreditCard:Amex USD
-2023-01-01 open Equity:Opening-Balances USD
-2023-01-01 open Income:Salary:BaseSalary USD
-2023-01-01 open Income:Salary:Bonus USD
-2023-01-01 open Expenses:Food:Groceries USD
-2023-01-01 open Expenses:Food:Restaurants USD
-2023-01-01 open Expenses:Housing:Rent USD
-2023-01-01 open Expenses:Housing:Utilities USD
-2023-01-01 open Expenses:Transport:Fuel USD
+2026-01-01 open Assets:Bank:Checking        USD
+2026-01-01 open Liabilities:CreditCard      USD
+2026-01-01 open Equity:Opening-Balances     USD
+2026-01-01 open Income:Salary               USD
+2026-01-01 open Expenses:Food               USD
 
-2023-01-01 * "Opening Balances" "Seed initial balances"
-  Assets:Checking:BankOfAmerica   1000.00 USD
-  Equity:Opening-Balances        -1000.00 USD
-
-2023-01-05 * "Employer Inc" "January paycheck"
-  Assets:Checking:BankOfAmerica   3000.00 USD
-  Income:Salary:BaseSalary       -3000.00 USD
-
-2023-01-06 * "Employer Inc" "January bonus"
-  Assets:Checking:BankOfAmerica    500.00 USD
-  Income:Salary:Bonus             -500.00 USD
-
-2023-01-10 * "Whole Foods" "Groceries"
-  Expenses:Food:Groceries          120.50 USD
-  Assets:Checking:BankOfAmerica
-
-2023-01-12 * "Landlord" "Rent"
-  Expenses:Housing:Rent           1500.00 USD
-  Assets:Checking:BankOfAmerica  -1500.00 USD
-
-2023-01-15 * "Chipotle" "Lunch"
-  Expenses:Food:Restaurants         15.75 USD
-  Liabilities:CreditCard:Visa      -15.75 USD
-
-2023-01-18 * "City Power" "Electric bill"
-  Expenses:Housing:Utilities        88.40 USD
-  Liabilities:CreditCard:Amex      -88.40 USD
-
-2023-01-20 * "Broker" "Buy HOOL"
-  Assets:Investments:Brokerage:HOOL   10 HOOL {500.00 USD}
-  Assets:Checking:BankOfAmerica    -5000.00 USD
-
-2023-01-25 * "Shell" "Gas"
-  Expenses:Transport:Fuel           42.10 USD
-  Liabilities:CreditCard:Visa      -42.10 USD
-
-2023-02-01 pad Assets:Savings:HighYield Equity:Opening-Balances
-2023-02-01 balance Assets:Savings:HighYield 2500.00 USD
-
-2023-02-05 * "Employer Inc" "February paycheck"
-  Assets:Checking:BankOfAmerica   3000.00 USD
-  Income:Salary:BaseSalary       -3000.00 USD
-
-2023-02-08 * "Trader Joes" "Groceries"
-  Expenses:Food:Groceries          95.20 USD
-  Assets:Checking:BankOfAmerica   -95.20 USD
-
-2023-02-10 * "Landlord" "Rent"
-  Expenses:Housing:Rent           1500.00 USD
-  Assets:Checking:BankOfAmerica  -1500.00 USD
-
-2023-02-14 * "Nova Kitchen" "Dinner"
-  Expenses:Food:Restaurants         64.30 USD
-  Liabilities:CreditCard:Visa      -64.30 USD
-
-2023-02-15 balance Assets:Checking:BankOfAmerica -715.70 USD
+2026-01-01 * "Opening Balance"
+  Assets:Bank:Checking                   0.00 USD
+  Equity:Opening-Balances
 `;
 
   const state = {
     parsed: null,
-    fileName: 'example.beancount',
-    isDemo: true,
+    fileName: 'main.beancount',
+    isDemo: false,
     tab: 'tb',
     currency: null,        // selected currency for BS/PL single-currency views
     asOf: null,            // trial balance / balance sheet
     from: null, to: null,  // P&L range
-    showZero: false,
+    showZero: true,
     collapsed: new Set(),  // account full-names collapsed
   };
 
@@ -850,7 +788,7 @@
       const td = document.createElement('div');
       td.className = 'amt-col';
       if (raw == null || Math.abs(raw) < 1e-9) {
-        td.innerHTML = `<span class="dash">·</span>`;
+        td.innerHTML = state.showZero ? `<span class="num amt-zero">${fmtMoney(0, cur)}</span>` : `<span class="dash">·</span>`;
       } else {
         const display = opts.transform ? opts.transform(raw) : raw;
         const cls = display > 0 ? 'amt-debit' : display < 0 ? 'amt-credit' : 'amt-zero';
@@ -1178,7 +1116,7 @@
   }
 
   wireUp();
-  loadText(DEMO_LEDGER, 'example.beancount', true);
+  loadText(DEMO_LEDGER, 'main.beancount', false);
 })();
 </script>
 
