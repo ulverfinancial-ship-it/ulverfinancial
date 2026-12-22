@@ -1,0 +1,1097 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Reports | Ulver Financial</title>
+<link rel="canonical" href="https://ulverfinancial.com/reports/">
+<meta name="theme-color" content="#1C2633">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+  /* Ulver Financial brand palette */
+  :root{
+    --bg:#F5F5F5; --surface:#FFFFFF; --surface-raised:#FFFFFF;
+    --border:#D9D9D6; --border-soft:#E6E6E4;
+    --text:#1C2633; --text-muted:#3F444E; --text-faint:#646A75;
+    --accent:#00CCC2; --accent-hover:#00B7B3; --accent-ink:#056D78; --accent-soft:#E6F9F8;
+    --total-bg:#F5F5F5;
+    --debit:#056D78; --credit:#612638;
+    --warn-bg:#FEF8E7; --warn-border:#F2BF3B; --warn-text:#1C2633;
+    --shadow:0 8px 30px -12px rgba(28,38,51,0.35);
+    --radius:4px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1C2633; --surface:#2B303A; --surface-raised:#3F444E;
+    --border:#535A66; --border-soft:#3F444E;
+    --text:#FFFFFF; --text-muted:#D9D9D6; --text-faint:#AEB3BB;
+    --accent-ink:#80E6E1; --accent-soft:#17424F;
+    --total-bg:#353B46;
+    --debit:#80E6E1; --credit:#FF9C8A;
+    --warn-bg:#3A3527; --warn-border:#F2BF3B; --warn-text:#FFFFFF;
+    --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#1C2633; --surface:#2B303A; --surface-raised:#3F444E;
+    --border:#535A66; --border-soft:#3F444E;
+    --text:#FFFFFF; --text-muted:#D9D9D6; --text-faint:#AEB3BB;
+    --accent-ink:#80E6E1; --accent-soft:#17424F;
+    --total-bg:#353B46;
+    --debit:#80E6E1; --credit:#FF9C8A;
+    --warn-bg:#3A3527; --warn-border:#F2BF3B; --warn-text:#FFFFFF;
+    --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Nunito Sans', Calibri, Arial, sans-serif;
+    min-height:100%;
+  }
+  html,body{height:100%;}
+  .num, .mono{ font-variant-numeric: tabular-nums; }
+
+  .app{ max-width:1112px; margin:0 auto; padding:18px 16px 40px; display:flex; flex-direction:column; gap:18px; }
+
+  /* ---------- header ---------- */
+  .site-bar{ background:#1C2633; border-top:5px solid #00CCC2; border-bottom:1px solid var(--border); }
+  .topbar{
+    max-width:1112px; margin:0 auto; padding:14px 16px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand h1{ margin:0; line-height:0; }
+  .brand a{ display:block; }
+  .brand img{ display:block; width:234px; height:auto; }
+
+  .file-controls{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .file-pill{
+    display:flex; align-items:center; gap:8px;
+    background:var(--surface); border:1px solid var(--border); border-radius:4px;
+    padding:6px 8px 6px 14px; font-size:13px; color:var(--text-muted);
+  }
+  .file-pill strong{ color:var(--text); font-weight:600; }
+  .file-pill.demo{ background:var(--accent-soft); border-color:transparent; color:var(--accent-ink); }
+  button, .btn{
+    font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    border-radius:4px; border:1px solid var(--border); background:var(--surface); color:var(--text);
+    padding:7px 14px; transition:background .12s ease, border-color .12s ease;
+  }
+  button:hover, .btn:hover{ border-color:var(--accent); }
+  button:focus-visible, .btn:focus-visible, input:focus-visible, [tabindex]:focus-visible{
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:#1C2633; }
+  .btn-primary:hover{ background:var(--accent-hover); border-color:var(--accent-hover); }
+  .btn-ghost{ background:transparent; border-color:transparent; color:var(--text-muted); }
+  .btn-ghost:hover{ color:var(--text); border-color:var(--border); }
+  input[type="file"]{ display:none; }
+
+  .warn-badge{
+    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600;
+    background:var(--warn-bg); color:var(--warn-text); border:1px solid var(--warn-border);
+    border-radius:4px; padding:6px 12px; cursor:pointer;
+  }
+
+  .dropzone{
+    display:none;
+    border:1.5px dashed var(--border); border-radius:var(--radius);
+    background:var(--surface); padding:6px; text-align:center; font-size:12px; color:var(--text-faint);
+  }
+  .dropzone.active{ display:block; border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink); }
+
+  /* ---------- tabs ---------- */
+  .tabs{ display:flex; gap:4px; border-bottom:1px solid var(--border); }
+  .tab{
+    padding:9px 4px; margin-bottom:-1px; font-size:14px; font-weight:600; color:var(--text-muted);
+    background:none; border:none; border-bottom:2px solid transparent; border-radius:0; cursor:pointer;
+    margin-right:18px;
+  }
+  .tab:hover{ color:var(--text); border-color:transparent; }
+  .tab.active{ color:var(--accent-ink); border-bottom-color:var(--accent); }
+
+  /* ---------- filter bar ---------- */
+  .filterbar{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius);
+    padding:10px 14px;
+  }
+  .field{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); }
+  .field label{ white-space:nowrap; }
+  .field input[type="date"]{
+    font-family:inherit; font-size:12.5px; color:var(--text); background:var(--bg);
+    border:1px solid var(--border); border-radius:6px; padding:4px 7px;
+  }
+  .quickrange{ display:flex; gap:6px; }
+  .chip{
+    font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:4px;
+    border:1px solid var(--border); background:transparent; color:var(--text-muted); cursor:pointer;
+  }
+  .chip:hover{ color:var(--text); border-color:var(--accent); }
+  .chip.active{ background:var(--accent); border-color:var(--accent); color:#1C2633; }
+  .spacer{ flex:1; }
+  .toggle-zero{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); cursor:pointer; }
+
+  /* ---------- report card ---------- */
+  .card{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .report-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding:11px 18px 11px 14px; background:#1C2633; border-left:4px solid #00CCC2;
+  }
+  .report-head h2{ font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:600; margin:0; color:#fff; text-transform:uppercase; letter-spacing:.05em; }
+  .report-head .period{ font-size:12.5px; color:#80E6E1; }
+
+  .report-table-wrap{ overflow-x:auto; padding:6px 6px 10px; }
+  .report-table{ width:100%; min-width:420px; border-collapse:collapse; }
+  .header-row{
+    display:flex; align-items:center; width:100%; border-bottom:1px solid var(--border-soft);
+  }
+  .header-row .cell-account{ cursor:default; }
+  .header-row .amt-col{
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-ink); font-weight:600;
+  }
+  .header-label{
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-ink); font-weight:600;
+    padding:8px 12px;
+  }
+  .row{
+    display:flex; align-items:center; width:100%;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .row:hover{ background:var(--accent-soft); }
+  .row.section-total{ font-weight:600; border-top:1px solid var(--border); background:var(--total-bg); }
+  .row.grand-total{ font-weight:700; border-top:1.5px solid var(--accent); background:var(--accent-soft); }
+  .cell-account{
+    flex:1; min-width:0; display:flex; align-items:center; gap:6px; padding:7px 12px;
+    font-size:13.5px; cursor:pointer; user-select:none;
+  }
+  .cell-account .twisty{
+    width:14px; flex:none; color:var(--text-faint); font-size:10px; text-align:center;
+    transition:transform .1s ease;
+  }
+  .cell-account .twisty.leaf{ visibility:hidden; }
+  .cell-account .seg{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row.depth-0 .cell-account{ font-weight:600; }
+  .amt-col{
+    flex:none; width:150px; text-align:right; padding:7px 14px 7px 4px; font-size:13px;
+  }
+  .amt-btn{
+    background:none; border:none; padding:2px 6px; border-radius:6px; cursor:pointer;
+    font:inherit; color:inherit; width:100%; text-align:right;
+  }
+  .amt-btn:hover{ background:var(--surface-raised); color:var(--accent-ink); text-decoration:underline; text-decoration-color:var(--border); }
+  .amt-btn:disabled{ cursor:default; }
+  .amt-btn:disabled:hover{ background:none; text-decoration:none; color:inherit; }
+  .amt-debit{ color:var(--debit); }
+  .amt-credit{ color:var(--credit); }
+  .amt-zero{ color:var(--text-faint); }
+  .dash{ color:var(--text-faint); }
+
+  .checkrow{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:12px 18px; border-top:1px solid var(--border-soft); font-size:12.5px; color:var(--text-muted);
+  }
+  .checkrow .ok{ color:var(--accent-ink); font-weight:600; }
+  .checkrow .bad{ color:var(--credit); font-weight:600; }
+  .footnote{ font-size:11.5px; color:var(--text-faint); padding:0 18px 14px; max-width:70ch; }
+
+  .empty-state{
+    display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center;
+    padding:64px 24px; color:var(--text-muted);
+  }
+  .empty-state h2{ font-family:'Montserrat', Arial, sans-serif; font-size:22px; color:var(--text); margin:0; }
+  .empty-state p{ max-width:44ch; font-size:13.5px; line-height:1.5; margin:0; }
+
+  /* ---------- modal ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(28,38,51,0.55); display:flex; align-items:flex-start;
+    justify-content:center; padding:5vh 16px; z-index:50; overflow-y:auto;
+  }
+  .overlay[hidden]{ display:none; }
+  .modal{
+    background:var(--surface); border-radius:4px; box-shadow:var(--shadow); border:1px solid var(--border);
+    width:100%; max-width:720px; max-height:88vh; display:flex; flex-direction:column; overflow:hidden;
+  }
+  .modal-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    padding:18px 20px 12px; border-bottom:1px solid var(--border-soft);
+  }
+  .modal-head h3{ font-family:'Montserrat', Arial, sans-serif; font-size:18px; margin:0 0 3px; }
+  .modal-head .sub{ font-size:12px; color:var(--text-faint); }
+  .modal-body{ overflow-y:auto; padding:6px 0; }
+  .drill-table-wrap{ overflow-x:auto; }
+  .modal-foot{
+    padding:12px 20px; border-top:1px solid var(--border-soft); display:flex;
+    justify-content:space-between; font-size:13px; font-weight:600;
+  }
+  table.drill{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.drill th{
+    text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-faint);
+    padding:6px 20px; border-bottom:1px solid var(--border-soft);
+  }
+  table.drill th.num{ text-align:right; }
+  table.drill td{ padding:7px 20px; border-bottom:1px solid var(--border-soft); vertical-align:top; }
+  table.drill td.num{ text-align:right; white-space:nowrap; }
+  table.drill tr:hover td{ background:var(--accent-soft); }
+  .pill-mini{
+    font-size:10px; font-weight:600; padding:1px 7px; border-radius:4px; background:var(--border-soft);
+    color:var(--text-muted); white-space:nowrap;
+  }
+  .drill-account{ font-size:11px; color:var(--text-faint); }
+
+  .warnings-panel{
+    background:var(--warn-bg); border:1px solid var(--warn-border); color:var(--warn-text);
+    border-radius:var(--radius); padding:12px 16px; font-size:12.5px; line-height:1.6;
+  }
+  .warnings-panel ul{ margin:6px 0 0; padding-left:18px; }
+  .warnings-panel[hidden]{ display:none; }
+
+  .site-foot{
+    margin-top:6px; padding-top:12px; border-top:1px solid var(--border);
+    font-size:12px; color:var(--text-muted);
+  }
+  .site-foot a{ color:var(--accent-ink); text-decoration:none; }
+  .site-foot a:hover{ text-decoration:underline; }
+
+  @media (max-width: 560px){
+    .amt-col{ width:104px; padding-right:8px; }
+    .report-head{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+
+<header class="site-bar">
+  <div class="topbar">
+    <div class="brand">
+      <h1><a href="/"><img src="/images/ulver-logo-horizontal-reverse.svg" alt="Ulver Financial, Accountants and Advisors" width="234" height="54"></a></h1>
+    </div>
+    <div class="file-controls">
+      <span class="warn-badge" id="warnBadge" hidden role="button" tabindex="0">⚠ <span id="warnCount">0</span> warnings</span>
+      <span class="file-pill" id="filePill"><strong id="fileName">main.beancount</strong></span>
+      <label class="btn btn-primary" for="fileInput">Open file…</label>
+      <input type="file" id="fileInput" accept=".beancount,.bean,.txt">
+    </div>
+  </div>
+</header>
+
+<div class="app" id="app">
+  <div class="warnings-panel" id="warningsPanel" hidden></div>
+
+  <div class="dropzone" id="dropHint">Drop your .beancount file anywhere on this page to load it</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="tb" role="tab">Trial Balance</button>
+    <button class="tab" data-tab="bs" role="tab">Balance Sheet</button>
+    <button class="tab" data-tab="pl" role="tab">Profit &amp; Loss</button>
+  </div>
+
+  <div class="filterbar" id="filterbar"></div>
+
+  <div class="card" id="reportCard"></div>
+
+  <footer class="site-foot">1489 W Palmetto Park Rd, Ste 500, Boca Raton, FL 33486 · <a href="tel:+15613180880">(561) 318-0880</a> · <a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></footer>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle">Account</h3>
+        <div class="sub" id="modalSub"></div>
+      </div>
+      <button class="btn-ghost" id="modalClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <span>Total</span>
+      <span class="num" id="modalTotal"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   Parser — turns beancount-style plain text into a flat, dated ledger of
+   postings. Deliberately simplified vs. real beancount:
+     - amounts are shown at raw quantity/currency, not revalued to a single
+       reporting currency (so a {cost} lot's commodity units and its
+       settlement currency are tracked separately, not converted)
+     - `pad` is resolved against the very next `balance` for that account
+     - unsupported directives (event, note, document, query, custom, price,
+       commodity, include, plugin, option) are ignored
+   ========================================================================= */
+(function () {
+  const ACCOUNT_RE = /^[A-Z][A-Za-z0-9\-]*(:[A-Z][A-Za-z0-9\-]*)+$/;
+  const EPS = 1e-6;
+
+  function parseNumber(tok) {
+    if (tok == null) return null;
+    const n = parseFloat(tok.replace(/,/g, ''));
+    return Number.isNaN(n) ? null : n;
+  }
+  function stripComment(line) {
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') inQuotes = !inQuotes;
+      else if (c === ';' && !inQuotes) return line.slice(0, i);
+    }
+    return line;
+  }
+  function extractStrings(s) {
+    const out = []; const re = /"([^"]*)"/g; let m;
+    while ((m = re.exec(s))) out.push(m[1]);
+    return out;
+  }
+  function parsePostingAmount(remainder) {
+    const trimmed = remainder.trim();
+    if (!trimmed) return { amount: null, currency: null };
+    const m = trimmed.match(/^([+-]?[0-9][0-9,]*\.?[0-9]*)\s+([A-Z][A-Za-z0-9'._-]*)/);
+    if (!m) return { amount: null, currency: null };
+    return { amount: parseNumber(m[1]), currency: m[2] };
+  }
+
+  function parseBeancount(text) {
+    const rawLines = text.split(/\r\n|\r|\n/);
+    const accounts = new Map();
+    const warnings = [];
+    const currencySet = new Set();
+    const directives = [];
+    let current = null;
+
+    for (let i = 0; i < rawLines.length; i++) {
+      const raw = rawLines[i];
+      const line = stripComment(raw);
+      if (!line.trim()) { current = null; continue; }
+      const isIndented = /^\s/.test(raw) && raw.trim().length > 0;
+      if (isIndented && current) { current.bodyLines.push(line.trim()); continue; }
+      const trimmedLine = line.trim();
+      const dateMatch = trimmedLine.match(/^(\d{4}-\d{2}-\d{2})\s+(\S+)\s*(.*)$/);
+      if (dateMatch) {
+        current = { date: dateMatch[1], keyword: dateMatch[2], headerRest: dateMatch[3], bodyLines: [], index: i };
+        directives.push(current);
+      } else { current = null; }
+    }
+
+    const structured = [];
+    for (const d of directives) {
+      const kw = d.keyword;
+      if (kw === 'open') {
+        const acct = d.headerRest.trim().split(/\s+/)[0];
+        if (acct) accounts.set(acct, { name: acct, open: d.date, close: null });
+        structured.push({ type: 'open', date: d.date, index: d.index, account: acct });
+      } else if (kw === 'close') {
+        const acct = d.headerRest.trim().split(/\s+/)[0];
+        if (acct && accounts.has(acct)) accounts.get(acct).close = d.date;
+        structured.push({ type: 'close', date: d.date, index: d.index, account: acct });
+      } else if (kw === 'pad') {
+        const parts = d.headerRest.trim().split(/\s+/);
+        structured.push({ type: 'pad', date: d.date, index: d.index, account: parts[0], source: parts[1] });
+      } else if (kw === 'balance') {
+        const parts = d.headerRest.trim().split(/\s+/);
+        const cur = parts[2] || null;
+        if (cur) currencySet.add(cur);
+        structured.push({ type: 'balance', date: d.date, index: d.index, account: parts[0], amount: parseNumber(parts[1]), currency: cur });
+      } else if (kw === '*' || kw === '!' || kw === 'txn') {
+        const strings = extractStrings(d.headerRest);
+        let payee = null, narration = '';
+        if (strings.length >= 2) { payee = strings[0]; narration = strings[1]; }
+        else if (strings.length === 1) { narration = strings[0]; }
+        const tags = (d.headerRest.match(/#[A-Za-z0-9\-_/]+/g) || []).map((t) => t.slice(1));
+        const postings = [];
+        for (const bl of d.bodyLines) {
+          const firstTok = bl.split(/\s+/)[0];
+          if (ACCOUNT_RE.test(firstTok)) {
+            if (!accounts.has(firstTok)) accounts.set(firstTok, { name: firstTok, open: null, close: null });
+            const { amount, currency } = parsePostingAmount(bl.slice(firstTok.length));
+            if (currency) currencySet.add(currency);
+            postings.push({ account: firstTok, amount, currency });
+          }
+        }
+        structured.push({ type: 'txn', date: d.date, index: d.index, flag: kw, payee, narration, tags, postings });
+      }
+    }
+
+    for (const t of structured) {
+      if (t.type !== 'txn') continue;
+      const byCurrency = new Map(); const blanks = [];
+      for (const p of t.postings) {
+        if (p.amount == null) { blanks.push(p); continue; }
+        const cur = p.currency || '?';
+        byCurrency.set(cur, (byCurrency.get(cur) || 0) + p.amount);
+      }
+      if (blanks.length === 1) {
+        const p = blanks[0];
+        const curs = [...byCurrency.keys()];
+        const cur = p.currency || (curs.length === 1 ? curs[0] : null);
+        if (cur) { p.amount = -(byCurrency.get(cur) || 0); p.currency = cur; currencySet.add(cur); }
+        else { warnings.push(`Could not interpolate posting for ${p.account} on ${t.date} (ambiguous currency).`); p.amount = 0; }
+      } else if (blanks.length > 1) {
+        warnings.push(`Transaction on ${t.date} ("${t.narration || ''}") has multiple postings with no amount; left as 0.`);
+        for (const p of blanks) p.amount = 0;
+      }
+    }
+
+    structured.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.index - b.index));
+
+    const ledger = [];
+    const running = new Map();
+    const pendingPad = new Map();
+    function bal(acct, cur) { const m = running.get(acct); return m ? (m.get(cur) || 0) : 0; }
+    function addBal(acct, cur, amt) { let m = running.get(acct); if (!m) { m = new Map(); running.set(acct, m); } m.set(cur, (m.get(cur) || 0) + amt); }
+
+    let txnCounter = 0;
+    for (const d of structured) {
+      if (d.type === 'txn') {
+        const txnId = 't' + (txnCounter++);
+        for (const p of d.postings) {
+          if (!p.currency) continue;
+          addBal(p.account, p.currency, p.amount);
+          ledger.push({ date: d.date, account: p.account, amount: p.amount, currency: p.currency, payee: d.payee, narration: d.narration, tags: d.tags, txnId, synthetic: false });
+        }
+      } else if (d.type === 'pad') {
+        pendingPad.set(d.account, { source: d.source, date: d.date });
+      } else if (d.type === 'balance') {
+        if (!d.currency) continue;
+        const current = bal(d.account, d.currency);
+        const diff = d.amount - current;
+        if (Math.abs(diff) > EPS) {
+          const pad = pendingPad.get(d.account);
+          if (pad) {
+            const txnId = 't' + (txnCounter++);
+            addBal(d.account, d.currency, diff);
+            addBal(pad.source, d.currency, -diff);
+            ledger.push({ date: pad.date, account: d.account, amount: diff, currency: d.currency, payee: null, narration: `(Padding inserted for balance of ${d.account})`, tags: [], txnId, synthetic: true });
+            ledger.push({ date: pad.date, account: pad.source, amount: -diff, currency: d.currency, payee: null, narration: `(Padding inserted for balance of ${d.account})`, tags: [], txnId, synthetic: true });
+            pendingPad.delete(d.account);
+          } else {
+            warnings.push(`Balance assertion failed for ${d.account} on ${d.date}: expected ${d.amount} ${d.currency}, ledger has ${current.toFixed(2)} ${d.currency}.`);
+          }
+        } else { pendingPad.delete(d.account); }
+      }
+    }
+
+    ledger.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    let minDate = null, maxDate = null;
+    for (const e of ledger) { if (!minDate || e.date < minDate) minDate = e.date; if (!maxDate || e.date > maxDate) maxDate = e.date; }
+    return { accounts, ledger, warnings, minDate, maxDate, currencies: currencySet };
+  }
+
+  window.BeancountParser = { parseBeancount };
+})();
+</script>
+
+<script>
+/* =========================================================================
+   App
+   ========================================================================= */
+(function () {
+  const ROOT_ORDER = ['Assets', 'Liabilities', 'Equity', 'Income', 'Expenses'];
+
+  const DEMO_LEDGER = `option "title" "Personal Ledger"
+option "operating_currency" "USD"
+
+2026-01-01 open Assets:Bank:Checking        USD
+2026-01-01 open Liabilities:CreditCard      USD
+2026-01-01 open Equity:Opening-Balances     USD
+2026-01-01 open Income:Salary               USD
+2026-01-01 open Expenses:Food               USD
+
+2026-01-01 * "Opening Balance"
+  Assets:Bank:Checking                   0.00 USD
+  Equity:Opening-Balances
+`;
+
+  const state = {
+    parsed: null,
+    fileName: 'main.beancount',
+    isDemo: false,
+    tab: 'tb',
+    currency: null,        // selected currency for BS/PL single-currency views
+    asOf: null,            // trial balance / balance sheet
+    from: null, to: null,  // P&L range
+    showZero: true,
+    collapsed: new Set(),  // account full-names collapsed
+  };
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  function fmtMoney(n, cur) {
+    const sign = n < 0 ? '-' : '';
+    const v = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `${sign}${v} ${cur}`;
+  }
+  function fmtDate(d) {
+    if (!d) return '';
+    const [y, m, day] = d.split('-');
+    return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][parseInt(m,10)-1]} ${parseInt(day,10)}, ${y}`;
+  }
+
+  function rootOf(name) { return name.split(':')[0]; }
+
+  function buildTree(accountNames) {
+    const root = { segment: '', full: '', children: new Map() };
+    for (const name of accountNames) {
+      const parts = name.split(':');
+      let node = root;
+      let full = '';
+      for (const part of parts) {
+        full = full ? full + ':' + part : part;
+        if (!node.children.has(part)) node.children.set(part, { segment: part, full, children: new Map() });
+        node = node.children.get(part);
+      }
+    }
+    return root;
+  }
+
+  function sortedChildren(node, depth) {
+    const entries = [...node.children.values()];
+    if (depth === 0) {
+      entries.sort((a, b) => {
+        const ia = ROOT_ORDER.indexOf(a.segment), ib = ROOT_ORDER.indexOf(b.segment);
+        if (ia === -1 && ib === -1) return a.segment.localeCompare(b.segment);
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+    } else {
+      entries.sort((a, b) => a.segment.localeCompare(b.segment));
+    }
+    return entries;
+  }
+
+  // Sum ledger entries directly posted to each account (no rollup), filtered
+  // by an arbitrary predicate. Returns Map<accountFull, Map<currency, number>>
+  function directBalances(ledger, predicate) {
+    const out = new Map();
+    for (const e of ledger) {
+      if (!predicate(e)) continue;
+      let m = out.get(e.account);
+      if (!m) { m = new Map(); out.set(e.account, m); }
+      m.set(e.currency, (m.get(e.currency) || 0) + e.amount);
+    }
+    return out;
+  }
+
+  // Roll a direct-balance map up a tree, returning Map<full, Map<currency,number>>
+  // representing each node's own + descendants' totals.
+  function rollup(node, direct, out) {
+    const totals = new Map();
+    const own = direct.get(node.full);
+    if (own) for (const [cur, amt] of own) totals.set(cur, (totals.get(cur) || 0) + amt);
+    for (const child of node.children.values()) {
+      const childTotals = rollup(child, direct, out);
+      for (const [cur, amt] of childTotals) totals.set(cur, (totals.get(cur) || 0) + amt);
+    }
+    if (node.full) out.set(node.full, totals);
+    return totals;
+  }
+
+  function isZeroMap(m) {
+    if (!m) return true;
+    for (const v of m.values()) if (Math.abs(v) > 1e-6) return false;
+    return true;
+  }
+
+  function currencyList() {
+    return [...(state.parsed.currencies || [])].sort();
+  }
+
+  /* ---------------- rendering: filter bar ---------------- */
+
+  function renderFilterBar() {
+    const bar = $('#filterbar');
+    bar.innerHTML = '';
+    const p = state.parsed;
+
+    if (state.tab === 'tb' || state.tab === 'bs') {
+      const field = document.createElement('div');
+      field.className = 'field';
+      field.innerHTML = `<label for="asOfInput">As of</label>`;
+      const input = document.createElement('input');
+      input.type = 'date'; input.id = 'asOfInput';
+      input.min = p.minDate || undefined; input.max = p.maxDate || undefined;
+      input.value = state.asOf || p.maxDate || '';
+      input.addEventListener('change', () => { state.asOf = input.value; renderReport(); });
+      field.appendChild(input);
+      bar.appendChild(field);
+
+      const jump = document.createElement('button');
+      jump.className = 'chip'; jump.textContent = 'Latest';
+      jump.addEventListener('click', () => { state.asOf = p.maxDate; renderFilterBar(); renderReport(); });
+      bar.appendChild(jump);
+    }
+
+    if (state.tab === 'pl') {
+      const fFrom = document.createElement('div');
+      fFrom.className = 'field';
+      fFrom.innerHTML = `<label for="fromInput">From</label>`;
+      const fromInput = document.createElement('input');
+      fromInput.type = 'date'; fromInput.id = 'fromInput';
+      fromInput.value = state.from || p.minDate || '';
+      fromInput.addEventListener('change', () => { state.from = fromInput.value; renderFilterBar(); renderReport(); });
+      fFrom.appendChild(fromInput);
+      bar.appendChild(fFrom);
+
+      const fTo = document.createElement('div');
+      fTo.className = 'field';
+      fTo.innerHTML = `<label for="toInput">To</label>`;
+      const toInput = document.createElement('input');
+      toInput.type = 'date'; toInput.id = 'toInput';
+      toInput.value = state.to || p.maxDate || '';
+      toInput.addEventListener('change', () => { state.to = toInput.value; renderFilterBar(); renderReport(); });
+      fTo.appendChild(toInput);
+      bar.appendChild(fTo);
+
+      const quick = document.createElement('div');
+      quick.className = 'quickrange';
+      const ranges = quickRanges();
+      for (const r of ranges) {
+        const chip = document.createElement('button');
+        chip.className = 'chip' + (state.from === r.from && state.to === r.to ? ' active' : '');
+        chip.textContent = r.label;
+        chip.addEventListener('click', () => { state.from = r.from; state.to = r.to; renderFilterBar(); renderReport(); });
+        quick.appendChild(chip);
+      }
+      bar.appendChild(quick);
+    }
+
+    bar.appendChild(Object.assign(document.createElement('div'), { className: 'spacer' }));
+
+    const zeroToggle = document.createElement('label');
+    zeroToggle.className = 'toggle-zero';
+    zeroToggle.innerHTML = `<input type="checkbox" id="showZeroBox" ${state.showZero ? 'checked' : ''}> Show zero balances`;
+    zeroToggle.querySelector('input').addEventListener('change', (e) => { state.showZero = e.target.checked; renderReport(); });
+    bar.appendChild(zeroToggle);
+  }
+
+  function quickRanges() {
+    const p = state.parsed;
+    if (!p.minDate || !p.maxDate) return [];
+    const maxYear = parseInt(p.maxDate.slice(0, 4), 10);
+    const out = [];
+    out.push({ label: 'All time', from: p.minDate, to: p.maxDate });
+    out.push({ label: String(maxYear), from: `${maxYear}-01-01`, to: `${maxYear}-12-31` });
+    out.push({ label: String(maxYear - 1), from: `${maxYear - 1}-01-01`, to: `${maxYear - 1}-12-31` });
+    const mm = p.maxDate.slice(0, 7);
+    out.push({ label: 'This month', from: `${mm}-01`, to: p.maxDate });
+    return out;
+  }
+
+  /* ---------------- rendering: reports ---------------- */
+
+  function renderReport() {
+    const card = $('#reportCard');
+    card.innerHTML = '';
+    if (!state.parsed || state.parsed.ledger.length === 0) {
+      card.innerHTML = `<div class="empty-state">
+        <h2>No postings found</h2>
+        <p>This file parsed, but no transactions were found. Double-check it's a beancount-style ledger with dated <code>*</code> transactions.</p>
+      </div>`;
+      return;
+    }
+    if (state.tab === 'tb') renderTrialBalance(card);
+    else if (state.tab === 'bs') renderBalanceSheet(card);
+    else renderProfitLoss(card);
+  }
+
+  function sectionHeader(card, title, period) {
+    const head = document.createElement('div');
+    head.className = 'report-head';
+    head.innerHTML = `<h2>${title}</h2><span class="period">${period}</span>`;
+    card.appendChild(head);
+  }
+
+  function tableShell(card, currencies) {
+    const wrap = document.createElement('div');
+    wrap.className = 'report-table-wrap';
+    const table = document.createElement('div');
+    table.className = 'report-table';
+    table.setAttribute('role', 'table');
+
+    const headerRow = document.createElement('div');
+    headerRow.className = 'header-row';
+    headerRow.setAttribute('role', 'row');
+    const acctLabel = document.createElement('div');
+    acctLabel.className = 'cell-account header-label';
+    acctLabel.style.paddingLeft = '12px';
+    acctLabel.textContent = 'Account';
+    headerRow.appendChild(acctLabel);
+    for (const cur of currencies) {
+      const col = document.createElement('div');
+      col.className = 'amt-col';
+      col.textContent = cur;
+      headerRow.appendChild(col);
+    }
+    table.appendChild(headerRow);
+
+    const body = document.createElement('div');
+    body.setAttribute('role', 'rowgroup');
+    table.appendChild(body);
+    wrap.appendChild(table);
+    card.appendChild(wrap);
+    return body;
+  }
+
+  function makeRow(node, depth, totalsMap, directMap, currencies, opts) {
+    const totals = totalsMap.get(node.full) || new Map();
+    if (!state.showZero && isZeroMap(totals)) return null;
+
+    const hasChildren = node.children.size > 0;
+    const collapsed = state.collapsed.has(node.full);
+
+    const rowDiv = document.createElement('div');
+    rowDiv.className = `row depth-${depth}` + (opts.sectionTotal ? ' section-total' : '');
+    const acctCell = document.createElement('div');
+    acctCell.className = 'cell-account';
+    acctCell.style.paddingLeft = (12 + depth * 18) + 'px';
+    acctCell.innerHTML = `<span class="twisty ${hasChildren ? '' : 'leaf'}">${hasChildren ? (collapsed ? '▸' : '▾') : ''}</span><span class="seg">${node.segment}</span>`;
+    acctCell.addEventListener('click', () => {
+      if (hasChildren) { if (collapsed) state.collapsed.delete(node.full); else state.collapsed.add(node.full); renderReport(); }
+    });
+    rowDiv.appendChild(acctCell);
+
+    for (const cur of currencies) {
+      const raw = totals.get(cur);
+      const td = document.createElement('div');
+      td.className = 'amt-col';
+      if (raw == null || Math.abs(raw) < 1e-9) {
+        td.innerHTML = state.showZero ? `<span class="num amt-zero">${fmtMoney(0, cur)}</span>` : `<span class="dash">·</span>`;
+      } else {
+        const display = opts.transform ? opts.transform(raw) : raw;
+        const cls = display > 0 ? 'amt-debit' : display < 0 ? 'amt-credit' : 'amt-zero';
+        const btn = document.createElement('button');
+        btn.className = `amt-btn num ${cls}`;
+        btn.textContent = fmtMoney(display, cur);
+        btn.addEventListener('click', (ev) => { ev.stopPropagation(); openDrilldown(node, cur, opts); });
+        td.appendChild(btn);
+      }
+      rowDiv.appendChild(td);
+    }
+
+    rowDiv.setAttribute('role', 'row');
+    return rowDiv;
+  }
+
+  function renderTree(tbody, root, totalsMap, directMap, currencies, opts) {
+    function walk(node, depth) {
+      if (depth >= 0) {
+        const tr = makeRow(node, depth, totalsMap, directMap, currencies, opts);
+        if (tr) tbody.appendChild(tr);
+      }
+      if (state.collapsed.has(node.full) && depth >= 0) return;
+      for (const child of sortedChildren(node, depth + 1)) walk(child, depth + 1);
+    }
+    for (const child of sortedChildren(root, 0)) walk(child, 0);
+  }
+
+  function renderTrialBalance(card) {
+    const p = state.parsed;
+    const asOf = state.asOf || p.maxDate;
+    sectionHeader(card, 'Trial Balance', `As of ${fmtDate(asOf)}`);
+
+    const currencies = currencyList();
+    const direct = directBalances(p.ledger, (e) => e.date <= asOf);
+    const accountNames = new Set([...p.accounts.keys(), ...direct.keys()]);
+    const tree = buildTree(accountNames);
+    const totalsMap = new Map();
+    rollup(tree, direct, totalsMap);
+
+    const tbody = tableShell(card, currencies);
+    renderTree(tbody, tree, totalsMap, direct, currencies, { mode: 'tb', asOf });
+
+    // grand total row (debits vs credits, should balance to ~0 net)
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'row grand-total';
+    let html = `<div class="cell-account" style="padding-left:12px">Net (debits + credits)</div>`;
+    for (const cur of currencies) {
+      const sum = [...direct.values()].reduce((s, m) => s + (m.get(cur) || 0), 0);
+      const cls = Math.abs(sum) < 1e-6 ? 'amt-zero' : 'amt-credit';
+      html += `<div class="amt-col num ${cls}">${fmtMoney(sum, cur)}</div>`;
+    }
+    rowDiv.innerHTML = html;
+    tbody.appendChild(rowDiv);
+
+    const allBalance = currencies.every((cur) => Math.abs([...direct.values()].reduce((s, m) => s + (m.get(cur) || 0), 0)) < 1e-6);
+    const check = document.createElement('div');
+    check.className = 'checkrow';
+    check.innerHTML = `<span>Every posting is entered as both a debit and a credit, so the net across all accounts should be zero.</span>
+      <span class="${allBalance ? 'ok' : 'bad'}">${allBalance ? '✓ Balances' : '✗ Does not net to zero — see note below'}</span>`;
+    card.appendChild(check);
+    addCostLotFootnote(card);
+  }
+
+  function renderBalanceSheet(card) {
+    const p = state.parsed;
+    const asOf = state.asOf || p.maxDate;
+    sectionHeader(card, 'Balance Sheet', `As of ${fmtDate(asOf)}`);
+
+    const currencies = currencyList();
+    const direct = directBalances(p.ledger, (e) => e.date <= asOf);
+    const relevantRoots = new Set(['Assets', 'Liabilities', 'Equity']);
+    const accountNames = new Set([...p.accounts.keys(), ...direct.keys()].filter((n) => relevantRoots.has(rootOf(n))));
+    const tree = buildTree(accountNames);
+
+    // Fold Income + Expenses into a synthetic "Equity:Current Earnings" leaf.
+    const incomeExpenseDirect = directBalances(p.ledger, (e) => e.date <= asOf && (rootOf(e.account) === 'Income' || rootOf(e.account) === 'Expenses'));
+    const earningsByCurrency = new Map();
+    for (const m of incomeExpenseDirect.values()) for (const [cur, amt] of m) earningsByCurrency.set(cur, (earningsByCurrency.get(cur) || 0) + amt);
+    if (!tree.children.has('Equity')) tree.children.set('Equity', { segment: 'Equity', full: 'Equity', children: new Map() });
+    const equityNode = tree.children.get('Equity');
+    const earningsFull = 'Equity:Current Earnings';
+    equityNode.children.set('Current Earnings', { segment: 'Current Earnings', full: earningsFull, children: new Map(), synthetic: true });
+    // Store at the SAME raw, credit-normal sign convention as a real equity
+    // account (income/expenses are credit-normal too, so their raw sum needs
+    // no extra negation here) -- the Equity-branch transform below flips it
+    // to a positive "profit so far" figure, same as it does for every other
+    // equity account.
+    direct.set(earningsFull, earningsByCurrency);
+
+    const totalsMap = new Map();
+    rollup(tree, direct, totalsMap);
+
+    const tbody = tableShell(card, currencies);
+    // Assets displayed as-is; Liabilities & Equity flipped sign so they read positive.
+    for (const child of sortedChildren(tree, 0)) {
+      const transform = child.segment === 'Assets' ? (v) => v : (v) => -v;
+      const localOpts = { mode: 'bs', asOf, transform, earningsFull };
+      renderTreeSubtree(tbody, child, 0, totalsMap, direct, currencies, localOpts);
+    }
+
+    const totalsBySection = { Assets: new Map(), LiabEquity: new Map() };
+    for (const cur of currencies) {
+      const assets = totalsMap.get('Assets')?.get(cur) || 0;
+      const liab = -(totalsMap.get('Liabilities')?.get(cur) || 0);
+      const equity = -(totalsMap.get('Equity')?.get(cur) || 0);
+      totalsBySection.Assets.set(cur, assets);
+      totalsBySection.LiabEquity.set(cur, liab + equity);
+    }
+
+    appendTotalRow(tbody, 'Total Assets', totalsBySection.Assets, currencies);
+    appendTotalRow(tbody, 'Total Liabilities + Equity', totalsBySection.LiabEquity, currencies);
+
+    const allBalance = currencies.every((cur) => Math.abs((totalsBySection.Assets.get(cur) || 0) - (totalsBySection.LiabEquity.get(cur) || 0)) < 1e-6);
+    const check = document.createElement('div');
+    check.className = 'checkrow';
+    check.innerHTML = `<span>Total Assets should equal Total Liabilities + Equity (equity includes earnings to date).</span>
+      <span class="${allBalance ? 'ok' : 'bad'}">${allBalance ? '✓ Balances' : '✗ Off by a residual — see note below'}</span>`;
+    card.appendChild(check);
+    addCostLotFootnote(card);
+  }
+
+  function renderProfitLoss(card) {
+    const p = state.parsed;
+    const from = state.from || p.minDate;
+    const to = state.to || p.maxDate;
+    sectionHeader(card, 'Profit &amp; Loss', `${fmtDate(from)} – ${fmtDate(to)}`);
+
+    const currencies = currencyList();
+    const direct = directBalances(p.ledger, (e) => e.date >= from && e.date <= to);
+    const relevantRoots = new Set(['Income', 'Expenses']);
+    const accountNames = new Set([...p.accounts.keys(), ...direct.keys()].filter((n) => relevantRoots.has(rootOf(n))));
+    const tree = buildTree(accountNames);
+    const totalsMap = new Map();
+    rollup(tree, direct, totalsMap);
+
+    const tbody = tableShell(card, currencies);
+    for (const child of sortedChildren(tree, 0)) {
+      const transform = child.segment === 'Income' ? (v) => -v : (v) => v;
+      renderTreeSubtree(tbody, child, 0, totalsMap, direct, currencies, { mode: 'pl', from, to, transform });
+    }
+
+    const netByCurrency = new Map();
+    for (const cur of currencies) {
+      const income = -(totalsMap.get('Income')?.get(cur) || 0);
+      const expenses = totalsMap.get('Expenses')?.get(cur) || 0;
+      netByCurrency.set(cur, income - expenses);
+    }
+    appendTotalRow(tbody, 'Net Income', netByCurrency, currencies, true);
+  }
+
+  function renderTreeSubtree(tbody, node, depth, totalsMap, direct, currencies, opts) {
+    function walk(n, d) {
+      const tr = makeRow(n, d, totalsMap, direct, currencies, opts);
+      if (tr) tbody.appendChild(tr);
+      if (state.collapsed.has(n.full)) return;
+      for (const child of sortedChildren(n, d + 1)) walk(child, d + 1);
+    }
+    walk(node, depth);
+  }
+
+  function appendTotalRow(tbody, label, byCurrency, currencies, grand) {
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'row ' + (grand ? 'grand-total' : 'section-total');
+    let html = `<div class="cell-account" style="padding-left:12px">${label}</div>`;
+    for (const cur of currencies) {
+      const v = byCurrency.get(cur) || 0;
+      const cls = v > 0 ? 'amt-debit' : v < 0 ? 'amt-credit' : 'amt-zero';
+      html += `<div class="amt-col num ${cls}">${fmtMoney(v, cur)}</div>`;
+    }
+    rowDiv.innerHTML = html;
+    tbody.appendChild(rowDiv);
+  }
+
+  function addCostLotFootnote(card) {
+    const hasCostLots = /\{[^}]*\}/.test(getRawText());
+    if (!hasCostLots) return;
+    const note = document.createElement('div');
+    note.className = 'footnote';
+    note.textContent = 'Note: this ledger has at least one cost-basis lot (e.g. a stock purchase written as "10 HOOL {500.00 USD}"). Holdings like that are shown at their raw quantity in their own currency rather than converted to market value, so cross-currency totals and balance checks may show a small residual for trades like that.';
+    card.appendChild(note);
+  }
+
+  let lastRawText = DEMO_LEDGER;
+  function getRawText() { return lastRawText; }
+
+  /* ---------------- drill-down modal ---------------- */
+
+  function openDrilldown(node, currency, opts) {
+    const p = state.parsed;
+    let entries;
+    let periodLabel;
+    if (opts.mode === 'pl') {
+      entries = p.ledger.filter((e) => e.currency === currency && e.date >= opts.from && e.date <= opts.to && (e.account === node.full || e.account.startsWith(node.full + ':')));
+      periodLabel = `${fmtDate(opts.from)} – ${fmtDate(opts.to)}`;
+    } else if (node.full === opts.earningsFull) {
+      entries = p.ledger.filter((e) => e.currency === currency && e.date <= opts.asOf && (rootOf(e.account) === 'Income' || rootOf(e.account) === 'Expenses'));
+      periodLabel = `Through ${fmtDate(opts.asOf)}`;
+    } else {
+      entries = p.ledger.filter((e) => e.currency === currency && e.date <= opts.asOf && (e.account === node.full || e.account.startsWith(node.full + ':')));
+      periodLabel = `Through ${fmtDate(opts.asOf)}`;
+    }
+    entries = entries.slice().sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+    $('#modalTitle').textContent = node.full === opts.earningsFull ? 'Current Earnings' : node.full;
+    $('#modalSub').textContent = `${periodLabel} · ${entries.length} posting${entries.length === 1 ? '' : 's'} in ${currency}`;
+
+    const body = $('#modalBody');
+    if (entries.length === 0) {
+      body.innerHTML = `<div class="footnote" style="padding:20px;">No postings in this period.</div>`;
+    } else {
+      const table = document.createElement('table');
+      table.className = 'drill';
+      table.innerHTML = `<thead><tr><th>Date</th><th>Description</th><th>Account</th><th class="num">Amount</th></tr></thead>`;
+      const tbody = document.createElement('tbody');
+      for (const e of entries) {
+        const tr = document.createElement('tr');
+        const desc = [e.payee, e.narration].filter(Boolean).join(' — ') || (e.synthetic ? e.narration : '(no description)');
+        // Match the sign convention of the row the user clicked (e.g. Income
+        // and Liabilities are shown flipped-positive in reports), so each
+        // line here adds up to the same total shown on that row.
+        const displayAmt = opts.transform ? opts.transform(e.amount) : e.amount;
+        tr.innerHTML = `<td>${fmtDate(e.date)}</td>
+          <td>${escapeHtml(desc)}${e.synthetic ? ' <span class="pill-mini">auto</span>' : ''}${e.tags && e.tags.length ? ' ' + e.tags.map((t) => `<span class="pill-mini">#${escapeHtml(t)}</span>`).join(' ') : ''}</td>
+          <td class="drill-account">${escapeHtml(e.account)}</td>
+          <td class="num ${displayAmt >= 0 ? 'amt-debit' : 'amt-credit'}">${fmtMoney(displayAmt, currency)}</td>`;
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      const scrollWrap = document.createElement('div');
+      scrollWrap.className = 'drill-table-wrap';
+      scrollWrap.appendChild(table);
+      body.innerHTML = '';
+      body.appendChild(scrollWrap);
+    }
+    const rawTotal = entries.reduce((s, e) => s + e.amount, 0);
+    const displayTotal = opts.transform ? opts.transform(rawTotal) : rawTotal;
+    $('#modalTotal').textContent = fmtMoney(displayTotal, currency);
+    $('#overlay').hidden = false;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  /* ---------------- warnings ---------------- */
+
+  function renderWarnings() {
+    const badge = $('#warnBadge');
+    const panel = $('#warningsPanel');
+    const warnings = state.parsed.warnings || [];
+    if (warnings.length === 0) { badge.hidden = true; panel.hidden = true; return; }
+    badge.hidden = false;
+    $('#warnCount').textContent = warnings.length;
+    panel.innerHTML = `<strong>${warnings.length} thing${warnings.length === 1 ? '' : 's'} to double-check while parsing this file:</strong><ul>${warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>`;
+  }
+
+  /* ---------------- loading files ---------------- */
+
+  function loadText(text, name, isDemo) {
+    lastRawText = text;
+    const parsed = window.BeancountParser.parseBeancount(text);
+    state.parsed = parsed;
+    state.fileName = name;
+    state.isDemo = !!isDemo;
+    state.asOf = parsed.maxDate;
+    state.from = parsed.minDate;
+    state.to = parsed.maxDate;
+    state.collapsed = new Set();
+
+    const pill = $('#filePill');
+    pill.classList.toggle('demo', state.isDemo);
+    $('#fileName').textContent = state.isDemo ? `${name} (example data)` : name;
+
+    renderWarnings();
+    renderFilterBar();
+    renderReport();
+  }
+
+  function wireUp() {
+    $$('.tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $$('.tab').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tab = btn.dataset.tab;
+        renderFilterBar();
+        renderReport();
+      });
+    });
+
+    $('#fileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => loadText(String(reader.result), file.name, false);
+      reader.readAsText(file);
+    });
+
+    $('#warnBadge').addEventListener('click', () => {
+      const panel = $('#warningsPanel');
+      panel.hidden = !panel.hidden;
+    });
+
+    $('#modalClose').addEventListener('click', () => { $('#overlay').hidden = true; });
+    $('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') $('#overlay').hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#overlay').hidden = true; });
+
+    const dropHint = $('#dropHint');
+    let dragDepth = 0;
+    window.addEventListener('dragenter', (e) => {
+      if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes('Files')) return;
+      dragDepth++; dropHint.classList.add('active'); e.preventDefault();
+    });
+    window.addEventListener('dragover', (e) => { e.preventDefault(); });
+    window.addEventListener('dragleave', () => { dragDepth = Math.max(0, dragDepth - 1); if (dragDepth === 0) dropHint.classList.remove('active'); });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragDepth = 0; dropHint.classList.remove('active');
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => loadText(String(reader.result), file.name, false);
+      reader.readAsText(file);
+    });
+  }
+
+  wireUp();
+  loadText(DEMO_LEDGER, 'main.beancount', false);
+})();
+</script>
+
+</body></html>
