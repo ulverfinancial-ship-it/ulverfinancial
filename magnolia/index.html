@@ -1,67 +1,46 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Magnolia</title>
+<title>Ledger Reports | Ulver Financial</title>
+<meta name="theme-color" content="#1C2633">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
+  /* Ulver Financial brand palette */
   :root{
-    --bg:#F6F4EE;
-    --surface:#FFFFFF;
-    --surface-raised:#FFFFFF;
-    --border:#E2DED2;
-    --border-soft:#EBE8DE;
-    --text:#211F1A;
-    --text-muted:#6E695C;
-    --text-faint:#9A9484;
-    --accent:#1F6F5C;
-    --accent-ink:#154E41;
-    --accent-soft:#E4F0EC;
-    --debit:#2B5FA8;
-    --credit:#A8502F;
-    --warn-bg:#FBF0E4;
-    --warn-border:#E7C79A;
-    --warn-text:#8A5A1E;
-    --shadow:0 8px 30px -12px rgba(33,31,26,0.25);
-    --radius:10px;
+    --bg:#F5F5F5; --surface:#FFFFFF; --surface-raised:#FFFFFF;
+    --border:#D9D9D6; --border-soft:#E6E6E4;
+    --text:#1C2633; --text-muted:#3F444E; --text-faint:#646A75;
+    --accent:#00CCC2; --accent-hover:#00B7B3; --accent-ink:#056D78; --accent-soft:#E6F9F8;
+    --total-bg:#F5F5F5;
+    --debit:#056D78; --credit:#612638;
+    --warn-bg:#FEF8E7; --warn-border:#F2BF3B; --warn-text:#1C2633;
+    --shadow:0 8px 30px -12px rgba(28,38,51,0.35);
+    --radius:4px;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#171A18;
-      --surface:#1F2321;
-      --surface-raised:#262B28;
-      --border:#333831;
-      --border-soft:#2A2F2B;
-      --text:#EDEAE1;
-      --text-muted:#A6A192;
-      --text-faint:#726D5F;
-      --accent:#4FBF9F;
-      --accent-ink:#8FDCC4;
-      --accent-soft:#20342E;
-      --debit:#78A6E0;
-      --credit:#E08B69;
-      --warn-bg:#332A1B;
-      --warn-border:#5C4A24;
-      --warn-text:#E3B876;
-      --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
+    color-scheme:dark;
+    --bg:#1C2633; --surface:#2B303A; --surface-raised:#3F444E;
+    --border:#535A66; --border-soft:#3F444E;
+    --text:#FFFFFF; --text-muted:#D9D9D6; --text-faint:#AEB3BB;
+    --accent-ink:#80E6E1; --accent-soft:#17424F;
+    --total-bg:#353B46;
+    --debit:#80E6E1; --credit:#FF9C8A;
+    --warn-bg:#3A3527; --warn-border:#F2BF3B; --warn-text:#FFFFFF;
+    --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#171A18;
-    --surface:#1F2321;
-    --surface-raised:#262B28;
-    --border:#333831;
-    --border-soft:#2A2F2B;
-    --text:#EDEAE1;
-    --text-muted:#A6A192;
-    --text-faint:#726D5F;
-    --accent:#4FBF9F;
-    --accent-ink:#8FDCC4;
-    --accent-soft:#20342E;
-    --debit:#78A6E0;
-    --credit:#E08B69;
-    --warn-bg:#332A1B;
-    --warn-border:#5C4A24;
-    --warn-text:#E3B876;
+    color-scheme:dark;
+    --bg:#1C2633; --surface:#2B303A; --surface-raised:#3F444E;
+    --border:#535A66; --border-soft:#3F444E;
+    --text:#FFFFFF; --text-muted:#D9D9D6; --text-faint:#AEB3BB;
+    --accent-ink:#80E6E1; --accent-soft:#17424F;
+    --total-bg:#353B46;
+    --debit:#80E6E1; --credit:#FF9C8A;
+    --warn-bg:#3A3527; --warn-border:#F2BF3B; --warn-text:#FFFFFF;
     --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
   }
 
@@ -69,48 +48,43 @@
   body{
     background:var(--bg);
     color:var(--text);
-    font-family:'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-    padding:0 16px;
-    padding-block:20px 40px;
+    font-family:'Nunito Sans', Calibri, Arial, sans-serif;
     min-height:100%;
   }
   html,body{height:100%;}
-  .num, .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .num, .mono{ font-variant-numeric: tabular-nums; }
 
-  .app{ max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:18px; }
+  .app{ max-width:1112px; margin:0 auto; padding:18px 16px 40px; display:flex; flex-direction:column; gap:18px; }
 
   /* ---------- header ---------- */
+  .site-bar{ background:#1C2633; border-top:5px solid #00CCC2; border-bottom:1px solid var(--border); }
   .topbar{
+    max-width:1112px; margin:0 auto; padding:14px 16px;
     display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
   }
-  .brand{ display:flex; align-items:baseline; gap:10px; }
-  .brand h1{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'Fraunces', serif; font-weight:600; font-size:26px; letter-spacing:-0.01em; margin:0;
-    color:var(--text);
-  }
-  .brand h1 .magnolia-logo{ flex:none; }
-  .brand .tag{ font-size:12px; color:var(--text-faint); }
+  .brand h1{ margin:0; line-height:0; }
+  .brand a{ display:block; }
+  .brand img{ display:block; width:234px; height:auto; }
 
   .file-controls{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
   .file-pill{
     display:flex; align-items:center; gap:8px;
-    background:var(--surface); border:1px solid var(--border); border-radius:999px;
+    background:var(--surface); border:1px solid var(--border); border-radius:4px;
     padding:6px 8px 6px 14px; font-size:13px; color:var(--text-muted);
   }
   .file-pill strong{ color:var(--text); font-weight:600; }
   .file-pill.demo{ background:var(--accent-soft); border-color:transparent; color:var(--accent-ink); }
   button, .btn{
     font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
-    border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text);
+    border-radius:4px; border:1px solid var(--border); background:var(--surface); color:var(--text);
     padding:7px 14px; transition:background .12s ease, border-color .12s ease;
   }
   button:hover, .btn:hover{ border-color:var(--accent); }
   button:focus-visible, .btn:focus-visible, input:focus-visible, [tabindex]:focus-visible{
     outline:2px solid var(--accent); outline-offset:2px;
   }
-  .btn-primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
-  .btn-primary:hover{ filter:brightness(1.05); }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:#1C2633; }
+  .btn-primary:hover{ background:var(--accent-hover); border-color:var(--accent-hover); }
   .btn-ghost{ background:transparent; border-color:transparent; color:var(--text-muted); }
   .btn-ghost:hover{ color:var(--text); border-color:var(--border); }
   input[type="file"]{ display:none; }
@@ -118,7 +92,7 @@
   .warn-badge{
     display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600;
     background:var(--warn-bg); color:var(--warn-text); border:1px solid var(--warn-border);
-    border-radius:999px; padding:6px 12px; cursor:pointer;
+    border-radius:4px; padding:6px 12px; cursor:pointer;
   }
 
   .dropzone{
@@ -152,11 +126,11 @@
   }
   .quickrange{ display:flex; gap:6px; }
   .chip{
-    font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px;
+    font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:4px;
     border:1px solid var(--border); background:transparent; color:var(--text-muted); cursor:pointer;
   }
   .chip:hover{ color:var(--text); border-color:var(--accent); }
-  .chip.active{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .chip.active{ background:var(--accent); border-color:var(--accent); color:#1C2633; }
   .spacer{ flex:1; }
   .toggle-zero{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); cursor:pointer; }
 
@@ -167,10 +141,10 @@
   }
   .report-head{
     display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding:16px 18px 4px;
+    padding:11px 18px 11px 14px; background:#1C2633; border-left:4px solid #00CCC2;
   }
-  .report-head h2{ font-family:'Fraunces', serif; font-size:19px; font-weight:600; margin:0; }
-  .report-head .period{ font-size:12.5px; color:var(--text-faint); }
+  .report-head h2{ font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:600; margin:0; color:#fff; text-transform:uppercase; letter-spacing:.05em; }
+  .report-head .period{ font-size:12.5px; color:#80E6E1; }
 
   .report-table-wrap{ overflow-x:auto; padding:6px 6px 10px; }
   .report-table{ width:100%; min-width:420px; border-collapse:collapse; }
@@ -179,10 +153,10 @@
   }
   .header-row .cell-account{ cursor:default; }
   .header-row .amt-col{
-    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-faint); font-weight:600;
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-ink); font-weight:600;
   }
   .header-label{
-    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-faint); font-weight:600;
+    font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent-ink); font-weight:600;
     padding:8px 12px;
   }
   .row{
@@ -190,7 +164,7 @@
     border-bottom:1px solid var(--border-soft);
   }
   .row:hover{ background:var(--accent-soft); }
-  .row.section-total{ font-weight:600; border-top:1px solid var(--border); background:var(--border-soft); }
+  .row.section-total{ font-weight:600; border-top:1px solid var(--border); background:var(--total-bg); }
   .row.grand-total{ font-weight:700; border-top:1.5px solid var(--accent); background:var(--accent-soft); }
   .cell-account{
     flex:1; min-width:0; display:flex; align-items:center; gap:6px; padding:7px 12px;
@@ -230,24 +204,24 @@
     display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center;
     padding:64px 24px; color:var(--text-muted);
   }
-  .empty-state h2{ font-family:'Fraunces', serif; font-size:22px; color:var(--text); margin:0; }
+  .empty-state h2{ font-family:'Montserrat', Arial, sans-serif; font-size:22px; color:var(--text); margin:0; }
   .empty-state p{ max-width:44ch; font-size:13.5px; line-height:1.5; margin:0; }
 
   /* ---------- modal ---------- */
   .overlay{
-    position:fixed; inset:0; background:rgba(20,18,14,0.45); display:flex; align-items:flex-start;
+    position:fixed; inset:0; background:rgba(28,38,51,0.55); display:flex; align-items:flex-start;
     justify-content:center; padding:5vh 16px; z-index:50; overflow-y:auto;
   }
   .overlay[hidden]{ display:none; }
   .modal{
-    background:var(--surface); border-radius:14px; box-shadow:var(--shadow); border:1px solid var(--border);
+    background:var(--surface); border-radius:4px; box-shadow:var(--shadow); border:1px solid var(--border);
     width:100%; max-width:720px; max-height:88vh; display:flex; flex-direction:column; overflow:hidden;
   }
   .modal-head{
     display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
     padding:18px 20px 12px; border-bottom:1px solid var(--border-soft);
   }
-  .modal-head h3{ font-family:'Fraunces', serif; font-size:18px; margin:0 0 3px; }
+  .modal-head h3{ font-family:'Montserrat', Arial, sans-serif; font-size:18px; margin:0 0 3px; }
   .modal-head .sub{ font-size:12px; color:var(--text-faint); }
   .modal-body{ overflow-y:auto; padding:6px 0; }
   .drill-table-wrap{ overflow-x:auto; }
@@ -265,7 +239,7 @@
   table.drill td.num{ text-align:right; white-space:nowrap; }
   table.drill tr:hover td{ background:var(--accent-soft); }
   .pill-mini{
-    font-size:10px; font-weight:600; padding:1px 7px; border-radius:999px; background:var(--border-soft);
+    font-size:10px; font-weight:600; padding:1px 7px; border-radius:4px; background:var(--border-soft);
     color:var(--text-muted); white-space:nowrap;
   }
   .drill-account{ font-size:11px; color:var(--text-faint); }
@@ -277,28 +251,23 @@
   .warnings-panel ul{ margin:6px 0 0; padding-left:18px; }
   .warnings-panel[hidden]{ display:none; }
 
+  .site-foot{
+    margin-top:6px; padding-top:12px; border-top:1px solid var(--border);
+    font-size:12px; color:var(--text-muted);
+  }
+  .site-foot a{ color:var(--accent-ink); text-decoration:none; }
+  .site-foot a:hover{ text-decoration:underline; }
+
   @media (max-width: 560px){
     .amt-col{ width:104px; padding-right:8px; }
     .report-head{ flex-direction:column; align-items:flex-start; }
   }
 </style>
 
-<div class="app" id="app">
+<header class="site-bar">
   <div class="topbar">
     <div class="brand">
-      <h1>
-        <svg class="magnolia-logo" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <g transform="rotate(0 16 16)"><path d="M16,16 C12,13 11,6 16,3 C21,6 20,13 16,16 Z" fill="#F6E4DA" stroke="#C98B7A" stroke-width="0.6"/></g>
-          <g transform="rotate(60 16 16)"><path d="M16,16 C12.5,13.2 12,7 16,4 C20,7 19.5,13.2 16,16 Z" fill="#EFD9CC" stroke="#C98B7A" stroke-width="0.6"/></g>
-          <g transform="rotate(120 16 16)"><path d="M16,16 C12,13 11,6 16,3 C21,6 20,13 16,16 Z" fill="#F6E4DA" stroke="#C98B7A" stroke-width="0.6"/></g>
-          <g transform="rotate(180 16 16)"><path d="M16,16 C12.5,13.2 12,7 16,4 C20,7 19.5,13.2 16,16 Z" fill="#EFD9CC" stroke="#C98B7A" stroke-width="0.6"/></g>
-          <g transform="rotate(240 16 16)"><path d="M16,16 C12,13 11,6 16,3 C21,6 20,13 16,16 Z" fill="#F6E4DA" stroke="#C98B7A" stroke-width="0.6"/></g>
-          <g transform="rotate(300 16 16)"><path d="M16,16 C12.5,13.2 12,7 16,4 C20,7 19.5,13.2 16,16 Z" fill="#EFD9CC" stroke="#C98B7A" stroke-width="0.6"/></g>
-          <circle cx="16" cy="16" r="2.1" fill="#C77B3E"/>
-          <circle cx="16" cy="16" r="0.9" fill="#8A4A2A"/>
-        </svg>
-        Magnolia
-      </h1>
+      <h1><a href="/"><img src="/images/ulver-logo-horizontal-reverse.svg" alt="Ulver Financial, Accountants and Advisors" width="234" height="54"></a></h1>
     </div>
     <div class="file-controls">
       <span class="warn-badge" id="warnBadge" hidden role="button" tabindex="0">⚠ <span id="warnCount">0</span> warnings</span>
@@ -307,7 +276,9 @@
       <input type="file" id="fileInput" accept=".beancount,.bean,.txt">
     </div>
   </div>
+</header>
 
+<div class="app" id="app">
   <div class="warnings-panel" id="warningsPanel" hidden></div>
 
   <div class="dropzone" id="dropHint">Drop your .beancount file anywhere on this page to load it</div>
@@ -321,6 +292,8 @@
   <div class="filterbar" id="filterbar"></div>
 
   <div class="card" id="reportCard"></div>
+
+  <footer class="site-foot">1489 W Palmetto Park Rd, Ste 500, Boca Raton, FL 33486 · <a href="tel:+15613180880">(561) 318-0880</a> · <a href="mailto:info@ulverfinancial.com">info@ulverfinancial.com</a></footer>
 </div>
 
 <div class="overlay" id="overlay" hidden>
