@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Reports | Ulver Financial</title>
 <link rel="canonical" href="https://ulverfinancial.com/reports/">
-<meta name="theme-color" content="#1C2633">
+<meta name="theme-color" content="#122540">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,37 +10,37 @@
 <style>
   /* Ulver Financial brand palette */
   :root{
-    --bg:#F5F5F5; --surface:#FFFFFF; --surface-raised:#FFFFFF;
-    --border:#D9D9D6; --border-soft:#E6E6E4;
-    --text:#1C2633; --text-muted:#3F444E; --text-faint:#646A75;
-    --accent:#00CCC2; --accent-hover:#00B7B3; --accent-ink:#056D78; --accent-soft:#E6F9F8;
-    --total-bg:#F5F5F5;
-    --debit:#056D78; --credit:#612638;
-    --warn-bg:#FEF8E7; --warn-border:#F2BF3B; --warn-text:#1C2633;
-    --shadow:0 8px 30px -12px rgba(28,38,51,0.35);
+    --bg:#EBF0F7; --surface:#FFFFFF; --surface-raised:#FFFFFF;
+    --border:#D3DCE8; --border-soft:#E5E9F0;
+    --text:#122540; --text-muted:#3D4A5C; --text-faint:#5F6877;
+    --accent:#4A9DC8; --accent-hover:#7BBFDC; --accent-ink:#2A6F97; --accent-soft:#DFECF6;
+    --total-bg:#EBF0F7;
+    --debit:#2A6F97; --credit:#612638;
+    --warn-bg:#FEF8E7; --warn-border:#F2BF3B; --warn-text:#122540;
+    --shadow:0 8px 30px -12px rgba(18,37,64,0.35);
     --radius:4px;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
     color-scheme:dark;
-    --bg:#1C2633; --surface:#2B303A; --surface-raised:#3F444E;
-    --border:#535A66; --border-soft:#3F444E;
-    --text:#FFFFFF; --text-muted:#D9D9D6; --text-faint:#AEB3BB;
-    --accent-ink:#80E6E1; --accent-soft:#17424F;
-    --total-bg:#353B46;
-    --debit:#80E6E1; --credit:#FF9C8A;
+    --bg:#122540; --surface:#1A3557; --surface-raised:#25487A;
+    --border:#3F5A7D; --border-soft:#2B4A72;
+    --text:#FFFFFF; --text-muted:#D3DCE8; --text-faint:#AEBACB;
+    --accent-ink:#A9D3E8; --accent-soft:#1F4A6E;
+    --total-bg:#1E3D63;
+    --debit:#A9D3E8; --credit:#FF9C8A;
     --warn-bg:#3A3527; --warn-border:#F2BF3B; --warn-text:#FFFFFF;
     --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --bg:#1C2633; --surface:#2B303A; --surface-raised:#3F444E;
-    --border:#535A66; --border-soft:#3F444E;
-    --text:#FFFFFF; --text-muted:#D9D9D6; --text-faint:#AEB3BB;
-    --accent-ink:#80E6E1; --accent-soft:#17424F;
-    --total-bg:#353B46;
-    --debit:#80E6E1; --credit:#FF9C8A;
+    --bg:#122540; --surface:#1A3557; --surface-raised:#25487A;
+    --border:#3F5A7D; --border-soft:#2B4A72;
+    --text:#FFFFFF; --text-muted:#D3DCE8; --text-faint:#AEBACB;
+    --accent-ink:#A9D3E8; --accent-soft:#1F4A6E;
+    --total-bg:#1E3D63;
+    --debit:#A9D3E8; --credit:#FF9C8A;
     --warn-bg:#3A3527; --warn-border:#F2BF3B; --warn-text:#FFFFFF;
     --shadow:0 8px 30px -12px rgba(0,0,0,0.6);
   }
@@ -58,7 +58,7 @@
   .app{ max-width:1112px; margin:0 auto; padding:18px 16px 40px; display:flex; flex-direction:column; gap:18px; }
 
   /* ---------- header ---------- */
-  .site-bar{ background:#1C2633; border-top:5px solid #00CCC2; border-bottom:1px solid var(--border); }
+  .site-bar{ background:#122540; border-top:5px solid #4A9DC8; border-bottom:1px solid var(--border); }
   .topbar{
     max-width:1112px; margin:0 auto; padding:14px 16px;
     display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
@@ -84,7 +84,7 @@
   button:focus-visible, .btn:focus-visible, input:focus-visible, [tabindex]:focus-visible{
     outline:2px solid var(--accent); outline-offset:2px;
   }
-  .btn-primary{ background:var(--accent); border-color:var(--accent); color:#1C2633; }
+  .btn-primary{ background:var(--accent); border-color:var(--accent); color:#122540; }
   .btn-primary:hover{ background:var(--accent-hover); border-color:var(--accent-hover); }
   .btn-ghost{ background:transparent; border-color:transparent; color:var(--text-muted); }
   .btn-ghost:hover{ color:var(--text); border-color:var(--border); }
@@ -131,7 +131,7 @@
     border:1px solid var(--border); background:transparent; color:var(--text-muted); cursor:pointer;
   }
   .chip:hover{ color:var(--text); border-color:var(--accent); }
-  .chip.active{ background:var(--accent); border-color:var(--accent); color:#1C2633; }
+  .chip.active{ background:var(--accent); border-color:var(--accent); color:#122540; }
   .spacer{ flex:1; }
   .toggle-zero{ display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); cursor:pointer; }
 
@@ -142,10 +142,10 @@
   }
   .report-head{
     display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding:11px 18px 11px 14px; background:#1C2633; border-left:4px solid #00CCC2;
+    padding:11px 18px 11px 14px; background:#122540; border-left:4px solid #4A9DC8;
   }
   .report-head h2{ font-family:'Montserrat', Arial, sans-serif; font-size:14px; font-weight:600; margin:0; color:#fff; text-transform:uppercase; letter-spacing:.05em; }
-  .report-head .period{ font-size:12.5px; color:#80E6E1; }
+  .report-head .period{ font-size:12.5px; color:#A9D3E8; }
 
   .report-table-wrap{ overflow-x:auto; padding:6px 6px 10px; }
   .report-table{ width:100%; min-width:420px; border-collapse:collapse; }
@@ -210,7 +210,7 @@
 
   /* ---------- modal ---------- */
   .overlay{
-    position:fixed; inset:0; background:rgba(28,38,51,0.55); display:flex; align-items:flex-start;
+    position:fixed; inset:0; background:rgba(18,37,64,0.55); display:flex; align-items:flex-start;
     justify-content:center; padding:5vh 16px; z-index:50; overflow-y:auto;
   }
   .overlay[hidden]{ display:none; }

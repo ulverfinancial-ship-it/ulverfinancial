@@ -4,16 +4,16 @@
 
 :root {
   --uf-white: #ffffff;
-  --uf-surface: #f5f5f5;
-  --uf-line: #d9d9d6;
-  --uf-ink: #1c2633;
-  --uf-ink-2: #243142;
-  --uf-body: #3f444e;
-  --uf-mute: #6c757d;
-  --uf-aqua: #00ccc2;
-  --uf-aqua-hover: #00b7b3;
-  --uf-deep: #056d78;
-  --uf-tint: #e6f9f8;
+  --uf-surface: #EBF0F7;
+  --uf-line: #D3DCE8;
+  --uf-ink: #122540;
+  --uf-ink-2: #1A3557;
+  --uf-body: #3D4A5C;
+  --uf-mute: #6B7280;
+  --uf-aqua: #4A9DC8;
+  --uf-aqua-hover: #7BBFDC;
+  --uf-deep: #2A6F97;
+  --uf-tint: #DFECF6;
 
   --font-sans: 'Nunito Sans', Calibri, Arial, sans-serif;
   --font-display: 'Cormorant Garamond', Garamond, Georgia, serif;
@@ -362,9 +362,9 @@ button {
   height: 5rem;
   border-radius: 999px 0 0 999px;
 }
-.ribbon-1 { top: 2.5rem; width: 27.5rem; background: rgba(0, 204, 194, 0.2); }
-.ribbon-2 { top: 9rem; width: 21.25rem; background: rgba(0, 204, 194, 0.14); }
-.ribbon-3 { top: 15.5rem; width: 14.5rem; background: rgba(5, 109, 120, 0.42); }
+.ribbon-1 { top: 2.5rem; width: 27.5rem; background: rgba(74, 157, 200, 0.2); }
+.ribbon-2 { top: 9rem; width: 21.25rem; background: rgba(74, 157, 200, 0.14); }
+.ribbon-3 { top: 15.5rem; width: 14.5rem; background: rgba(42, 111, 151, 0.42); }
 
 .hero-grid {
   position: relative;
@@ -431,12 +431,12 @@ button {
 .hero-scrim-v {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, var(--uf-ink) 0%, rgba(28, 38, 51, 0.84) 55%, rgba(28, 38, 51, 0.5) 100%);
+  background: linear-gradient(to top, var(--uf-ink) 0%, rgba(18, 37, 64, 0.84) 55%, rgba(18, 37, 64, 0.5) 100%);
 }
 .hero-scrim-h {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(28, 38, 51, 0.9) 0%, rgba(28, 38, 51, 0.55) 60%, transparent 100%);
+  background: linear-gradient(to right, rgba(18, 37, 64, 0.9) 0%, rgba(18, 37, 64, 0.55) 60%, transparent 100%);
 }
 .hero-slide-content {
   position: relative;
@@ -505,7 +505,7 @@ button {
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(28, 38, 51, 0.6);
+  background: rgba(18, 37, 64, 0.6);
   backdrop-filter: blur(4px);
 }
 @media (min-width: 640px) {
@@ -593,7 +593,7 @@ button {
 .consult-card-light {
   border: 1px solid var(--uf-line);
   border-top: 4px solid var(--uf-aqua);
-  box-shadow: 0 18px 40px -24px rgba(28, 38, 51, 0.22);
+  box-shadow: 0 18px 40px -24px rgba(18, 37, 64, 0.22);
 }
 .consult-card-header {
   padding: 1.25rem 1.5rem 1rem;
@@ -809,7 +809,7 @@ button {
   transition: box-shadow 0.2s ease;
 }
 .uf-card:hover {
-  box-shadow: 0 12px 28px -16px rgba(28, 38, 51, 0.25);
+  box-shadow: 0 12px 28px -16px rgba(18, 37, 64, 0.25);
 }
 .uf-card-media {
   display: block;
@@ -857,7 +857,7 @@ button {
 .uf-card-link {
   margin-top: 1.25rem;
   padding-top: 0.95rem;
-  border-top: 1px solid rgba(217, 217, 214, 0.75);
+  border-top: 1px solid rgba(211, 220, 232, 0.75);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -1378,7 +1378,7 @@ button {
   right: 0;
   bottom: 0;
   z-index: 45;
-  background: rgba(28, 38, 51, 0.96);
+  background: rgba(18, 37, 64, 0.96);
   backdrop-filter: blur(6px);
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 0.5rem 0.65rem calc(0.5rem + env(safe-area-inset-bottom));
