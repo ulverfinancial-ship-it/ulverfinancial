@@ -25,51 +25,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,500;6..12,600;6..12,700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/styles.css" />
-    <style>
-      /* Home page only: white backgrounds, no full navy sections */
-      .home-light .hero-home, .home-light .section-mist { background: var(--uf-white); }
-      .home-light .hero-slider { background: var(--uf-white); border-color: var(--uf-line); }
-      .home-light .hero-slide-img { opacity: 1; }
-      .home-light .hero-scrim-v { background: linear-gradient(to top, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.35) 45%, rgba(255, 255, 255, 0.2) 100%); }
-      .home-light .hero-scrim-h { background: linear-gradient(to right, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.86) 60%, rgba(255, 255, 255, 0.35) 100%); }
-      .home-light .hero-heading { color: var(--uf-ink); }
-      .home-light .hero-copy { color: var(--uf-body); }
-      .home-light main .eyebrow-light, .home-light main .accent { color: var(--uf-deep); }
-      .home-light main .btn-outline-light { color: var(--uf-ink); border-color: var(--uf-ink); }
-      .home-light main .btn-outline-light:hover { background: var(--uf-ink); color: var(--uf-white); }
-      .home-light .slider-controls { background: rgba(255, 255, 255, 0.85); border-top-color: var(--uf-line); }
-      .home-light .slider-dot { background: rgba(28, 38, 51, 0.3); }
-      .home-light .slider-dot-btn[aria-current="true"] .slider-dot { background: var(--uf-deep); }
-      .home-light .slider-counter { color: var(--uf-body); }
-      .home-light .slider-icon-btn { color: var(--uf-ink); border-color: rgba(28, 38, 51, 0.3); }
-      .home-light .slider-icon-btn:hover { background: var(--uf-tint); }
-      .home-light .consult-card { border-color: var(--uf-line); border-top-color: var(--uf-aqua); box-shadow: 0 18px 40px -24px rgba(28, 38, 51, 0.3); }
-      .home-light .ribbon-backdrop { display: none; }
-      .home-light .section-ink { background: var(--uf-white); color: var(--uf-ink); }
-      .home-light .section-ink .section-title { color: var(--uf-ink); }
-      .home-light .section-ink .section-subtitle, .home-light .step-item p { color: var(--uf-body); }
-      .home-light .step-item { background: var(--uf-surface); border-color: var(--uf-line); border-left-color: var(--uf-aqua); }
-      .home-light .step-item h3 { color: var(--uf-ink); }
-      .home-light .step-num { color: var(--uf-deep); }
-      .home-light .sidebar-card-dark { background: var(--uf-tint); color: var(--uf-ink); border-color: var(--uf-line); border-top-color: var(--uf-aqua); }
-      .home-light .sidebar-card-dark p:not(.eyebrow) { color: var(--uf-body); }
-      .home-light main > .section + .section, .home-light .hero-home + .section { border-top: 1px solid var(--uf-line); }
-      .home-light .topbar { background: var(--uf-white); border-bottom-color: var(--uf-line); }
-      .home-light .topbar-address { color: var(--uf-body); }
-      .home-light .topbar-link { color: var(--uf-deep); }
-      .home-light .topbar-link:hover { color: var(--uf-ink); }
-      .home-light .site-footer { background: var(--uf-white); color: var(--uf-body); border-top: 1px solid var(--uf-line); }
-      .home-light .site-footer :is(p, a, li, span, address, div) { color: var(--uf-body); }
-      .home-light .site-footer .footer-heading { color: var(--uf-deep); }
-      .home-light .site-footer a:hover { color: var(--uf-deep); }
-      .home-light .site-footer :is(.footer-bottom, .footer-grid) { border-color: var(--uf-line); }
-      .home-light .footer-logo-badge { padding: 0; }
-      .home-light .mobile-bar, .home-light .cookie-banner { background: var(--uf-white); border-color: var(--uf-line); color: var(--uf-body); }
-      .home-light .cookie-banner { border-top-color: var(--uf-aqua); }
-      .home-light .cookie-banner p { color: var(--uf-body); }
-      .home-light .cookie-banner p a { color: var(--uf-deep); }
-      .home-light .mobile-bar-contact, .home-light .cookie-banner .btn-outline-light { background: var(--uf-white); color: var(--uf-ink); border-color: var(--uf-ink); }
-    </style>
     <!-- Consent Mode v2 default (denied until user accepts) + GTM GTM-W3MFR5F4 -->
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -85,7 +40,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AccountingService","@id":"https://ulverfinancial.com/#business","name":"Ulver Financial","url":"https://ulverfinancial.com/","logo":"https://ulverfinancial.com/logo.png","image":"https://ulverfinancial.com/images/hero-1.jpg","telephone":"+1-561-318-0880","email":"info@ulverfinancial.com","address":{"@type":"PostalAddress","streetAddress":"1489 W Palmetto Park Rd Ste 500","addressLocality":"Boca Raton","addressRegion":"FL","postalCode":"33486","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Palm Beach County, FL"},{"@type":"AdministrativeArea","name":"Broward County, FL"}]},{"@type":"WebSite","@id":"https://ulverfinancial.com/#website","url":"https://ulverfinancial.com/","name":"Ulver Financial","publisher":{"@id":"https://ulverfinancial.com/#business"}},{"@type":"WebPage","@id":"https://ulverfinancial.com/#webpage","url":"https://ulverfinancial.com/","name":"Accountant, CPA & Tax Consultant Located in Boca Raton, FL","description":"Located in Boca Raton, FL — Certified Public Accountant, Accountant, Tax Consultant, and Accounting Firm services. Schedule a free consultation at (561) 318-0880.","isPartOf":{"@id":"https://ulverfinancial.com/#website"},"about":{"@id":"https://ulverfinancial.com/#business"}},{"@type":"FAQPage","@id":"https://ulverfinancial.com/#faq","mainEntity":[{"@type":"Question","name":"How does a free consultation with Ulver Financial work?","acceptedAnswer":{"@type":"Answer","text":"Start by submitting the Schedule a free consultation form in the hero section of this page or calling (561) 318-0880. We review your note, follow up to learn about your business or household situation and existing records, and outline which of our four service categories fits best along with clear next steps."}},{"@type":"Question","name":"Which service categories does Ulver Financial offer?","acceptedAnswer":{"@type":"Answer","text":"Ulver Financial organizes its work into four dedicated categories: Certified Public Accountant (business consulting, startup services, business tax planning and returns, general bookkeeping, and payroll accounting), Accountant (accounting audits, accounting services, administration, business plan analysis, IRS forms, M&A, and budget creation), Tax Consultant (19 tax planning, preparation, IRS, crypto, sales, property, and ecommerce tax services), and Accounting Firm (audit and attest services)."}},{"@type":"Question","name":"Does Ulver Financial still provide bookkeeping and tax preparation?","acceptedAnswer":{"@type":"Answer","text":"Yes. General bookkeeping and business tax return preparation are provided under our Certified Public Accountant category, while individual income tax filing, income tax return preparation, tax preparation, and ecommerce accounting are provided under our Tax Consultant category."}},{"@type":"Question","name":"Where is Ulver Financial located, and which South Florida areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"Our sole public office is located at 1489 W Palmetto Park Rd Ste 500, Boca Raton, FL 33486. From Boca Raton, we serve clients across all 39 municipalities in Palm Beach County and all 31 municipalities in Broward County within our 50-mile South Florida service radius, as well as remote clients nationwide."}},{"@type":"Question","name":"How do you confirm credentials and scope for audit, attest, or IRS representation work?","acceptedAnswer":{"@type":"Answer","text":"Before beginning any engagement involving accounting audits, audit and attest services, or IRS audit representation, Ulver Financial confirms the exact scope, independence requirements, and applicable credentials in writing during your consultation and engagement-letter review."}}]},{"@type":"OfferCatalog","name":"Ulver Financial Service Categories","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Certified Public Accountant","url":"https://ulverfinancial.com/services/certified-public-accountant/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Accountant","url":"https://ulverfinancial.com/services/accountant/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Tax Consultant","url":"https://ulverfinancial.com/services/tax-consultant/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Accounting Firm","url":"https://ulverfinancial.com/services/accounting-firm/"}}]}]}</script>
     <script src="https://aicontactflow.com/form-embed.v1.js?rev=110" defer></script>
   </head>
-  <body class="home-light">
+  <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3MFR5F4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
