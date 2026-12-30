@@ -213,6 +213,14 @@ body.modal-open{overflow:hidden}
 .doc-cta-btn:hover{background:#1A3557;transform:translateY(-1px)}
 .doc-cta-btn svg{width:18px;height:18px;fill:none;stroke:#4A9DC8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:768px){.doc-cta{padding:44px 24px}.doc-cta-inner{flex-direction:column;align-items:flex-start;gap:26px}}
+.review-widget-wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;background:#fff;padding:24px;min-height:140px}
+.cookie-banner{position:fixed;left:24px;right:24px;bottom:24px;z-index:900;max-width:1100px;margin:0 auto;background:#122540;color:rgba(255,255,255,.85);border:1px solid rgba(74,157,200,.5);border-top:3px solid #4A9DC8;box-shadow:0 18px 44px rgba(0,0,0,.4);padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:.92rem;line-height:1.6}
+.cookie-banner[hidden]{display:none}
+.cookie-banner a{color:#7BBFDC}
+.cookie-actions{display:flex;gap:10px;flex-shrink:0}
+.cookie-actions button{font:700 .78rem 'Nunito Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;cursor:pointer;border:1px solid #4A9DC8;background:#4A9DC8;color:#122540}
+.cookie-actions button[data-cookie-decline]{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+@media(max-width:768px){.cookie-banner{left:12px;right:12px;bottom:12px;flex-direction:column;align-items:stretch;gap:14px}.review-widget-wrap{padding:14px}}
 </style>
 <!-- Consent Mode v2 default (denied until user accepts) + GTM GTM-W3MFR5F4 -->
     <script>
@@ -224,10 +232,6 @@ body.modal-open{overflow:hidden}
         ad_user_data: 'denied',
         ad_personalization: 'denied'
       });
-    </script>
-    <script>
-      /* Honor a cookie choice already made on another page of this site */
-      try{ if(localStorage.getItem('uf_cookie_consent_v1')==='accepted') gtag('consent','update',{analytics_storage:'granted'}); }catch(e){}
     </script>
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3MFR5F4');</script>
 </head>
@@ -249,10 +253,10 @@ body.modal-open{overflow:hidden}
     <span class="nav-logo-sub">Accountants &amp; Advisors</span>
   </a>
   <ul class="nav-links" id="navLinks">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#about">About Us</a></li>
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/about/">About Us</a></li>
     <li><a href="#testimonials">Our Clients</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="/contact/">Contact</a></li>
     <li><a href="/upload.html" class="nav-cta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Upload a Document</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
@@ -298,28 +302,28 @@ body.modal-open{overflow:hidden}
 <!-- SERVICES BAR -->
 <div class="services-bar" id="services">
   <div class="services-bar-inner">
-    <a href="#" class="service-tab">
+    <a href="/services/certified-public-accountant/general-bookkeeping/" class="service-tab">
       <div class="service-tab-icon">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
       </div>
       <h3>Bookkeeping</h3>
       <p>Accurate monthly records, reconciliations, and financial statements you can count on.</p>
     </a>
-    <a href="#" class="service-tab">
+    <a href="/services/tax-consultant/" class="service-tab">
       <div class="service-tab-icon">
         <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </div>
       <h3>Taxation</h3>
       <p>Strategic tax planning and preparation to minimize liability and keep you compliant.</p>
     </a>
-    <a href="#" class="service-tab">
+    <a href="/services/accountant/" class="service-tab">
       <div class="service-tab-icon">
         <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       </div>
       <h3>Advisory</h3>
       <p>Financial reporting, forecasting, and guidance for businesses ready to grow with confidence.</p>
     </a>
-    <a href="#" class="service-tab">
+    <a href="/services/certified-public-accountant/business-consulting/" class="service-tab">
       <div class="service-tab-icon">
         <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
       </div>
@@ -362,12 +366,10 @@ body.modal-open{overflow:hidden}
   <div class="testimonials-header">
     <div class="section-kicker">Client Reviews</div>
     <h2 class="section-h2" style="color:#fff">What our clients say.</h2>
-    <div class="gr-summary" id="gr-summary"></div>
   </div>
-  <div class="testimonials-grid" id="gr-grid">
-    <div class="gr-loading">Loading reviews…</div>
+  <div class="review-widget-wrap">
+    <script src="https://aicontactflow.com/api/public/review-widgets/embed.js" data-widget="fee0fed8f17db4b25913e41fee430f92099f41842f18f2bda4187b72ce23537a" async></script>
   </div>
-  <div class="gr-attrib" id="gr-attrib"></div>
 </section>
 
 <!-- NEWSLETTER -->
@@ -376,9 +378,9 @@ body.modal-open{overflow:hidden}
     <h3>Sign Up for Our Newsletter</h3>
     <p>Tax tips, financial planning insights, and business updates delivered to your inbox.</p>
   </div>
-  <form class="newsletter-form" onsubmit="return false">
+  <form class="newsletter-form" >
     <input type="text" placeholder="Your Name"/>
-    <input type="email" placeholder="Your Email Address" style="border-left:1px solid #7BBFDC"/>
+    <input type="email" placeholder="Your Email Address" required style="border-left:1px solid #7BBFDC"/>
     <button type="submit">Subscribe</button>
   </form>
 </div>
@@ -410,22 +412,22 @@ body.modal-open{overflow:hidden}
     <div class="footer-col">
       <div class="footer-col-title">Services</div>
       <ul>
-        <li><a href="#">Monthly Bookkeeping</a></li>
-        <li><a href="#">Tax Planning</a></li>
-        <li><a href="#">Financial Advisory</a></li>
-        <li><a href="#">Payroll Services</a></li>
-        <li><a href="#">Controller Services</a></li>
-        <li><a href="#">Business Consulting</a></li>
+        <li><a href="/services/certified-public-accountant/general-bookkeeping/">Monthly Bookkeeping</a></li>
+        <li><a href="/services/tax-consultant/tax-planning/">Tax Planning</a></li>
+        <li><a href="/services/accountant/">Financial Advisory</a></li>
+        <li><a href="/services/certified-public-accountant/payroll-accounting/">Payroll Services</a></li>
+        <li><a href="/services/accountant/accounting-services/">Controller Services</a></li>
+        <li><a href="/services/certified-public-accountant/business-consulting/">Business Consulting</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Information</div>
       <ul>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Our Process</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/service-areas/">Service Areas</a></li>
         <li><a href="/upload.html">Upload Documents</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -446,7 +448,7 @@ body.modal-open{overflow:hidden}
     </div>
   </div>
   <div class="footer-bottom">
-    <p>© 2026 Ulver Financial. All rights reserved. | <a href="#">Privacy Policy</a></p>
+    <p>© 2026 Ulver Financial. All rights reserved. | <a href="/privacy/">Privacy Policy</a></p>
     <span class="footer-tagline">Certified Public Accountants &amp; Advisors</span>
   </div>
 </footer>
@@ -608,70 +610,20 @@ body.modal-open{overflow:hidden}
 </script>
 
 <script>
-/* Live Google reviews — replaces the old hardcoded testimonials.
-   Never renders fabricated quotes: with no backend yet it shows only the
-   "Read our reviews on Google" button (fill GOOGLE_REVIEWS_URL), and the
-   real quotes appear once SCRIPT_URL points at your deployed Apps Script. */
-(function () {
-  // ===== CONFIG =====
-  var SCRIPT_URL = 'YOUR_APPS_SCRIPT_EXEC_URL';        // deployed Apps Script /exec URL (quotes + rating)
-  var GOOGLE_REVIEWS_URL = 'https://maps.app.goo.gl/RUTuWgGbzHxGRrbX9';  // direct link to your Google reviews page (powers the button alone)
-  var MAX_CARDS = 3;                                    // quotes shown in the grid
-  var PREVIEW = false;                                  // true = preview styling with sample data; never ship as true
-  // ==================
-
-  var grid = document.getElementById('gr-grid');
-  var sumEl = document.getElementById('gr-summary');
-  var attrEl = document.getElementById('gr-attrib');
-  if (!grid) return;
-
-  var SAMPLE = { ok:true, overallRating:5, totalRatings:27, googleMapsUri:'#', reviews:[
-    {author:'Marcus Reyes',authorUrl:'#',rating:5,time:'2 weeks ago',text:'Ulver handled a messy multi-year filing without a single misstep. Clear, calm, and genuinely on our side.'},
-    {author:'Priya Nair',authorUrl:'#',rating:5,time:'a month ago',text:'They found deductions our last accountant missed for years. Worth every dollar.'},
-    {author:'Dana Whitfield',authorUrl:'#',rating:5,time:'3 months ago',text:'Responsive, precise, and easy to talk to. I finally understand my own books.'}
-  ]};
-
-  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function stars(n){var f=Math.round(n),o='';for(var i=1;i<=5;i++){o+='<span class="'+(i<=f?'':'off')+'">★</span>';}return o;}
-
-  function reviewsUrl(data){
-    if (data && data.googleMapsUri && data.googleMapsUri !== '#') return data.googleMapsUri;
-    if (GOOGLE_REVIEWS_URL && GOOGLE_REVIEWS_URL !== 'YOUR_GOOGLE_REVIEWS_URL') return GOOGLE_REVIEWS_URL;
-    return '';
-  }
-  function button(url){ return url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener">Read our reviews on Google</a>' : ''; }
-
-  function renderFeed(data){
-    if (!data || !data.ok || !data.reviews || !data.reviews.length) return renderFallback();
-    if (data.overallRating){
-      sumEl.innerHTML = '<span class="gr-score">'+Number(data.overallRating).toFixed(1)+'</span>'+
-        '<span class="gr-stars">'+stars(data.overallRating)+'</span>'+
-        '<span>'+(data.totalRatings||0)+' Google reviews</span>';
-    }
-    grid.innerHTML = data.reviews.slice(0, MAX_CARDS).map(function(r){
-      var name = r.authorUrl ? '<a href="'+esc(r.authorUrl)+'" target="_blank" rel="noopener">'+esc(r.author)+'</a>' : esc(r.author);
-      return '<div class="testimonial-card">'+
-        '<span class="testimonial-quote-mark">“</span>'+
-        '<span class="gr-stars">'+stars(r.rating)+'</span>'+
-        '<blockquote>'+esc(r.text)+'</blockquote>'+
-        '<div class="testimonial-sig"><span class="testimonial-name">'+name+'</span>'+
-        '<span class="testimonial-title">via Google'+(r.time?' · '+esc(r.time):'')+'</span></div>'+
-      '</div>';
-    }).join('');
-    attrEl.innerHTML = button(reviewsUrl(data));
-  }
-
-  function renderFallback(){
-    var url = reviewsUrl(null);
-    grid.innerHTML = url ? '' : '<div class="gr-loading">Our client reviews are on Google.</div>';
-    attrEl.innerHTML = button(url);
-  }
-
-  if (PREVIEW){ renderFeed(SAMPLE); return; }
-  if (SCRIPT_URL && SCRIPT_URL !== 'YOUR_APPS_SCRIPT_EXEC_URL'){
-    fetch(SCRIPT_URL).then(function(r){return r.json();}).then(renderFeed).catch(renderFallback);
-  } else { renderFallback(); }
-})();
+/* Newsletter sign-up: opens an email to the firm, since no mailing service is connected */
+document.querySelector('.newsletter-form').addEventListener('submit',function(e){
+  e.preventDefault(); if(!this.reportValidity()) return;
+  var f=this.elements;
+  location.href='mailto:info@ulverfinancial.com?subject='+encodeURIComponent('Newsletter sign-up')+'&body='+encodeURIComponent('Please add me to your newsletter.\n\nName: '+f[0].value+'\nEmail: '+f[1].value);
+});
 </script>
+<aside id="cookie-banner" class="cookie-banner" role="region" aria-label="Cookie preferences" hidden>
+    <p>We use cookies for consent-based website analytics (no personal form data or scroll tracking). Read our <a href="/privacy/">Privacy Policy</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" data-cookie-accept>Accept Cookies</button>
+      <button type="button" data-cookie-decline>Decline</button>
+    </div>
+  </aside>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
