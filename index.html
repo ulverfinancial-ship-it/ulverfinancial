@@ -234,6 +234,7 @@ body.modal-open{overflow:hidden}
       });
     </script>
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-W3MFR5F4');</script>
+<script src="https://aicontactflow.com/form-embed.v1.js?rev=110" defer></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W3MFR5F4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -464,74 +465,13 @@ body.modal-open{overflow:hidden}
       <p>Tell us a little about your needs and we'll reach out within one business day to set up your free consultation.</p>
     </div>
     <div class="consult-body" id="consultFormWrap">
-      <form id="consultForm" novalidate>
-        <div class="consult-row">
-          <div class="consult-field">
-            <label for="cf-name">Full Name <span class="req">*</span></label>
-            <input type="text" id="cf-name" name="name" required autocomplete="name"/>
-          </div>
-          <div class="consult-field">
-            <label for="cf-business">Business Name</label>
-            <input type="text" id="cf-business" name="business" autocomplete="organization"/>
-          </div>
-        </div>
-        <div class="consult-row">
-          <div class="consult-field">
-            <label for="cf-email">Email <span class="req">*</span></label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email"/>
-          </div>
-          <div class="consult-field">
-            <label for="cf-phone">Phone <span class="req">*</span></label>
-            <input type="tel" id="cf-phone" name="phone" required autocomplete="tel"/>
-          </div>
-        </div>
-        <div class="consult-row">
-          <div class="consult-field">
-            <label for="cf-service">Service of Interest</label>
-            <select id="cf-service" name="service">
-              <option value="">Select a service…</option>
-              <option>Bookkeeping</option>
-              <option>Taxation</option>
-              <option>Advisory</option>
-              <option>Consulting</option>
-              <option>Not sure yet</option>
-            </select>
-          </div>
-          <div class="consult-field">
-            <label for="cf-time">Preferred Time</label>
-            <select id="cf-time" name="preferred_time">
-              <option>Morning</option>
-              <option>Afternoon</option>
-              <option>Either</option>
-            </select>
-          </div>
-        </div>
-        <div class="consult-field">
-          <label for="cf-message">How can we help?</label>
-          <textarea id="cf-message" name="message" placeholder="A sentence or two about what you're looking for…"></textarea>
-        </div>
-        <button type="submit" class="consult-submit">Request My Consultation</button>
-        <p class="consult-note">We'll never share your information. Expect a reply within one business day.</p>
-      </form>
-    </div>
-    <div class="consult-success" id="consultSuccess">
-      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-      <h3>Thank you!</h3>
-      <p>Your consultation request has been received. Someone from Ulver Financial will be in touch within one business day.</p>
+      <iframe src="https://aicontactflow.com/f/1cc48862-d86b-4ccd-9f52-b00666f167b4" title="Schedule a consultation" width="100%" height="760" style="border:0;max-width:100%;display:block;" referrerpolicy="strict-origin-when-cross-origin" data-aicf-auto-height="v1"></iframe>
     </div>
   </div>
 </div>
 
 <script>
 (function(){
-  /* ─────────────────────────────────────────────────────────────
-     TO RECEIVE SUBMISSIONS BY EMAIL: paste your form endpoint URL
-     between the quotes below (e.g. from Formspree or Web3Forms).
-     Leave it empty ("") to keep demo mode, where the form shows the
-     thank-you message but does not send anything.
-     ───────────────────────────────────────────────────────────── */
-  var FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbyu1aKyiQH-aMdIZA7BI5wxxRbI3N4WQoSntsc-j0-9yLHBjMFhusnBPYM6JvhVr2E/exec";
-
   /* ── MOBILE NAV TOGGLE ── */
   var navToggle = document.getElementById('navToggle');
   var navLinks = document.getElementById('navLinks');
@@ -551,9 +491,6 @@ body.modal-open{overflow:hidden}
   }
 
   var modal = document.getElementById('consultModal');
-  var form = document.getElementById('consultForm');
-  var wrap = document.getElementById('consultFormWrap');
-  var success = document.getElementById('consultSuccess');
   var lastFocused = null;
 
   function openModal(e){
@@ -562,8 +499,7 @@ body.modal-open{overflow:hidden}
     modal.classList.add('open');
     modal.setAttribute('aria-hidden','false');
     document.body.classList.add('modal-open');
-    var first = document.getElementById('cf-name');
-    if(first){ setTimeout(function(){ first.focus(); }, 60); }
+    setTimeout(function(){ modal.querySelector('.consult-close').focus(); }, 60);
   }
   function closeModal(){
     modal.classList.remove('open');
@@ -583,29 +519,6 @@ body.modal-open{overflow:hidden}
     if(e.key === 'Escape' && modal.classList.contains('open')){ closeModal(); }
   });
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!form.checkValidity()){ form.reportValidity(); return; }
-    if(FORM_ENDPOINT){
-      var btn = form.querySelector('.consult-submit');
-      btn.disabled = true; btn.textContent = 'Sending…';
-      var payload = {};
-      new FormData(form).forEach(function(value, key){ payload[key] = value; });
-      fetch(FORM_ENDPOINT, { method:'POST', body:JSON.stringify(payload) })
-        .then(function(){ showSuccess(); })
-        .catch(function(){
-          btn.disabled = false; btn.textContent = 'Request My Consultation';
-          alert('Sorry, something went wrong. Please call us at (561) 318-0880.');
-        });
-    } else {
-      showSuccess(); /* demo mode */
-    }
-  });
-
-  function showSuccess(){
-    wrap.style.display = 'none';
-    success.classList.add('show');
-  }
 })();
 </script>
 
